@@ -1,0 +1,6 @@
+{
+  "name": "Laboratorio Virtual de Arquitectura del Computador",
+  "description": "Diseño base del Laboratorio Virtual de Arquitectura del Computador (asignatura IS-102, ULEAM) en estilo ciruela noche con oro rosado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
