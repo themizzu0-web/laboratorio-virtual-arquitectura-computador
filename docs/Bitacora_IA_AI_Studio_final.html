@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bitácora de ingeniería de prompts · Laboratorio Virtual de Arquitectura del Computador</title>
+<style>
+  @page {
+    size: A4;
+    margin: 17mm 14mm 18mm;
+    @bottom-left  { content: "BITÁCORA DE IA · GOOGLE AI STUDIO"; font: 7pt Helvetica, Arial, sans-serif; color: #777; border-top: 0.5pt solid #ddd; padding-top: 4pt; }
+    @bottom-right { content: "Página " counter(page); font: 7pt Helvetica, Arial, sans-serif; color: #777; border-top: 0.5pt solid #ddd; padding-top: 4pt; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 8.7pt/1.5 Helvetica, Arial, sans-serif; color: #222; }
+  h1 { margin: 0; text-align: center; font-size: 19pt; letter-spacing: 0.2pt; color: #4B2142; }
+  .sub { text-align: center; color: #777; font-size: 8.5pt; margin: 3pt 0 14pt; }
+  .meta { margin: 0 0 5pt; font-size: 8.4pt; }
+  h2 { font-size: 12.5pt; color: #4B2142; margin: 15pt 0 5pt; break-after: avoid; }
+  h3 { font-size: 8.8pt; margin: 9pt 0 2pt; color: #111; break-after: avoid; }
+  h3.sec { font-size: 9.6pt; color: #4B2142; margin: 12pt 0 4pt; }
+  p { margin: 0 0 6pt; }
+  .prompt { background: #f7f4f7; border: 0.6pt solid #e6dfe6; padding: 6pt 8pt; margin: 0 0 6pt; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 8pt; font-size: 8pt; line-height: 1.4; }
+  th { background: #4B2142; color: #fff; text-align: left; padding: 5pt 6pt; border: 0.6pt solid #4B2142; }
+  td { padding: 5pt 6pt; border: 0.6pt solid #ddd; vertical-align: top; }
+  tr { break-inside: avoid; }
+  td.c { font-weight: bold; width: 17%; }
+  ol { margin: 2pt 0 6pt; padding-left: 15pt; }
+  li { margin: 0 0 3pt; }
+  .tag { display: inline-block; font-size: 7pt; font-weight: bold; padding: 0.5pt 5pt; border-radius: 6pt; color: #fff; }
+  .t-con { background: #7a4a8c; } .t-num { background: #b5651d; } .t-log { background: #2f6f73; }
+  .resumen { display: flex; gap: 6pt; margin: 4pt 0 8pt; }
+  .resumen div { flex: 1; border: 0.6pt solid #e0d6e0; background: #faf7fa; padding: 5pt 7pt; text-align: center; }
+  .resumen b { display: block; font-size: 15pt; color: #4B2142; line-height: 1.1; }
+  .resumen span { font-size: 7.4pt; color: #555; }
+  .calc { font-family: Consolas, "Courier New", monospace; font-size: 7.8pt; }
+</style>
+</head>
+<body>
+
+<h1>BITÁCORA DE INGENIERÍA DE PROMPTS</h1>
+<div class="sub">Laboratorio Virtual de Arquitectura del Computador · Google AI Studio</div>
+
+<p class="meta"><b>Asignatura:</b> IS-102 Arquitectura del Computador · <b>Institución:</b> ULEAM · <b>Carrera:</b> Ingeniería en Software</p>
+<p class="meta"><b>Herramienta:</b> Google AI Studio (Gemini) · <b>Producto:</b> aplicación web interactiva en un único archivo index.html</p>
+
+<h2>1. Metodología de trabajo</h2>
+<p>El laboratorio se construyó por etapas mediante instrucciones sucesivas en Google AI Studio. Cada solicitud se enfocó en una parte concreta del sistema: primero la estructura, luego los modelos 3D, los simuladores de cada pilar y, finalmente, la integración y revisión. En cada ampliación se indicó conservar las funciones anteriores y entregar el archivo completo actualizado.</p>
+
+<h2>2. Prompts principales</h2>
+
+<h3>Prompt 0 · Instrucciones generales</h3>
+<div class="prompt">Actúa como desarrollador front-end y asistente didáctico para construir un Laboratorio Virtual de Arquitectura del Computador de la ULEAM. Usa los documentos adjuntos de IS-102 como referencia principal. Genera un único archivo index.html, sin dependencias externas. Trabaja por etapas; cuando agregues un módulo, conserva lo anterior y devuelve el archivo completo. Incluye fórmulas, procedimientos, validaciones, diseño adaptable y accesibilidad. Si un dato no aparece en los documentos, indícalo y no inventes información.</div>
+
+<h3>Prompt 1 · Estructura visual y navegación</h3>
+<div class="prompt">Crea la estructura inicial del laboratorio con una interfaz oscura de estilo tecnológico, encabezado y navegación para seis pilares. Organiza cada pilar como una vista independiente que se muestre al seleccionarlo. Diseña tarjetas, botones, indicadores de avance y ventanas informativas con un mismo lenguaje visual. La interfaz debe adaptarse a computadora y celular, mantener contraste suficiente y permitir la navegación con teclado. Por ahora prepara la estructura y deja las secciones listas para completar.</div>
+
+<h3>Prompt 2 · Explorador y seis modelos 3D</h3>
+<div class="prompt">Implementa en el Pilar 1 un explorador de seis generaciones de computadores. Crea seis modelos 3D procedurales independientes, identificados como g1, g2, g3, g4, g5 y g6. Representa en cada uno la tecnología característica de su generación: válvulas de vacío, transistores, circuitos integrados, microprocesador, procesamiento multinúcleo y computación cuántica. Mantén una presentación visual consistente, pero diferencia materiales, formas y detalles para que cada modelo represente su tecnología. Agrega controles para cambiar de generación y girar el modelo con el puntero. Al seleccionar otra generación, actualiza también su ficha técnica.</div>
+
+<h3>Prompt 3 · Fichas históricas y línea de tiempo</h3>
+<div class="prompt">Vincula cada modelo 3D con una ficha que explique tecnología base, memoria, procesamiento y software característico. Añade una línea de tiempo seleccionable y un panel de historia ampliada con origen, creadores o equipos relevantes, máquinas representativas, hitos y curiosidades. Mantén los datos claros y evita atribuir a una generación componentes que pertenecen a otra.</div>
+
+<h2>3. Construcción de los seis pilares</h2>
+
+<h3>Prompt 4 · Pilar 1: Evolución y arquitecturas</h3>
+<div class="prompt">Completa el explorador de generaciones y agrega un simulador Von Neumann vs. Harvard. Representa Von Neumann con CPU, memoria compartida y un bus para instrucciones y datos; representa Harvard con memorias y buses separados. Anima el recorrido de instrucciones y datos, incorpora ejecución automática y modo paso a paso con contador de ciclos. Muestra la comparación y explica el cuello de botella de Von Neumann. Conserva los modelos 3D y la navegación existente.</div>
+
+<h3>Prompt 5 · Pilar 2: Sistemas numéricos, datos y lógica</h3>
+<div class="prompt">Implementa un conversor entre decimal, binario, octal y hexadecimal que muestre el procedimiento posicional y las agrupaciones de bits. Añade una calculadora que diferencie almacenamiento en base 1024 y transmisión en base 1000, incluyendo la conversión de Mbps a MB/s. Incorpora compuertas AND, OR y NOT con tablas de verdad y un ejemplo aplicado a matrices de píxeles. Valida las entradas y explica cada resultado.</div>
+
+<h3>Prompt 6 · Pilar 3: Placa madre, compatibilidad y buses</h3>
+<div class="prompt">Construye un ensamblador virtual de PC con perfiles de Oficina, Gaming y Servidor/Renderizado. Permite seleccionar factor de forma, socket, tipo y cantidad de RAM, almacenamiento y fuente. Detecta incompatibilidades y explica su razón técnica. Agrega un simulador de buses de direcciones, datos y control, con animación de lectura y escritura, y una calculadora de ancho de banda que muestre fórmula, sustitución y resultado.</div>
+
+<h3>Prompt 7 · Pilar 4: CPU, ciclo de instrucción y memoria</h3>
+<div class="prompt">Crea un simulador Fetch–Decode–Execute–Store con Unidad de Control, PC, IR, MAR, MDR, acumulador, ALU y RAM. Permite avanzar, retroceder y reiniciar cada etapa, destacando los registros y buses utilizados. Agrega un analizador de latencia RAM con latencia (ns) = CL × 2000 ÷ MT/s, comparador de módulos, cálculo de ancho de banda, ejercicios de dirección efectiva y traducción segmento:desplazamiento x86. Incluye una pirámide interactiva de memoria y diferencia SRAM de DRAM.</div>
+
+<h3>Prompt 8 · Pilar 5: Permanencia digital y diagnóstico</h3>
+<div class="prompt">Implementa una comparativa entre HDD y SSD NAND (SLC, MLC, TLC y QLC). Añade un auditor interactivo de la regla 3-2-1-1-0 que identifique qué condiciones se cumplen. Crea un centro de diagnóstico con casos de fallas de arranque, degradación de SSD, conflicto de buses o carriles y cuello de botella de memoria. Cada caso debe presentar síntomas, opciones de diagnóstico y una explicación técnica.</div>
+
+<h3>Prompt 9 · Pilar 6: Sistemas operativos</h3>
+<div class="prompt">Desarrolla un diagrama interactivo de las capas Usuario, Aplicaciones, Sistema Operativo, Kernel, Drivers y Hardware. Simula una llamada al sistema para leer un archivo y explica el cambio de modo usuario a modo supervisor. Diferencia programa y proceso. Incorpora un selector de sistema operativo y sistema de archivos para distintos escenarios, justificando la elección y validando límites como el tamaño máximo de archivo en FAT32.</div>
+
+<h2>4. Integración, mejoras y auditoría</h2>
+
+<h3>Prompt 10 · Integración de los módulos</h3>
+<div class="prompt">Integra los seis pilares dentro de la misma aplicación. Revisa que cada pestaña abra únicamente su propio contenido y que la navegación de un pilar no oculte módulos de los demás. Conserva los controles y estados de los simuladores, revisa los identificadores y añade enlaces internos entre conceptos relacionados.</div>
+
+<h3>Prompt 11 · Ajustes visuales y modo exposición</h3>
+<div class="prompt">Revisa la interfaz en pantallas pequeñas. Evita desbordamientos horizontales, permite deslizar las pestañas cuando no quepan en una fila y adapta diagramas y controles a pantallas táctiles. Añade un modo exposición para ampliar el visor 3D o los simuladores y ocultar elementos secundarios. Pausa las animaciones cuando el módulo no esté activo y respeta prefers-reduced-motion.</div>
+
+<h3>Prompt 12 · Auditoría de fórmulas y conceptos</h3>
+<div class="prompt">Audita el contenido frente a los documentos adjuntos. Para cada fórmula, comprueba varios ejemplos numéricos, muestra la sustitución y señala diferencias entre el resultado generado y el material. Revisa especialmente bits y bytes, bases 1024 y 1000, MT/s, latencia, direcciones efectivas, buses y conceptos de arquitectura. Presenta primero los hallazgos y luego aplica las correcciones justificadas.</div>
+
+<h2>5. Errores detectados y correcciones</h2>
+<table>
+  <tr><th>Caso</th><th>Hallazgo</th><th>Corrección</th></tr>
+  <tr><td class="c">Prebúsqueda DDR</td><td>Una infografía asignaba 6n a DDR3 y 5n a DDR4, además de contradecirse.</td><td>Se ajustó la secuencia a DDR1 2n, DDR2 4n, DDR3 8n, DDR4 8n y DDR5 16n, según los apuntes.</td></tr>
+  <tr><td class="c">Latencia DDR5-6000 CL40</td><td>El valor 15 ns no coincidía con CL × 2000 ÷ MT/s: el cálculo da 13,33 ns.</td><td>Se corrigió a 13,33 ns; CL30 equivale a 10 ns. La diferencia es 33 %, no 50 %.</td></tr>
+  <tr><td class="c">Descarga y unidades</td><td>Se mezclaban GB y MiB en el cálculo del tiempo de descarga.</td><td>Se diferenciaron GB/MB de GiB/MiB y se aclaró cuándo corresponde cada base.</td></tr>
+  <tr><td class="c">Núcleos e hilos</td><td>Se presentaba como universal que cada núcleo físico genera dos hilos.</td><td>Se aclaró que SMT depende del diseño. En el ejemplo i7-14700K: 8 P-cores × 2 + 12 E-cores × 1 = 28 hilos.</td></tr>
+  <tr><td class="c">Navegación</td><td>La selección global de pestañas podía ocultar vistas de otros pilares.</td><td>Se separó la navegación por contenedores de pilar y se revisaron identificadores y cambios de vista.</td></tr>
+</table>
+
+<h3 class="sec">5.1 Tipo de error y cómo se comprobó cada caso</h3>
+<table>
+  <tr><th>Caso</th><th>Tipo</th><th>Comprobación realizada</th></tr>
+  <tr><td class="c">Prebúsqueda DDR</td><td><span class="tag t-con">CONCEPTUAL</span></td><td>Se contrastó con la tabla de prebúsqueda de los apuntes. La secuencia 2n, 4n, 8n, 8n, 16n elimina la contradicción interna de la infografía, que asignaba valores distintos al mismo dato.</td></tr>
+  <tr><td class="c">Latencia DDR5-6000 CL40</td><td><span class="tag t-num">NUMÉRICO</span></td><td><span class="calc">40 × 2000 ÷ 6000 = 13,33 ns</span>; <span class="calc">30 × 2000 ÷ 6000 = 10 ns</span>; <span class="calc">(13,33 − 10) ÷ 10 = 33 %</span>. Con 15 ns la diferencia habría salido 50 %, lo que delataba el error. Se recalculó con un script de Node.js.</td></tr>
+  <tr><td class="c">Descarga y unidades</td><td><span class="tag t-num">NUMÉRICO</span></td><td>Se rehízo el cálculo con una sola base: tiempo = tamaño en bits ÷ velocidad en bits/s, convirtiendo GB (base 1000) y GiB (base 1024) por separado y escribiendo el factor usado en cada paso.</td></tr>
+  <tr><td class="c">Núcleos e hilos</td><td><span class="tag t-con">CONCEPTUAL</span></td><td>El i7-14700K tiene 8 P-cores y 12 E-cores (20 núcleos físicos). Solo los P-cores admiten SMT, de modo que <span class="calc">8 × 2 + 12 × 1 = 28</span> hilos; suponer 2 hilos por núcleo habría dado 40, un dato incorrecto.</td></tr>
+  <tr><td class="c">Navegación</td><td><span class="tag t-log">LÓGICO</span></td><td>El script de pestañas ocultaba todos los paneles <span class="calc">.vista</span> de la página. Tras separar la navegación por pilar se abrió cada pestaña de cada pilar y se comprobó que solo queda visible un panel por pilar y que los demás conservan su estado.</td></tr>
+</table>
+
+<h3 class="sec">5.2 Procedimiento de auditoría aplicado</h3>
+<ol>
+  <li><b>Contraste con las fuentes:</b> cada dato se comparó con los documentos de clase (Buses, Datos Digitales y Memoria), las presentaciones de Historia y el sílabo de IS-102.</li>
+  <li><b>Recálculo independiente:</b> las fórmulas de latencia, ancho de banda, dirección efectiva, paginación y los límites de FAT32 y MBR se recalcularon con ejemplos a mano y con un script de Node.js, es decir, fuera de la herramienta que las generó.</li>
+  <li><b>Prueba en el navegador:</b> se recorrieron los 6 pilares y sus 24 módulos, sin errores de consola ni identificadores duplicados, en computadora y en celular, y también en la versión publicada.</li>
+  <li><b>Criterio de corrección:</b> solo se corrige cuando el hallazgo se puede sustentar con un apunte o con un cálculo. Si un dato varía según la fuente, se conserva y se marca como aproximado.</li>
+</ol>
+
+<h3 class="sec">5.3 Resultado de la auditoría</h3>
+<div class="resumen">
+  <div><b>5</b><span>hallazgos detectados</span></div>
+  <div><b>2 · 2 · 1</b><span>conceptuales · numéricos · lógico</span></div>
+  <div><b>5 / 5</b><span>corregidos y verificados</span></div>
+  <div><b>0</b><span>errores de consola al final</span></div>
+</div>
+<p>La IA entregó explicaciones convincentes con datos incorrectos, sobre todo en cifras y unidades. Por eso ninguna fórmula se aceptó sin recalcularla y ninguna corrección se aplicó sin contrastarla con un apunte o con un cálculo.</p>
+
+<h3>Prompt 13 · Pruebas finales</h3>
+<div class="prompt">Comprueba la navegación entre los seis pilares, los simuladores, los controles paso a paso, las fichas históricas y los modelos 3D. Verifica que los botones respondan, que las fórmulas se actualicen con los valores ingresados, que no existan identificadores duplicados ni errores de JavaScript y que la vista móvil no presente desbordamientos. Informa cualquier limitación que no pueda comprobarse.</div>
+
+<h2>6. Conclusión</h2>
+<p>Google AI Studio permitió construir el laboratorio de forma incremental, desde la estructura visual hasta los simuladores, modelos 3D y herramientas de evaluación. Las instrucciones especificaron el comportamiento esperado de cada módulo, sus fórmulas y sus validaciones. La revisión técnica fue necesaria para detectar errores conceptuales y matemáticos, contrastarlos con los documentos de clase y corregir los resultados antes de integrar el proyecto.</p>
+
+</body>
+</html>
