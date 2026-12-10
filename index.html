@@ -1253,6 +1253,84 @@
         0%, 100% { transform: translateX(0); opacity: 0.5; }
         50% { transform: translateX(9px); opacity: 1; }
       }
+      /* ===== Emblemas animados de las pestañas de los pilares 2–6 (como en el Pilar 1: solo la pestaña activa) ===== */
+      .modulo[data-vista^='p'] .modulo-ico * { transform-box: fill-box; transform-origin: center; }
+      /* Pilar 2 */
+      .modulo[data-vista='p2-v-conv'][aria-selected='true'] .modulo-ico rect { animation: emBit 1.6s ease-in-out infinite; }
+      .modulo[data-vista='p2-v-conv'][aria-selected='true'] .modulo-ico rect:nth-of-type(2) { animation-delay: 0.4s; }
+      .modulo[data-vista='p2-v-conv'][aria-selected='true'] .modulo-ico rect:nth-of-type(3) { animation-delay: 1.2s; }
+      .modulo[data-vista='p2-v-conv'][aria-selected='true'] .modulo-ico rect:nth-of-type(4) { animation-delay: 0.8s; }
+      .modulo[data-vista='p2-v-med'][aria-selected='true'] .modulo-ico rect { transform-origin: 50% 100%; animation: emBarra 0.9s ease-in-out infinite alternate; }
+      .modulo[data-vista='p2-v-med'][aria-selected='true'] .modulo-ico rect:nth-of-type(2) { animation-delay: 0.3s; }
+      .modulo[data-vista='p2-v-med'][aria-selected='true'] .modulo-ico rect:nth-of-type(3) { animation-delay: 0.6s; }
+      .modulo[data-vista='p2-v-bool'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { animation: emLatido 1.8s ease-in-out infinite; }
+      .modulo[data-vista='p2-v-bool'][aria-selected='true'] .modulo-ico path:nth-of-type(2) { stroke-dasharray: 1.6 1.4; animation: emFlujo 0.7s linear infinite; }
+      .modulo[data-vista='p2-v-quiz'][aria-selected='true'] .modulo-ico circle { stroke-dasharray: 6 3; animation: emGiro 7s linear infinite; }
+      .modulo[data-vista='p2-v-quiz'][aria-selected='true'] .modulo-ico path { --l: 12; stroke-dasharray: 12; animation: emTrazo 2.4s ease-in-out infinite; }
+      /* Pilar 3 */
+      .modulo[data-vista='p3-v-placa'][aria-selected='true'] .modulo-ico rect:nth-of-type(2) { animation: emLatido 1.6s ease-in-out infinite; }
+      .modulo[data-vista='p3-v-placa'][aria-selected='true'] .modulo-ico path { stroke-dasharray: 2 1.5; animation: emFlujo 0.8s linear infinite; }
+      .modulo[data-vista='p3-v-ens'][aria-selected='true'] .modulo-ico path { --l: 12; stroke-dasharray: 12; animation: emTrazo 2.2s ease-in-out infinite; }
+      .modulo[data-vista='p3-v-ens'][aria-selected='true'] .modulo-ico rect { animation: emBrillo 2.2s ease-in-out infinite; }
+      .modulo[data-vista='p3-v-bus'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { stroke-dasharray: 3 2; animation: emFlujo 0.9s linear infinite; }
+      .modulo[data-vista='p3-v-bus'][aria-selected='true'] .modulo-ico path:nth-of-type(2) { animation: emVaiven 1.2s ease-in-out infinite alternate; }
+      .modulo[data-vista='p3-v-es'][aria-selected='true'] .modulo-ico path { animation: emBit 0.9s ease-in-out infinite; }
+      .modulo[data-vista='p3-v-es'][aria-selected='true'] .modulo-ico rect { animation: emLatido 1.8s ease-in-out infinite; }
+      /* Pilar 4 */
+      .modulo[data-vista='p4-v-ciclo'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { animation: emCiclo 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+      .modulo[data-vista='p4-v-ciclo'][aria-selected='true'] .modulo-ico path:nth-of-type(2) { animation: emBit 0.8s ease-in-out infinite; }
+      .modulo[data-vista='p4-v-cpu'][aria-selected='true'] .modulo-ico rect { animation: emBit 1.6s ease-in-out infinite; }
+      .modulo[data-vista='p4-v-cpu'][aria-selected='true'] .modulo-ico rect:nth-of-type(2) { animation-delay: 0.4s; }
+      .modulo[data-vista='p4-v-cpu'][aria-selected='true'] .modulo-ico rect:nth-of-type(3) { animation-delay: 1.2s; }
+      .modulo[data-vista='p4-v-cpu'][aria-selected='true'] .modulo-ico rect:nth-of-type(4) { animation-delay: 0.8s; }
+      .modulo[data-vista='p4-v-mem'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { stroke-dasharray: 2 4; animation: emFlujo 0.6s linear infinite; }
+      .modulo[data-vista='p4-v-mem'][aria-selected='true'] .modulo-ico path:nth-of-type(2) { animation: emBit 1.2s ease-in-out infinite; }
+      .modulo[data-vista='p4-v-ea'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { stroke-dasharray: 3 2; animation: emFlujo 1s linear infinite; }
+      .modulo[data-vista='p4-v-ea'][aria-selected='true'] .modulo-ico path:nth-of-type(2) { animation: emVaiven 1s ease-in-out infinite alternate; }
+      .modulo[data-vista='p4-v-ea'][aria-selected='true'] .modulo-ico circle { animation: emLatido 1.4s ease-in-out infinite; }
+      /* Pilar 5 */
+      .modulo[data-vista='p5-v-hdd'][aria-selected='true'] .modulo-ico circle:nth-of-type(1) { stroke-dasharray: 8 3; animation: emGiro 1.8s linear infinite; }
+      .modulo[data-vista='p5-v-hdd'][aria-selected='true'] .modulo-ico path { transform-origin: 100% 100%; animation: emBrazo 1.3s ease-in-out infinite alternate; }
+      .modulo[data-vista='p5-v-nand'][aria-selected='true'] .modulo-ico rect { animation: emBit 1.4s ease-in-out infinite; }
+      .modulo[data-vista='p5-v-nand'][aria-selected='true'] .modulo-ico rect:nth-of-type(2) { animation-delay: 0.7s; }
+      .modulo[data-vista='p5-v-nand'][aria-selected='true'] .modulo-ico rect:nth-of-type(3) { animation-delay: 1.05s; }
+      .modulo[data-vista='p5-v-nand'][aria-selected='true'] .modulo-ico rect:nth-of-type(4) { animation-delay: 0.35s; }
+      .modulo[data-vista='p5-v-321'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { animation: emLatido 2s ease-in-out infinite; }
+      .modulo[data-vista='p5-v-321'][aria-selected='true'] .modulo-ico path:nth-of-type(2) { --l: 10; stroke-dasharray: 10; animation: emTrazo 2s ease-in-out infinite; }
+      .modulo[data-vista='p5-v-crisis'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { transform-origin: 50% 100%; animation: emAlerta 1.2s ease-in-out infinite; }
+      .modulo[data-vista='p5-v-crisis'][aria-selected='true'] .modulo-ico path:nth-of-type(2),
+      .modulo[data-vista='p5-v-crisis'][aria-selected='true'] .modulo-ico circle { animation: emBit 0.6s steps(2, jump-none) infinite; }
+      .modulo[data-vista='p5-v-mant'][aria-selected='true'] .modulo-ico path { animation: emVaiven 1.4s ease-in-out infinite alternate; }
+      .modulo[data-vista='p5-v-mant'][aria-selected='true'] .modulo-ico rect { animation: emBrillo 2.8s ease-in-out infinite; }
+      /* Pilar 6 */
+      .modulo[data-vista='p6-v-capas'][aria-selected='true'] .modulo-ico rect { animation: emCapa 1.8s ease-in-out infinite; }
+      .modulo[data-vista='p6-v-capas'][aria-selected='true'] .modulo-ico rect:nth-of-type(2) { animation-delay: 0.3s; }
+      .modulo[data-vista='p6-v-capas'][aria-selected='true'] .modulo-ico rect:nth-of-type(3) { animation-delay: 0.6s; }
+      .modulo[data-vista='p6-v-proc'][aria-selected='true'] .modulo-ico path { transform-box: view-box; transform-origin: 9px 9px; animation: emGiro 3s steps(12) infinite; }
+      .modulo[data-vista='p6-v-proc'][aria-selected='true'] .modulo-ico circle { animation: emLatido 3s ease-in-out infinite; }
+      .modulo[data-vista='p6-v-mem'][aria-selected='true'] .modulo-ico rect { animation: emBit 1.6s ease-in-out infinite; }
+      .modulo[data-vista='p6-v-mem'][aria-selected='true'] .modulo-ico rect:nth-of-type(2) { animation-delay: 0.8s; }
+      .modulo[data-vista='p6-v-mem'][aria-selected='true'] .modulo-ico rect:nth-of-type(3) { animation-delay: 0.8s; }
+      .modulo[data-vista='p6-v-esc'][aria-selected='true'] .modulo-ico path { animation: emFlota 1.6s ease-in-out infinite alternate; }
+      .modulo[data-vista='p6-v-boot'][aria-selected='true'] .modulo-ico path:nth-of-type(1) { animation: emBit 1.2s ease-in-out infinite; }
+      .modulo[data-vista='p6-v-boot'][aria-selected='true'] .modulo-ico path:nth-of-type(2) { --l: 32; stroke-dasharray: 32; animation: emTrazo 2.4s ease-in-out infinite; }
+
+      @keyframes emBit { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+      @keyframes emBarra { from { transform: scaleY(0.4); } to { transform: scaleY(1); } }
+      @keyframes emLatido { 0%, 100% { transform: scale(0.88); opacity: 0.75; } 50% { transform: scale(1.12); opacity: 1; } }
+      @keyframes emBrillo { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes emFlujo { to { stroke-dashoffset: -9; } }
+      @keyframes emGiro { to { transform: rotate(360deg); } }
+      @keyframes emTrazo { 0% { stroke-dashoffset: var(--l); } 50%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: calc(var(--l) * -1); } }
+      @keyframes emVaiven { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
+      @keyframes emCiclo { 0%, 20% { transform: rotate(0); } 25%, 45% { transform: rotate(90deg); } 50%, 70% { transform: rotate(180deg); } 75%, 95% { transform: rotate(270deg); } 100% { transform: rotate(360deg); } }
+      @keyframes emBrazo { from { transform: rotate(-14deg); } to { transform: rotate(8deg); } }
+      @keyframes emAlerta { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-9deg); } 80% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } }
+      @keyframes emCapa { 0%, 100% { opacity: 0.35; } 25% { opacity: 1; } }
+      @keyframes emFlota { from { transform: translateY(1px); } to { transform: translateY(-1.5px); } }
+      html.calm .modulo-ico * { animation: none !important; }
+      @media (prefers-reduced-motion: reduce) { .modulo-ico * { animation: none !important; } }
+
       .modulo-expo { font-size: 0.86rem; padding-right: 1.2rem; }
       .modulo-expo svg { flex: 0 0 auto; opacity: 0.85; }
       .modulo-expo[aria-pressed='true'] svg { opacity: 1; color: var(--peach); }
