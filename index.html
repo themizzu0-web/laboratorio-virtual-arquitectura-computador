@@ -12278,8 +12278,31 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
       }
       html.ampliado3d #v-evo .lab .ficha h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
       html.ampliado3d #v-evo .lab .tl { grid-column: 2; grid-row: 2; margin: 0; }
-      /* Solo en computadora: en pantallas angostas el botón no aparece */
-      @media (max-width: 900px) { #ampliar3d { display: none; } }
+      /* Celular / tablet en vertical: modelo arriba, ficha abajo, línea de tiempo al pie */
+      @media (orientation: portrait) and (max-width: 900px) {
+        html.ampliado3d #v-evo .lab {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 50%) minmax(0, 1fr) auto;
+          gap: 0.6rem; padding: 0.6rem 0.6rem max(0.6rem, env(safe-area-inset-bottom));
+        }
+        html.ampliado3d #v-evo .lab .stage { grid-column: 1; grid-row: 1; border-radius: 16px; }
+        html.ampliado3d #v-evo .lab .ficha { grid-column: 1; grid-row: 2; align-self: stretch; font-size: 0.92rem; padding: 1rem 1.1rem; }
+        html.ampliado3d #v-evo .lab .ficha h3 { font-size: 1.35rem; }
+        html.ampliado3d #v-evo .lab .tl { grid-column: 1; grid-row: 3; }
+      }
+      /* Celular en horizontal: pantalla dividida compacta */
+      @media (orientation: landscape) and (max-height: 520px) {
+        html.ampliado3d #v-evo .lab { gap: 0.6rem 0.9rem; padding: 0.5rem max(0.6rem, env(safe-area-inset-right)) 0.5rem max(0.6rem, env(safe-area-inset-left)); }
+        html.ampliado3d #v-evo .lab .ficha { font-size: 0.82rem; padding: 0.8rem 1rem; align-self: stretch; }
+        html.ampliado3d #v-evo .lab .ficha h3 { font-size: 1.2rem; }
+      }
+      /* En la vista ampliada de pantallas chicas, las 6 generaciones caben en una fila */
+      @media (max-width: 900px), (max-height: 520px) {
+        html.ampliado3d #v-evo .lab .tl { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.3rem; }
+        html.ampliado3d #v-evo .lab .tl button { min-height: 44px; padding: 0.3rem 0.1rem; font-size: 0.85rem; }
+        html.ampliado3d #v-evo .lab .tl button small { display: none; }
+        html.ampliado3d .cerrar3d { top: 8px; right: 8px; }
+      }
       html.ampliado3d .stage .nv { width: 56px; height: 56px; }
       html.ampliado3d .cerrar3d {
         display: grid; place-items: center; position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 5;
@@ -12315,7 +12338,11 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
         const tl = document.getElementById('tl');
         const tlSitio = tl && tl.nextSibling;
         let antes = null;
-        const poner = on => {
+        let conHistoria = false;
+        const poner = (on, desdeAtras) => {
+          // El botón "Atrás" del celular cierra la vista ampliada en vez de salir de la página
+          if (on && !conHistoria) { history.pushState({ ampliado3d: true }, ''); conHistoria = true; }
+          if (!on && conHistoria) { conHistoria = false; if (!desdeAtras) history.back(); }
           document.documentElement.classList.toggle('ampliado3d', on);
           btn.setAttribute('aria-pressed', on ? 'true' : 'false');
           btn.textContent = on ? '⛶ Reducir 3D' : '⛶ Ampliar 3D';
@@ -12331,14 +12358,13 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
         btn.addEventListener('click', () => poner(!activo()));
         x.addEventListener('click', () => poner(false));
         st.addEventListener('dblclick', e => {
-          if (!e.target.closest('button') && !matchMedia('(max-width: 900px)').matches) poner(!activo());
+          if (!e.target.closest('button') && !matchMedia('(pointer: coarse)').matches) poner(!activo());
         });
+        addEventListener('popstate', () => { if (activo()) poner(false, true); });
         // Esc sale primero de la vista ampliada (sin cerrar también el modo exposición)
         document.addEventListener('keydown', e => {
           if (e.key === 'Escape' && activo()) { e.stopImmediatePropagation(); poner(false); }
         }, true);
-        // Si la ventana se vuelve angosta, se cierra (la vista dividida es solo para computadora)
-        matchMedia('(max-width: 900px)').addEventListener('change', e => e.matches && activo() && poner(false));
         // Si se cambia de pilar o de módulo, se cierra
         document.addEventListener('pilar-mostrado', () => activo() && poner(false));
         document.addEventListener('vista-mostrada', e => e.detail.id !== 'v-evo' && activo() && poner(false));
