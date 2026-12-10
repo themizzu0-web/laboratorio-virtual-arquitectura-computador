@@ -52,17 +52,64 @@
 </ol>
 
 <h2>2. Prompts principales</h2>
-<h3>P1. Construcción del Pilar 1 (Google AI Studio)</h3>
-<div class="prompt"><span class="pend">[Pega aquí el prompt principal que usaste en AI Studio para el explorador de generaciones 3D y el simulador Von Neumann vs. Harvard.]</span></div>
+<h3>P1. Construcción del Pilar 1 (Google AI Studio) · prompt inicial</h3>
+<div class="prompt">Crea un index.html de una sola página para un "Laboratorio Virtual de Arquitectura del Computador" (asignatura IS-102, ULEAM). Por ahora solo el diseño base, sin contenido técnico. Estilo visual "ciruela noche con oro rosado": fondo #0E0713 con halos radiales en rosa, violeta y rosa intenso y cuadrícula fina de laboratorio; acento en degradado durazno → rosa → violeta; tipografías Fraunces, Manrope e IBM Plex Mono con respaldo de sistema; tarjetas de cristal, botones en píldora y marcas de esquina tipo laboratorio. Estructura: encabezado y menú de 6 secciones (1 Evolución … 6 Sistemas operativos), con la 2 a la 6 desactivadas ("Próximamente"). Requisitos: responsive, foco visible, prefers-reduced-motion, sin alert(), sin localStorage. Entrega el archivo completo y lista en una línea las decisiones de diseño.</div>
 
-<h3>P2. Encargo común de cada pilar (resumen del prompt usado en Claude Code)</h3>
-<div class="prompt">Construye el Pilar N como fragmento autónomo del index.html único. Reutiliza la paleta y los componentes del Pilar 1. Cada simulador debe mostrar la fórmula y el PROCEDIMIENTO paso a paso, no solo el resultado. Exactitud obligatoria: distingue base 1024 (KiB, MiB, GiB) de base 1000 (kB, MB, Mbps). Sin librerías ni red. Accesible (etiquetas, aria-live, teclado). Antes de terminar: node --check y comprueba los cálculos con 2-3 ejemplos a mano.</div>
+<p class="nota">Nota: los prompts de abajo son la <b>redacción depurada</b> de los encargos reales. El historial original, con mi redacción informal, quedó en el chat de AI Studio (31 mensajes) y en la sesión de Claude Code.</p>
 
-<h3>P3. Requisitos específicos (ejemplo: Pilar 4)</h3>
+<h3>P1b. AI Studio · Revisión del prototipo y alineación con el sílabo</h3>
+<div class="prompt">Contexto: adjunto mi prototipo index.html del Laboratorio Virtual (Pilar 1) y el sílabo oficial de IS-102 (ULEAM 2026-1).
+Tarea: 1) Conserva intactos los 6 modelos 3D procedurales (g1 a g6), la línea de tiempo y toda la interactividad. 2) Compara el contenido con el sílabo y corrige fechas, hitos, nombres de pilares y referencias bibliográficas. 3) Elimina notas de borrador, mensajes flotantes sobre el visor y el texto "arrastra el modelo"; reemplázalos por apuntes técnicos claros sobre la arquitectura de cada generación.
+Formato: devuelve el proyecto actualizado y una lista breve de lo que cambió y por qué.</div>
+
+<h3>P1c. AI Studio · Simulador Von Neumann vs. Harvard</h3>
+<div class="prompt">Agrega debajo del explorador 3D un simulador comparativo. Requisitos: dos vistas lado a lado (a la izquierda CPU y una memoria con un bus compartido; a la derecha CPU con memoria de instrucciones y de datos y dos buses). Paquetes animados INST y DATO que hacen fila en Von Neumann y avanzan en paralelo en Harvard. Botón "Ejecutar" y modo paso a paso con contador de ciclos. Controles deslizantes para elegir cuántas instrucciones y accesos a datos tiene el programa. Fórmulas visibles: Von Neumann ≈ (instrucciones + datos) × t_ciclo; Harvard ≈ máx(instrucciones, datos) × t_ciclo.
+Restricciones: sin librerías externas, respeta prefers-reduced-motion y la paleta ciruela/oro rosado. Devuelve el archivo completo.</div>
+
+<h3>P1d. AI Studio · Navegación por pilares y pestañas de módulo</h3>
+<div class="prompt">Reorganiza la navegación: un desplegable superior de pilares con un riel de avance 1 a 6, y dentro del Pilar 1 dos módulos en pestañas (I · Evolución del computador, II · Von Neumann vs. Harvard). Para que no se confundan con los círculos de los pilares, usa números romanos en un recuadro redondeado con tipografía serif. Dame además 5 ideas alternativas de diseño para diferenciar ambos niveles y aplica la que mejor encaje.</div>
+
+<h3>P1e. AI Studio · Pestañas microchip y Modo exposición</h3>
+<div class="prompt">Dale a las pestañas forma de placa microchip: esquina superior derecha cortada en diagonal, punto de contacto dorado a la izquierda que se ilumina al activarse y una pista de circuito fina que conecta ambas. Añade un botón "Modo exposición" en la misma barra que oculte encabezado, pilares y notas al pie para mostrar a pantalla completa el modelo 3D o el simulador durante una presentación.
+Emblemas vivos: cada placa lleva un pequeño emblema animado (núcleo con órbita en Evolución; dos paquetes en paralelo en Von Neumann vs. Harvard), pero solo se mueve cuando esa pestaña está seleccionada. Quita el aviso de teclas "← / → Navegar · Esc Salir" y cualquier punto brillante en movimiento sobre la pista.</div>
+
+<h3>P1f. AI Studio · Pestaña "Entiéndelo paso a paso" (didáctica)</h3>
+<div class="prompt">Convierte el simulador Von Neumann vs. Harvard en una sección guiada con cinco pestañas, en este orden: 1 Concepto, 2 Paso a paso, 3 Resultado, 4 Practicar, 5 Simulador avanzado.
+1 Concepto: analogía de "un cajero" (Von Neumann) frente a "dos cajeros" (Harvard) con una ilustración y pie descriptivo bajo cada tarjeta. 2 Paso a paso: reemplaza la tabla de casillas pequeñas por dos tarjetas lado a lado que muestren, en cada ciclo, qué instrucción o dato cruza hacia la CPU y cuántos quedan en fila. 3 Resultado: tres tarjetas métricas con figuras geométricas (ahorro directo, reducción de tiempo, ritmo Harvard) y dos tarjetas que expliquen el cálculo de cada arquitectura con los valores actuales. 4 Practicar: ronda de 6 retos variados (cálculo, diagnóstico de escenario, fórmula clave, caso límite) con marcador, racha, barra de progreso y tres niveles de pista por pregunta.
+Criterio: que alguien sin conocimientos previos entienda la diferencia en menos de un minuto.</div>
+
+<h3>P1g. AI Studio · Corrección de errores visuales y limpieza</h3>
+<div class="prompt">1) En la generación 4 el marco superior aparece flotando y girado durante el primer segundo y medio; la causa probable es la interpolación de entrada: corrígela para que el chip aparezca asentado desde el primer fotograma. 2) Elimina los asteriscos de las fichas de generaciones y deja en la nota al pie solo las referencias del sílabo. 3) Suaviza los colores de los halos por generación dentro de la gama ciruela, oro rosado y lavanda (ámbar tenue en válvulas, bronce en transistores, amatista en circuitos integrados, cobre en microprocesadores, índigo en multinúcleo, violeta frío en cuántica); el cambio debe ser continuo y no brusco.</div>
+
+<h3>P1h. AI Studio · Rendimiento del visor 3D</h3>
+<div class="prompt">Analiza por qué la página no se siente fluida y optimiza sin cambiar el diseño. Prioriza: reutilizar un único renderizador three.js al cambiar de generación (no destruir y recrear el lienzo), precargar los modelos en caché sin bloquear la interacción, pausar la animación al cambiar de módulo o pestaña, y aligerar geometrías y texturas de la válvula y el transistor. Después ajusta la inercia de giro: las dos primeras generaciones giran demasiado lento al arrastrar. Explica cada mejora y su efecto esperado.</div>
+
+<h3>P1i. AI Studio · Historia ampliada sin ocupar espacio</h3>
+<div class="prompt">Haz que la ficha de cada generación quede simétrica con el modelo 3D y agrega historia sin robar espacio: un botón "Historia completa" que abra un panel con cómo surgió la tecnología, creadores, datos importantes y curiosidades. Datos exactos y conservadores; si una cifra varía según la fuente, márcala como "aprox.". No inventes.</div>
+
+<h3>P2. Claude Code · Pilares 2 a 6 (encargo común a cada pilar)</h3>
+<div class="prompt">Rol: desarrollador front-end con criterio didáctico. Construye el Pilar N como fragmento autónomo del index.html único.
+Requisitos: reutiliza la paleta y los componentes del Pilar 1; cada simulador muestra la fórmula y el PROCEDIMIENTO paso a paso, no solo el resultado; exactitud obligatoria (distingue base 1024: KiB, MiB, GiB, de base 1000: kB, MB, Mbps); sin librerías ni red; accesible (etiquetas, aria-live, teclado, objetivos táctiles de 44 px); respeta prefers-reduced-motion.
+Verificación antes de terminar: node --check del script y comprobar cada cálculo con 2 o 3 ejemplos hechos a mano.</div>
+
+<h3>P3. Claude Code · Requisitos específicos (ejemplo: Pilar 4)</h3>
 <div class="prompt">Simulador Fetch–Decode–Execute–Store con UC, PC, IR, MAR, MDR, ACC, ALU y RAM de 16 celdas, paso a paso. Analizador de memoria: latencia real (ns) = CL × 2000 / MT/s, comparando kits. Calculadora de dirección efectiva (EA = A + (R)) y modo real x86: Dirección física = Segmento × 16 + Desplazamiento.</div>
 
-<h3>P4. Historia ampliada sin ocupar espacio</h3>
+<h3>P4. Claude Code · Historia completa por generación</h3>
 <div class="prompt">Añade un botón "Historia completa" que abra un diálogo por generación con pestañas: cómo surgió, creadores, máquinas y hitos, datos técnicos y curiosidades. Datos históricos exactos y conservadores; si una cifra varía según la fuente, indícalo con "aprox.". No inventes.</div>
+
+<h3>P5. Claude Code · Publicación y animación de las pestañas</h3>
+<div class="prompt">Sube el proyecto a GitHub, publícalo como sitio web y dame el enlace. Luego dale a las pestañas de los pilares 2 a 6 animaciones al seleccionarse, con el mismo criterio que el Pilar 1: un emblema propio por pestaña que solo se anima cuando está activa (por ejemplo bits que parpadean en conversión, barras que se llenan en medidas, un latido en la CPU), con respeto a prefers-reduced-motion.</div>
+
+<h3>P6. Claude Code · Versión móvil y vista 3D ampliada</h3>
+<div class="prompt">Audita la interfaz a 375 px de ancho y corrige lo que falle: cabecera compacta, pestañas en una sola fila deslizable y fija arriba, diagramas anchos legibles con desplazamiento lateral, sin desborde horizontal, controles táctiles de 44 px. Añade un botón "Ampliar 3D" que complemente el Modo exposición: en computadora el modelo ocupa la mitad izquierda de la pantalla y la ficha con la línea de tiempo la derecha; en celular, el modelo arriba y la ficha abajo (en horizontal, vista dividida). Se sale con Esc, la × o el botón Atrás; en la vista ampliada se ocultan las flechas ‹ ›.</div>
+
+<h3>P7. Claude Code · Resumen "En 30 segundos" por módulo</h3>
+<div class="prompt">Para cada uno de los 24 módulos, escribe una tarjeta plegable con: la idea central en una frase, una analogía cotidiana, tres pasos de qué tocar y qué observar, y la fórmula o regla clave. Lenguaje simple y exactitud técnica; sin inventar controles que el módulo no tenga.</div>
+
+<h3>P8. Claude Code · Inicio con mapa, reto final, glosario y partes del 3D</h3>
+<div class="prompt">1) Inicio: mapa interactivo de un PC por dentro (CPU, RAM, GPU, almacenamiento, buses, sistema operativo) con fichas que enlazan al pilar correspondiente y un recorrido guiado "¿qué pasa cuando abres una foto?". 2) Reto final integrador: 15 preguntas al azar de un banco de 24 (mínimo 2 por pilar), con procedimiento, botón de repaso por pilar y mejor puntaje guardado. 3) Glosario tocable: ~120 términos con definición de una línea, sin falsos positivos (por ejemplo "OR" dentro de "MEMORIA") y con enlace al pilar. 4) Botón "Mostrar partes" en el 3D: etiquetas que siguen al modelo, solo sobre partes que el modelo realmente tiene.
+Verificación: comprobar con node cada respuesta numérica del reto y probar en computadora y en celular.</div>
 
 <h2>3. Auditoría técnica: errores de la IA detectados y corregidos</h2>
 
