@@ -12176,5 +12176,463 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
     addButtons();
   })();
 </script>
-  </body>
+      <!-- ===== Ajustes para celular (≤ 600 px) ===== -->
+    <style id="movil-css">
+      @media (max-width: 600px) {
+        /* Cabecera más compacta: el contenido aparece antes */
+        .meta-line { font-size: 0.66rem; }
+        h1 { font-size: 1.5rem; }
+        .sub { font-size: 0.86rem; margin: 0.35rem 0 0.9rem; }
+
+        /* Pestañas de módulo: una sola fila deslizable y fija arriba al hacer scroll */
+        .modulos-bar {
+          position: sticky; top: 0; z-index: 40;
+          margin: 0 -1rem 1.1rem; padding: 0.45rem 1rem;
+          background: rgba(14, 7, 19, 0.9);
+          -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+          border-bottom: 1px solid var(--line);
+        }
+        .modulos {
+          flex-wrap: nowrap; overflow-x: auto; gap: 0.45rem; width: 100%;
+          scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+          -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, #000 88%, transparent);
+          padding-right: 1.5rem;
+        }
+        .modulos.al-final { -webkit-mask-image: none; mask-image: none; }
+        .modulos::-webkit-scrollbar { display: none; }
+        .modulos .modulo { flex: 0 0 auto; scroll-snap-align: start; min-height: 44px; padding: 0.5rem 1.05rem 0.5rem 0.75rem; font-size: 0.84rem; }
+        .modulos-pista { display: none; }
+        .modulo-expo { display: none; }
+
+        /* Diagramas anchos: tamaño legible y desplazamiento horizontal con aviso */
+        #p4-v-ciclo .p4-svgbox, #p6-v-capas .p6-svgbox, #pilar-5 .p5-card:has(> #p5-svg-dist),
+        #pilar-5 .p5-card:has(> #p5-svg-ret), #pilar-2 div:has(> #p2-al-svg) { overflow-x: auto; }
+        #p4-v-ciclo .p4-svgbox svg { min-width: 700px; }
+        #pilar-3 .p3-svg { min-width: 680px; }
+        #p6-v-capas .p6-svgbox svg { min-width: 520px; }
+        #p5-svg-dist, #p5-svg-ret { min-width: 400px; }
+        #p2-al-svg { min-width: 460px; }
+        #p4-v-ciclo .p4-svgbox::after, #pilar-3 .p3-svgwrap::after, #p6-v-capas .p6-svgbox::after {
+          content: '← Desliza para ver todo el diagrama →';
+          display: block; position: sticky; left: 0; width: min(100%, calc(100vw - 2.6rem));
+          padding: 0.35rem 0 0.15rem; text-align: center;
+          font: 600 0.72rem var(--sans); color: var(--muted);
+        }
+
+        /* TRIM: las 8 páginas no caben en una fila */
+        #pilar-5 .p5-pg-row { grid-template-columns: repeat(4, 1fr); }
+        #pilar-5 .p5-pg { font-size: 0.7rem; }
+
+        /* Letra mínima legible */
+        #pilar-6 .p6-seg { font-size: 0.7rem; }
+      }
+      /* Pantallas táctiles: deslizadores y casillas más fáciles de tocar */
+      @media (pointer: coarse) {
+        .pilar-vista input[type='range'] { min-height: 40px; }
+        .pilar-vista input[type='checkbox'], .pilar-vista input[type='radio'] { min-width: 24px; min-height: 24px; }
+      }
+    </style>
+    <script id="movil-js">
+      (() => {
+        /* Mantiene a la vista la pestaña activa dentro de la fila deslizable */
+        const centrar = id => {
+          const t = document.querySelector(`.modulo[role="tab"][data-vista="${id}"]`);
+          const fila = t && t.closest('.modulos');
+          if (!fila || fila.scrollWidth <= fila.clientWidth) return;
+          const dx = t.getBoundingClientRect().left - fila.getBoundingClientRect().left;
+          fila.scrollTo({ left: fila.scrollLeft + dx - 12, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+        };
+        document.addEventListener('vista-mostrada', e => centrar(e.detail.id));
+        /* Quita el degradado de "hay más" cuando se llegó al final de la fila */
+        document.querySelectorAll('.modulos').forEach(f => {
+          const marcar = () => f.classList.toggle('al-final', f.scrollLeft + f.clientWidth >= f.scrollWidth - 4);
+          f.addEventListener('scroll', marcar, { passive: true });
+          addEventListener('resize', marcar);
+          marcar();
+        });
+      })();
+    </script>
+      <!-- ===== Ampliar el modelo 3D a pantalla completa (complementa el modo exposición) ===== -->
+    <style id="ampliar3d-css">
+      .cerrar3d, .cap3d { display: none; }
+      html.ampliado3d { overflow: hidden; }
+      html.ampliado3d main { z-index: 300; }
+      /* Pantalla dividida: modelo 3D a la izquierda, ficha y línea de tiempo a la derecha */
+      html.ampliado3d #v-evo .lab {
+        position: fixed; inset: 0; z-index: 300;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto;
+        gap: 1.2rem 1.6rem; align-items: stretch;
+        padding: clamp(0.8rem, 2.4vw, 1.8rem);
+        background: radial-gradient(circle at 25% 40%, #241030, var(--bg) 70%);
+        animation: ampliaEntra 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      html.ampliado3d #v-evo .lab .stage {
+        grid-column: 1; grid-row: 1 / -1;
+        height: 100%; max-height: none; aspect-ratio: auto;
+      }
+      html.ampliado3d #v-evo .lab .ficha {
+        grid-column: 2; grid-row: 1; align-self: center;
+        max-height: 100%; overflow-y: auto; font-size: 1.06rem;
+      }
+      html.ampliado3d #v-evo .lab .ficha h3 { font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+      html.ampliado3d #v-evo .lab .tl { grid-column: 2; grid-row: 2; margin: 0; }
+      /* Solo en computadora: en pantallas angostas el botón no aparece */
+      @media (max-width: 900px) { #ampliar3d { display: none; } }
+      html.ampliado3d .stage .nv { width: 56px; height: 56px; }
+      html.ampliado3d .cerrar3d {
+        display: grid; place-items: center; position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; z-index: 5;
+        width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+        border: 1px solid var(--line-hi); background: rgba(14, 7, 19, 0.75); color: var(--ink); font: 600 1.4rem/1 var(--sans);
+      }
+      html.ampliado3d .cerrar3d:hover { background: rgba(228, 143, 166, 0.2); }
+      .cerrar3d:focus-visible, #ampliar3d:focus-visible { outline: 2px solid var(--rose-gold); outline-offset: 3px; }
+      @keyframes ampliaEntra { from { opacity: 0; transform: scale(0.98); } }
+      html.calm.ampliado3d #v-evo .lab { animation: none; }
+      @media (prefers-reduced-motion: reduce) { html.ampliado3d #v-evo .lab { animation: none; } }
+      /* En modo exposición, el botón se destaca */
+      html.expo #ampliar3d { border-color: var(--line-hi); color: var(--ink); }
+    </style>
+    <script id="ampliar3d-js">
+      (() => {
+        const st = document.getElementById('stage');
+        const pie = document.querySelector('#v-evo .controles-pie');
+        if (!st || !pie) return;
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'calma'; btn.id = 'ampliar3d';
+        btn.setAttribute('aria-pressed', 'false');
+        btn.title = 'Ver el modelo 3D a pantalla completa (Esc para salir; también doble clic sobre el modelo)';
+        btn.textContent = '⛶ Ampliar 3D';
+        pie.append(btn);
+
+        const x = document.createElement('button');
+        x.type = 'button'; x.className = 'cerrar3d'; x.setAttribute('aria-label', 'Salir de la vista ampliada'); x.textContent = '×';
+        st.append(x);
+
+        // La línea de tiempo se muda junto a la ficha mientras dura la vista ampliada
+        const lab = st.closest('.lab');
+        const tl = document.getElementById('tl');
+        const tlSitio = tl && tl.nextSibling;
+        let antes = null;
+        const poner = on => {
+          document.documentElement.classList.toggle('ampliado3d', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.textContent = on ? '⛶ Reducir 3D' : '⛶ Ampliar 3D';
+          if (tl && lab) {
+            if (on) lab.append(tl);
+            else tlSitio ? tlSitio.parentNode.insertBefore(tl, tlSitio) : lab.after(tl);
+          }
+          if (on) { antes = document.activeElement; x.focus(); }
+          else if (antes && antes.focus) antes.focus();
+          requestAnimationFrame(() => { if (window.a3Scan) window.a3Scan(); });
+        };
+        const activo = () => document.documentElement.classList.contains('ampliado3d');
+        btn.addEventListener('click', () => poner(!activo()));
+        x.addEventListener('click', () => poner(false));
+        st.addEventListener('dblclick', e => {
+          if (!e.target.closest('button') && !matchMedia('(max-width: 900px)').matches) poner(!activo());
+        });
+        // Esc sale primero de la vista ampliada (sin cerrar también el modo exposición)
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape' && activo()) { e.stopImmediatePropagation(); poner(false); }
+        }, true);
+        // Si la ventana se vuelve angosta, se cierra (la vista dividida es solo para computadora)
+        matchMedia('(max-width: 900px)').addEventListener('change', e => e.matches && activo() && poner(false));
+        // Si se cambia de pilar o de módulo, se cierra
+        document.addEventListener('pilar-mostrado', () => activo() && poner(false));
+        document.addEventListener('vista-mostrada', e => e.detail.id !== 'v-evo' && activo() && poner(false));
+      })();
+    </script>
+      <!-- ===== "En 30 segundos": resumen simple por módulo ===== -->
+    <style id="r30-css">
+      .r30 { margin: 0.2rem 0 1.4rem; border: 1px solid var(--line-hi); border-radius: 16px;
+        background: linear-gradient(135deg, rgba(247, 211, 190, 0.08), rgba(155, 120, 216, 0.08)); }
+      .r30 > summary { list-style: none; cursor: pointer; display: flex; gap: 0.7rem; align-items: flex-start;
+        padding: 0.85rem 1.1rem; min-height: 44px; border-radius: 16px; }
+      .r30 > summary::-webkit-details-marker { display: none; }
+      .r30 > summary:focus-visible { outline: 2px solid var(--rose-gold); outline-offset: 2px; }
+      .r30-ico { flex: 0 0 auto; font-size: 1.15rem; line-height: 1.5; }
+      .r30-idea { flex: 1; color: var(--ink); font-weight: 600; line-height: 1.5; }
+      .r30-idea small { display: block; margin-top: 0.15rem; font: 600 0.72rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose-gold); }
+      .r30-mas { flex: 0 0 auto; align-self: center; font: 600 0.78rem var(--sans); color: var(--muted); white-space: nowrap; }
+      .r30[open] .r30-mas { color: var(--rose-gold); }
+      .r30-cuerpo { padding: 0 1.1rem 1rem 2.95rem; display: grid; gap: 0.7rem; animation: r30Abre 0.3s ease-out; }
+      .r30-cuerpo h4 { margin: 0 0 0.15rem; font: 700 0.74rem var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose-gold); }
+      .r30-cuerpo p, .r30-cuerpo ol { margin: 0; }
+      .r30-cuerpo ol { padding-left: 1.2rem; display: grid; gap: 0.25rem; }
+      .r30-clave { font-family: var(--mono); font-size: 0.86rem; color: var(--peach); background: rgba(255, 255, 255, 0.04);
+        border-left: 3px solid var(--rose); border-radius: 6px; padding: 0.45rem 0.7rem; }
+      @keyframes r30Abre { from { opacity: 0; transform: translateY(-4px); } }
+      html.calm .r30-cuerpo { animation: none; }
+      @media (prefers-reduced-motion: reduce) { .r30-cuerpo { animation: none; } }
+      @media (max-width: 600px) { .r30-cuerpo { padding-left: 1.1rem; } .r30-mas { display: none; } }
+    </style>
+    <script id="r30-js">
+      (() => {
+        const R = {
+  "v-evo": {
+    "idea": "Los computadores evolucionaron por generaciones: cada cambio de tecnología los hizo más pequeños, rápidos y baratos.",
+    "analogia": "Es como la evolución del transporte: cada nueva etapa lleva a más gente, más rápido y gastando menos, pero sigue siendo transporte.",
+    "pasos": [
+      "Pulsa las flechas «Generación anterior» y «Generación siguiente» para recorrer la historia.",
+      "Lee la ficha: Tecnología, Memoria, Software e Hito de cada generación.",
+      "Pulsa «Detener animaciones» si te distrae, o «Centrar modelo 3D»."
+    ],
+    "clave": ""
+  },
+  "v-arch": {
+    "idea": "Von Neumann usa un solo camino para instrucciones y datos; Harvard usa dos caminos separados y puede enviar ambos a la vez.",
+    "analogia": "Un banco con un solo cajero atiende una persona por vez; con dos cajeros se atienden dos a la vez, siempre que haya clientes para ambos.",
+    "pasos": [
+      "Mueve los deslizadores «Instrucciones» y «Datos» (o elige un ejemplo preparado).",
+      "En «2 · Paso a paso» pulsa «Siguiente ciclo →» y compara ambas arquitecturas.",
+      "En «3 · Resultado» mira el ahorro de ciclos y la reducción de tiempo."
+    ],
+    "clave": "Von Neumann: ciclos = instrucciones + datos. Harvard: ciclos = máx(instrucciones, datos)."
+  },
+  "p2-v-conv": {
+    "idea": "Un mismo número se puede escribir en decimal, binario, octal o hexadecimal; cambia la forma de escribirlo, no su valor.",
+    "analogia": "Es como decir un precio en dólares, en centavos o en billetes y monedas: la cantidad es la misma, solo cambia cómo la expresas.",
+    "pasos": [
+      "Elige la «Base de entrada», escribe un «Número» o pulsa un ejemplo.",
+      "Mira las cuatro salidas y abre el «Procedimiento» para ver cómo se convierte.",
+      "Haz clic en las casillas de bits o prueba «+ 1»."
+    ],
+    "clave": "Valor = suma de (bit × 2^posición). 4 bits = 1 dígito hex; 1 byte = 8 bits = 2 dígitos hex (00 a FF)."
+  },
+  "p2-v-med": {
+    "idea": "El almacenamiento se mide en bytes (el sistema operativo suele usar base 1024) y la transmisión en bits por segundo (base 1000).",
+    "analogia": "Es como medir una piscina en litros y el caño que la llena en gotas por segundo: antes de comparar, hay que convertir al mismo tipo de unidad.",
+    "pasos": [
+      "En el caso del disco de 1 TB cambia capacidad y unidad.",
+      "En «¿Cuánto tarda una descarga?» ajusta tamaño, velocidad y «Aprovechamiento real del enlace».",
+      "En «Convertidor de unidades» elige «De» y «A» entre kB, KiB y más."
+    ],
+    "clave": "Bytes = bits ÷ 8. GB = 1000³ B; GiB = 1024³ B. Tiempo = tamaño en bits ÷ velocidad en bit/s."
+  },
+  "p2-v-bool": {
+    "idea": "Las compuertas lógicas combinan 0 y 1 para tomar decisiones; con ellas se construye toda la computación.",
+    "analogia": "Una puerta con dos cerraduras: AND exige abrir las dos, OR basta con que abras una, NOT invierte el resultado.",
+    "pasos": [
+      "Elige una compuerta (AND, OR, NOT...) y activa «Entrada A» y «Entrada B».",
+      "Mira cómo se resalta la fila de la tabla de verdad que corresponde.",
+      "Prueba «A XOR B» con píxeles y los interruptores de la alarma."
+    ],
+    "clave": "AND = 1 solo si ambas entradas son 1; OR = 1 si alguna es 1; XOR = 1 si las entradas son distintas."
+  },
+  "p2-v-quiz": {
+    "idea": "Un mini reto de 5 preguntas para comprobar conversiones de bases, unidades y compuertas.",
+    "analogia": "Es como un ensayo antes del examen: sirve para ver qué ya dominas y qué te falta repasar.",
+    "pasos": [
+      "Lee cada pregunta y, si necesitas ayuda, usa los simuladores de los módulos anteriores.",
+      "Elige una respuesta y observa el procedimiento correcto que aparece.",
+      "Repasa el módulo correspondiente en las preguntas que fallaste."
+    ],
+    "clave": ""
+  },
+  "p3-v-placa": {
+    "idea": "La placa base conecta CPU, memoria, almacenamiento y puertos mediante buses; cada zona tiene una función concreta.",
+    "analogia": "Es como el plano de una ciudad: las calles (buses) comunican barrios distintos, como CPU, RAM, discos y puertos.",
+    "pasos": [
+      "Haz clic (o Tab y Enter) en una zona del esquema, como CPU.",
+      "Lee la ficha que aparece a la derecha con la función del componente.",
+      "Si prefieres, elige la zona en la lista de chips debajo del esquema."
+    ],
+    "clave": ""
+  },
+  "p3-v-ens": {
+    "idea": "Armar un PC exige que los componentes sean compatibles y estén equilibrados: lo incompatible no arranca y un cuello de botella frena a los demás.",
+    "analogia": "Es como armar un menú de cocina: los ingredientes deben combinar entre sí, y la cocina entera va al ritmo de su paso más lento.",
+    "pasos": [
+      "Carga un ejemplo con «1 · Configuración correcta (Gaming)» o los otros dos.",
+      "Cambia «Perfil de uso», «Placa base», «Procesador», RAM y «Fuente de poder (W)».",
+      "Lee el informe: incompatibilidades, cuellos de botella y puntuación de adecuación."
+    ],
+    "clave": "Incompatibilidad = no arranca o no se monta; cuello de botella = funciona, pero un componente limita al resto."
+  },
+  "p3-v-bus": {
+    "idea": "Un bus rinde según cuántas transferencias hace por segundo y cuántos bits mueve a la vez; hay buses de direcciones, datos y control.",
+    "analogia": "Una autopista: la velocidad es los vehículos que pasan por segundo, el ancho es el número de carriles, y más canales son autopistas paralelas.",
+    "pasos": [
+      "En el bus paralelo cambia «Frecuencia», «Ancho del bus (bits)» y «Canales en paralelo».",
+      "Mueve el deslizador «Líneas del bus de direcciones» y mira la memoria direccionable.",
+      "Elige LECTURA o ESCRITURA y pulsa «Paso» para ver los tres buses."
+    ],
+    "clave": "MB/s = MT/s × bits ÷ 8 × canales. Memoria direccionable = 2^n bytes (n = líneas de direcciones)."
+  },
+  "p3-v-es": {
+    "idea": "Cada puerto tiene una velocidad máxima distinta: b minúscula son bits, B mayúscula son bytes, y se divide entre 8.",
+    "analogia": "Es como comparar ríos por litros por segundo: para saber cuánto tarda en llenarse un tanque, divides su tamaño entre ese caudal.",
+    "pasos": [
+      "Escribe el «Tamaño del archivo a copiar (GB, base 1000)».",
+      "Compara en la tabla la velocidad máxima y los MB/s de cada puerto.",
+      "Mira el tiempo ideal de copia; en la práctica será mayor."
+    ],
+    "clave": "MB/s = Mbps ÷ 8 (base 1000: 1 Gbps = 1000 Mbps). Tiempo ideal = tamaño ÷ velocidad."
+  },
+  "p4-v-ciclo": {
+    "idea": "La CPU repite sin parar el ciclo captura, decodificación, ejecución y almacenamiento, cambiando registros en cada micro-paso.",
+    "analogia": "Es como seguir una receta: lees el paso, lo entiendes, lo haces y guardas el resultado; luego pasas al siguiente.",
+    "pasos": [
+      "Elige un programa de ejemplo y pulsa «Paso (micro-paso)» varias veces.",
+      "Observa qué registro se ilumina en rosa (cambia) y cuál en violeta (origen).",
+      "Edita la RAM o usa «Instrucción completa», «Ejecutar» y «Velocidad»."
+    ],
+    "clave": "Instrucción de 8 bits = OOOO DDDD (4 bits de opcode + 4 de dirección). Ejemplo: 29h = ADD 9."
+  },
+  "p4-v-cpu": {
+    "idea": "Un procesador tiene núcleos e hilos, usa una arquitectura (x86 o ARM) y su nombre comercial codifica gama y generación.",
+    "analogia": "Un núcleo es un cocinero; con SMT ese cocinero aprovecha los tiempos muertos para atender dos pedidos, pero no rinde el doble.",
+    "pasos": [
+      "Mueve «P-cores» y «E-cores» y marca o desmarca SMT / Hyper-Threading.",
+      "Elige una operación para comparar x86 (CISC) con ARM (RISC).",
+      "Escribe un «Modelo del procesador» y mira cómo se desglosa su nombre."
+    ],
+    "clave": "Hilos lógicos = P-cores × 2 (con SMT) + E-cores × 1."
+  },
+  "p4-v-mem": {
+    "idea": "La velocidad real de la RAM se juzga por su latencia en nanosegundos y su ancho de banda, no solo por el número que anuncia.",
+    "analogia": "Es como un camión: la latencia es cuánto tarda en llegar el primer pedido y el ancho de banda es cuánta carga lleva por viaje.",
+    "pasos": [
+      "En el analizador, edita los kits (MT/s y CL) y elige «Canales».",
+      "Compara la latencia en ns y el ancho de banda de cada kit.",
+      "Elige un nivel de la jerarquía y prueba «Escribir 1» en el mini-laboratorio DRAM."
+    ],
+    "clave": "Latencia (ns) = CL × 2000 ÷ MT/s. Ancho de banda por canal (MB/s) = MT/s × 64 ÷ 8."
+  },
+  "p4-v-ea": {
+    "idea": "La dirección efectiva (EA) es la dirección real de memoria de donde sale el dato, según el modo de direccionamiento que se use.",
+    "analogia": "Es como una dirección postal: a veces te dan la casa exacta, a veces un papel que dice dónde buscarla, o te dicen a cuántas casas de otra.",
+    "pasos": [
+      "Elige un modo de direccionamiento y cambia A, R1, Rbase, Rindice, PC o SP.",
+      "Mira el cálculo paso a paso de la EA y el operando.",
+      "En segmento:desplazamiento escribe «Segmento (hex)» y «Desplazamiento (hex)» y compara parejas."
+    ],
+    "clave": "Registro base: EA = A + (Rbase). Indexado: EA = A + (Rindice). Física = segmento × 16 + desplazamiento."
+  },
+  "p5-v-hdd": {
+    "idea": "Un HDD pierde tiempo moviendo cabezal y esperando el giro; un SSD no tiene piezas móviles y gana sobre todo con archivos pequeños.",
+    "analogia": "Un HDD es un bibliotecario que camina al estante y espera que gire la tabla; un SSD es una búsqueda directa en un catálogo digital.",
+    "pasos": [
+      "Elige RPM del HDD, tipo de SSD y carga secuencial o aleatoria.",
+      "Mueve «Tamaño del archivo grande» o «Cantidad de archivos pequeños».",
+      "Pulsa «▶ Leer con ambos discos» y compara los tiempos."
+    ],
+    "clave": "Latencia rotacional media = 0,5 × 60 000 ÷ RPM (ms). Tiempo HDD = búsqueda + rotación + tamaño ÷ velocidad."
+  },
+  "p5-v-nand": {
+    "idea": "Cuantos más bits guarda una celda NAND, más capacidad por precio, pero menos resistencia, velocidad y retención de datos.",
+    "analogia": "Es como un vaso con marcas: con dos niveles es fácil leer cuánto hay, con dieciséis marcas cualquier error de lectura te confunde.",
+    "pasos": [
+      "Elige el tipo de celda (SLC, MLC, TLC o QLC) y compara la tabla.",
+      "Pulsa «Simular 2 000 reescrituras» con y sin «Wear leveling activado».",
+      "Prueba «Ejecutar recolección de basura» con TRIM y mueve los deslizadores de retención."
+    ],
+    "clave": "Estados por celda = 2^bits (SLC 2, MLC 4, TLC 8, QLC 16). Vida consumida = ciclos ÷ ciclos P/E máximos."
+  },
+  "p5-v-321": {
+    "idea": "La regla 3-2-1-1-0 pide 3 copias, 2 tipos de medio, 1 fuera del sitio, 1 inmutable o desconectada y 0 errores al restaurar.",
+    "analogia": "Es como guardar copias de la llave de casa: una contigo, otra en casa de un familiar y otra en una caja fuerte, y probar que abren.",
+    "pasos": [
+      "Carga un escenario, por ejemplo «Estudiante con USB» o «Empezar de cero».",
+      "Pulsa «+ Añadir copia» o edita tus copias (medio, ubicación, inmutabilidad, verificación).",
+      "Lee el informe del auditor y corrige las reglas que no se cumplen."
+    ],
+    "clave": "3 copias · 2 medios · 1 fuera del sitio · 1 inmutable o desconectada · 0 errores al verificar."
+  },
+  "p5-v-crisis": {
+    "idea": "Practicas diagnosticar problemas de discos: primero la causa raíz y luego la solución adecuada, con una justificación técnica.",
+    "analogia": "Es como un médico de urgencias: primero identifica qué enfermedad causa los síntomas y solo después elige el tratamiento.",
+    "pasos": [
+      "Lee con atención los síntomas del caso.",
+      "Elige la causa raíz entre las opciones y lee la justificación.",
+      "Elige la solución adecuada; son 12 puntos en total (6 casos)."
+    ],
+    "clave": "Cada decisión vale 1 punto: causa raíz + solución, máximo 12."
+  },
+  "p5-v-mant": {
+    "idea": "Cuatro tareas básicas con discos: elegir MBR o GPT, formatear, desfragmentar solo en HDD y clonar con espacio suficiente.",
+    "analogia": "Es como ordenar una bodega: se define el plano (particiones), se vacía con o sin limpiar (formato), se agrupan cajas (desfragmentar) y se copia a otra.",
+    "pasos": [
+      "En Particiones elige la «Capacidad del disco», las particiones y MBR o GPT.",
+      "Prueba «Formato rápido» y «Formato completo» y mira qué pasa con los datos.",
+      "Prueba «Desfragmentar / optimizar» en HDD y SSD, y la clonación."
+    ],
+    "clave": "Límite MBR = 2³² sectores × 512 B = 2 TiB. Formato completo: tiempo = tamaño ÷ velocidad de escritura."
+  },
+  "p6-v-capas": {
+    "idea": "Las aplicaciones no tocan el hardware: piden al sistema operativo mediante una llamada al sistema, y la CPU cambia de modo usuario a modo kernel.",
+    "analogia": "Es como pedir un plato en un restaurante: no entras a la cocina, se lo pides al mesero, que sí tiene acceso y te lo trae.",
+    "pasos": [
+      "Elige un «Escenario»: guardar archivo (write) o leer del teclado (read).",
+      "Pulsa «Paso» y mira cómo cambia el modo (anillo 3 a anillo 0).",
+      "Observa la frontera usuario/kernel, la pila activa y el estado del proceso."
+    ],
+    "clave": "Modo usuario = anillo 3 (limitado); modo kernel = anillo 0 (acceso total). Linux x86-64: read = 0, write = 1."
+  },
+  "p6-v-proc": {
+    "idea": "Un programa es un archivo quieto en disco; un proceso es ese programa en ejecución, y Round Robin reparte la CPU en turnos llamados quantum.",
+    "analogia": "Es como una receta en un libro (programa) frente a un cocinero cocinándola (proceso); Round Robin da a cada cocinero la estufa por turnos iguales.",
+    "pasos": [
+      "Pulsa «Abrir otra copia» y observa cómo aparecen más procesos en RAM.",
+      "Mueve el deslizador «Quantum» y la «Duración de la E/S (ticks)».",
+      "Usa «Paso (1 tick)» o «Ejecutar todo» y mira el diagrama de Gantt."
+    ],
+    "clave": "Retorno = Fin − Llegada. Espera = Retorno − Ráfaga − Tiempo bloqueado."
+  },
+  "p6-v-mem": {
+    "idea": "La memoria virtual divide el espacio del proceso en páginas y la RAM en marcos; si falta la página, hay fallo de página.",
+    "analogia": "Es como una biblioteca con poco espacio en la mesa: traes del depósito solo los libros que usas y devuelves los más antiguos.",
+    "pasos": [
+      "Elige «Tamaño de página (T)» y una dirección virtual DV.",
+      "Pulsa «Acceder a la dirección» y lee el procedimiento paso a paso.",
+      "Repite con otras DV y observa fallos de página y la tabla."
+    ],
+    "clave": "p = ⌊DV ÷ T⌋; d = DV mod T; DF = marco × T + d."
+  },
+  "p6-v-esc": {
+    "idea": "No hay un sistema operativo ni un sistema de archivos mejor en general: depende del escenario, y el veredicto lo marca el criterio más débil.",
+    "analogia": "Es como elegir un vehículo: una moto sirve en tráfico, una camioneta para carga; el mejor depende del viaje, no de la marca.",
+    "pasos": [
+      "Elige un escenario, un sistema operativo y un sistema de archivos con los chips.",
+      "Lee el veredicto y qué criterio fue el más débil.",
+      "Prueba «8 GB → FAT32» y luego «8 GB → exFAT»."
+    ],
+    "clave": "FAT32: máximo por archivo = 2³² − 1 B = 4 GiB − 1 B. GB = 10⁹ B; GiB = 2³⁰ B."
+  },
+  "p6-v-boot": {
+    "idea": "Al encender, el firmware (BIOS o UEFI) prueba el hardware y busca el cargador que arranca el sistema operativo.",
+    "analogia": "Es como abrir un local: el encargado (firmware) revisa luces y cajas, y luego busca al gerente (sistema operativo) para que tome el mando.",
+    "pasos": [
+      "Elige «BIOS (Legacy) + MBR» o «UEFI + GPT».",
+      "Pulsa «Paso» y mira cada fase del arranque y la estructura del disco.",
+      "Compara la tabla BIOS frente a UEFI: particiones, límite de disco y Secure Boot."
+    ],
+    "clave": "BIOS + MBR: disco hasta 2 TiB, 4 particiones primarias. UEFI + GPT: 128 particiones por defecto, Secure Boot."
+  }
+};
+        const el = (tag, txt, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+        Object.entries(R).forEach(([id, r]) => {
+          const panel = document.getElementById(id);
+          if (!panel || panel.querySelector('.r30')) return;
+          const d = el('details', null, 'r30');
+          const s = el('summary');
+          const idea = el('span', null, 'r30-idea');
+          idea.append(el('small', 'En 30 segundos'), document.createTextNode(r.idea));
+          s.append(el('span', '💡', 'r30-ico'), idea, el('span', 'Ver analogía y pasos ▾', 'r30-mas'));
+          const c = el('div', null, 'r30-cuerpo');
+          const a = el('div'); a.append(el('h4', 'Piénsalo así'), el('p', r.analogia)); c.append(a);
+          if (r.pasos && r.pasos.length) {
+            const p = el('div'); const ol = el('ol');
+            r.pasos.forEach(x => ol.append(el('li', x)));
+            p.append(el('h4', 'Prueba esto'), ol); c.append(p);
+          }
+          if (r.clave) { const k = el('div'); k.append(el('h4', 'Lo que debes recordar'), el('p', r.clave, 'r30-clave')); c.append(k); }
+          d.append(s, c);
+          const h2 = panel.querySelector('h2');
+          h2 ? h2.after(d) : panel.prepend(d);
+        });
+      })();
+    </script>  </body>
 </html>
