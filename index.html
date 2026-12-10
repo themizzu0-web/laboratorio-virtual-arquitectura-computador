@@ -320,6 +320,49 @@
         color: var(--muted);
       }
 
+      /* Etiquetas de partes del modelo 3D (botón "Mostrar partes") */
+      .a3l {
+        position: absolute;
+        inset: 0;
+        z-index: 3; /* debajo de las flechas ‹ › (z 4), para no taparlas */
+        pointer-events: none;
+        overflow: hidden;
+      }
+      @media (pointer: coarse) { .a3p { min-height: 40px; } }
+      .a3l[hidden] { display: none; }
+      .a3l svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .a3l line { stroke: var(--line-hi); stroke-width: 1.2; }
+      .a3l circle { fill: var(--rose); stroke: rgba(14, 7, 19, 0.85); stroke-width: 1.5; }
+      .a3p {
+        position: absolute;
+        left: 0;
+        top: 0;
+        pointer-events: auto;
+        cursor: pointer;
+        text-align: left;
+        max-width: 46%;
+        min-height: 34px;
+        padding: 0.3rem 0.55rem;
+        border: 1px solid var(--line-hi);
+        border-radius: 10px;
+        background: rgba(14, 7, 19, 0.78);
+        color: var(--ink);
+        font: 600 12px/1.25 var(--sans);
+        -webkit-backdrop-filter: blur(3px);
+        backdrop-filter: blur(3px);
+        animation: a3pIn 0.3s ease both;
+        transition: opacity 0.2s ease, background 0.2s ease;
+      }
+      .a3p:hover { background: rgba(48, 22, 64, 0.92); }
+      .a3p:focus-visible { outline: 2px solid var(--rose-gold); outline-offset: 2px; }
+      .a3p[data-bk] { opacity: 0.2; pointer-events: none; }
+      .a3p .d { display: none; margin-top: 0.2rem; font-weight: 400; color: var(--muted); }
+      .a3p[aria-expanded='true'] { max-width: 62%; z-index: 2; background: rgba(14, 7, 19, 0.95); }
+      .a3p[aria-expanded='true'] .d { display: block; }
+      @keyframes a3pIn { from { opacity: 0; } }
+      html.calm .a3p { animation: none; transition: none; }
+      @media (prefers-reduced-motion: reduce) { .a3p { animation: none; transition: none; } }
+
       .ficha {
         position: relative;
         overflow: hidden;
@@ -1598,13 +1641,629 @@
           <button type="button" class="pilar-btn" id="pilar-btn" aria-haspopup="true" aria-expanded="false" aria-controls="pilar-menu">
             <span class="pm-n">1</span><span class="pilar-txt">Pilar 1 · Evolución</span><span class="pilar-chev" aria-hidden="true">▾</span>
           </button>
-          <ol class="pilar-riel" aria-label="Avance por pilares"><li><button type="button" class="dot" data-pilar="1" aria-current="page" aria-label="Pilar 1: Evolución">1</button></li><li><button type="button" class="dot" data-pilar="2" aria-label="Pilar 2: Numeración y medidas">2</button></li><li><button type="button" class="dot" data-pilar="3" aria-label="Pilar 3: Placa, buses y E/S">3</button></li><li><button type="button" class="dot" data-pilar="4" aria-label="Pilar 4: CPU y memoria">4</button></li><li><button type="button" class="dot" data-pilar="5" aria-label="Pilar 5: Almacenamiento y respaldo">5</button></li><li><button type="button" class="dot" data-pilar="6" aria-label="Pilar 6: Sistema operativo">6</button></li></ol>
+          <ol class="pilar-riel" aria-label="Avance por pilares"><li><button type="button" class="dot" data-pilar="0" aria-label="Inicio: mapa del computador y reto final">⌂</button></li><li><button type="button" class="dot" data-pilar="1" aria-current="page" aria-label="Pilar 1: Evolución">1</button></li><li><button type="button" class="dot" data-pilar="2" aria-label="Pilar 2: Numeración y medidas">2</button></li><li><button type="button" class="dot" data-pilar="3" aria-label="Pilar 3: Placa, buses y E/S">3</button></li><li><button type="button" class="dot" data-pilar="4" aria-label="Pilar 4: CPU y memoria">4</button></li><li><button type="button" class="dot" data-pilar="5" aria-label="Pilar 5: Almacenamiento y respaldo">5</button></li><li><button type="button" class="dot" data-pilar="6" aria-label="Pilar 6: Sistema operativo">6</button></li></ol>
         </div>
-        <div class="pilar-menu" id="pilar-menu" role="group" aria-label="Pilares del curso" hidden><button type="button" class="pm-item" data-pilar="1" aria-current="page"><span class="pm-n">1</span>Evolución</button><button type="button" class="pm-item" data-pilar="2"><span class="pm-n">2</span><span>Numeración y medidas</span></button><button type="button" class="pm-item" data-pilar="3"><span class="pm-n">3</span><span>Placa, buses y E/S</span></button><button type="button" class="pm-item" data-pilar="4"><span class="pm-n">4</span><span>CPU y memoria</span></button><button type="button" class="pm-item" data-pilar="5"><span class="pm-n">5</span><span>Almacenamiento y respaldo</span></button><button type="button" class="pm-item" data-pilar="6"><span class="pm-n">6</span><span>Sistema operativo</span></button></div>
+        <div class="pilar-menu" id="pilar-menu" role="group" aria-label="Pilares del curso" hidden><button type="button" class="pm-item" data-pilar="0"><span class="pm-n">⌂</span><span>Inicio · mapa y reto final</span></button><button type="button" class="pm-item" data-pilar="1" aria-current="page"><span class="pm-n">1</span>Evolución</button><button type="button" class="pm-item" data-pilar="2"><span class="pm-n">2</span><span>Numeración y medidas</span></button><button type="button" class="pm-item" data-pilar="3"><span class="pm-n">3</span><span>Placa, buses y E/S</span></button><button type="button" class="pm-item" data-pilar="4"><span class="pm-n">4</span><span>CPU y memoria</span></button><button type="button" class="pm-item" data-pilar="5"><span class="pm-n">5</span><span>Almacenamiento y respaldo</span></button><button type="button" class="pm-item" data-pilar="6"><span class="pm-n">6</span><span>Sistema operativo</span></button></div>
       </div>
     </header>
 
     <main id="contenido-principal">
+<style>
+#pilar-0 { --p0-ok: #8ee0b0; --p0-teal: #7fd6e0; --p0-amber: #f0b86e; }
+#pilar-0 .p0-lead { color: var(--muted); max-width: 70ch; margin: -0.3rem 0 1.1rem; }
+#pilar-0 .p0-lead strong { color: var(--peach); font-weight: 600; }
+#pilar-0 .p0-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; }
+#pilar-0 .p0-btn { min-height: 44px; padding: 0.45rem 1.1rem; border-radius: 999px; cursor: pointer; font: 600 0.9rem var(--sans); color: var(--ink); border: 1px solid var(--line-hi); background: rgba(255,255,255,0.03); transition: background 0.2s, border-color 0.2s; }
+#pilar-0 .p0-btn:hover:not(:disabled) { background: rgba(228,143,166,0.14); border-color: var(--rose-gold); }
+#pilar-0 .p0-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+#pilar-0 .p0-btn-main { border-color: transparent; background: var(--grad); color: #1c0b16; font-weight: 700; }
+#pilar-0 .p0-btn-main:hover:not(:disabled) { background: var(--grad); filter: brightness(1.08); border-color: transparent; }
+#pilar-0 .p0-btn:focus-visible, #pilar-0 .p0-go:focus-visible, #pilar-0 .p0-card button:focus-visible, #pilar-0 .p0-svgbox:focus-visible, #pilar-0 .p0-ficha:focus-visible { outline: 2px solid var(--rose-gold); outline-offset: 3px; }
+#pilar-0 .p0-aviso { display: none; font: 500 0.82rem var(--sans); color: var(--peach); margin: 0 0 0.5rem; }
+#pilar-0 .p0-mapa { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 1rem; align-items: start; }
+#pilar-0 .p0-svgbox { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(60,28,78,0.4), rgba(16,7,22,0.7)); padding: 0.5rem; }
+#pilar-0 .p0-svg { display: block; width: 100%; min-width: 700px; height: auto; }
+#pilar-0 .p0-tx { pointer-events: none; user-select: none; -webkit-user-select: none; font-family: var(--sans); }
+#pilar-0 .p0-t-l { font-size: 13px; font-weight: 700; fill: var(--ink); }
+#pilar-0 .p0-t-s { font-size: 11px; font-weight: 600; fill: var(--muted); }
+#pilar-0 .p0-t-b { font-size: 11px; font-weight: 700; fill: var(--peach); opacity: 0.85; letter-spacing: 0.04em; }
+#pilar-0 .p0-bus { fill: none; stroke: rgba(242,196,171,0.32); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.25s, stroke-width 0.25s; }
+#pilar-0 .p0-bus.p0-bus-act { stroke: var(--peach); stroke-width: 5.5; filter: drop-shadow(0 0 4px rgba(247,211,190,0.85)); }
+#pilar-0 .p0-pw { fill: none; stroke: rgba(240,184,110,0.35); stroke-width: 2; stroke-dasharray: 5 4; }
+#pilar-0 .p0-dot { fill: #fff3ea; stroke: var(--rose); stroke-width: 1.2; opacity: 0.8; pointer-events: none; transition: opacity 0.25s; }
+#pilar-0 .p0-tour .p0-dot { opacity: 0.15; }
+#pilar-0 .p0-tour .p0-dot.p0-dot-act { opacity: 1; }
+#pilar-0 .p0-z { cursor: pointer; outline: none; transition: filter 0.25s, opacity 0.25s; }
+#pilar-0 .p0-hit { fill: transparent; stroke: transparent; stroke-width: 2.5; transition: stroke 0.2s, fill 0.2s; }
+#pilar-0 .p0-z:hover .p0-hit { stroke: rgba(247,211,190,0.6); fill: rgba(247,211,190,0.06); }
+#pilar-0 .p0-z:focus-visible .p0-hit { stroke: var(--rose-gold); stroke-width: 3.5; stroke-dasharray: 8 4; }
+#pilar-0 .p0-z.p0-sel .p0-hit { stroke: #fff8fb; stroke-width: 3; fill: rgba(228,143,166,0.14); }
+#pilar-0 .p0-z.p0-act { filter: drop-shadow(0 0 9px rgba(247,211,190,0.9)); }
+#pilar-0 .p0-z.p0-act .p0-hit { stroke: var(--peach); stroke-dasharray: none; fill: rgba(247,211,190,0.12); }
+#pilar-0 .p0-tour .p0-z:not(.p0-act) { opacity: 0.5; }
+#pilar-0 #p0-cache { transition: fill 0.25s; }
+#pilar-0 #p0-cache.p0-act { fill: #fff3ea; stroke: #fff; }
+#pilar-0 #p0-foto { opacity: 0.12; transition: opacity 0.5s; }
+#pilar-0 #p0-foto.p0-on { opacity: 1; }
+#pilar-0 #p0-clic { opacity: 0; }
+#pilar-0 #p0-clic.p0-on { opacity: 1; animation: p0-ping 1.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+#pilar-0 .p0-spin { transform-box: fill-box; transform-origin: center; animation: p0-giro 3.2s linear infinite; }
+#pilar-0 .p0-pausa .p0-spin, #pilar-0 .p0-pausa #p0-clic.p0-on { animation-play-state: paused; }
+@keyframes p0-giro { to { transform: rotate(360deg); } }
+@keyframes p0-ping { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes p0-bit { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+#pilar-0 .modulo[aria-selected='true'] .p0-ic { animation: p0-bit 1.6s ease-in-out infinite; }
+#pilar-0 .modulo[aria-selected='true'] .p0-ic2 { animation: p0-bit 1.6s ease-in-out 0.8s infinite; }
+html.calm #pilar-0 .p0-spin, html.calm #pilar-0 #p0-clic.p0-on, html.calm #pilar-0 .p0-ic, html.calm #pilar-0 .p0-ic2 { animation: none; }
+html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  #pilar-0 .p0-spin, #pilar-0 #p0-clic.p0-on, #pilar-0 .p0-ic, #pilar-0 .p0-ic2 { animation: none !important; }
+  #pilar-0 * { transition: none !important; }
+}
+#pilar-0 .p0-ficha { position: sticky; top: 12px; padding: 1.05rem 1.1rem; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(60,28,78,0.5), rgba(16,7,22,0.78)); }
+#pilar-0 .p0-ficha h3 { font: 500 1.2rem/1.2 var(--display); color: var(--ink); margin: 0 0 0.5rem; }
+#pilar-0 .p0-ficha p { font-size: 0.93rem; line-height: 1.5; margin: 0 0 0.65rem; }
+#pilar-0 .p0-etq { display: block; font: 700 0.72rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--rose-gold); margin-bottom: 0.15rem; }
+#pilar-0 .p0-dato { padding: 0.6rem 0.8rem; border-radius: 12px; border: 1px dashed rgba(242,196,171,0.4); background: rgba(242,196,171,0.06); }
+#pilar-0 .p0-dato b { color: var(--peach); }
+#pilar-0 .p0-vacio { color: var(--muted); }
+#pilar-0 .p0-gos { display: grid; gap: 0.45rem; margin-top: 0.4rem; }
+#pilar-0 .p0-go { min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 12px; cursor: pointer; text-align: left; font: 600 0.86rem/1.3 var(--sans); color: var(--ink); border: 1px solid var(--line-hi); background: rgba(255,255,255,0.03); }
+#pilar-0 .p0-go:hover { background: rgba(228,143,166,0.14); border-color: var(--rose-gold); }
+#pilar-0 .p0-tourbox { margin-top: 1.4rem; padding: 1.1rem 1.2rem; border-radius: 18px; border: 1px solid var(--line-hi); background: linear-gradient(160deg, rgba(60,28,78,0.5), rgba(16,7,22,0.78)); }
+#pilar-0 .p0-tourbox h3 { font: 500 1.25rem/1.25 var(--display); color: var(--ink); margin: 0 0 0.25rem; }
+#pilar-0 .p0-prog { list-style: none; display: flex; gap: 0.35rem; padding: 0; margin: 0.7rem 0; }
+#pilar-0 .p0-prog li { flex: 1; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); transition: background 0.3s; }
+#pilar-0 .p0-prog li.p0-hecho { background: rgba(228,143,166,0.55); }
+#pilar-0 .p0-prog li.p0-ahora { background: var(--grad); }
+#pilar-0 .p0-paso { min-height: 7.2rem; }
+#pilar-0 .p0-paso-n { font: 700 0.78rem var(--mono); color: var(--rose-gold); letter-spacing: 0.05em; }
+#pilar-0 .p0-paso-t { font: 600 1.05rem/1.3 var(--sans); color: var(--ink); margin: 0.1rem 0 0.35rem; }
+#pilar-0 .p0-paso-d { font-size: 0.95rem; line-height: 1.55; margin: 0; max-width: 78ch; }
+#pilar-0 .p0-sabias { margin-top: 1rem; padding: 0.7rem 0.95rem; border-radius: 12px; border-left: 3px solid var(--violet); background: rgba(155,120,216,0.08); font-size: 0.9rem; max-width: 78ch; }
+#pilar-0 .p0-sabias b { color: var(--peach); }
+#pilar-0 .p0-tarjetas-h { margin: 1.8rem 0 0.7rem; font: 500 1.25rem var(--display); color: var(--ink); }
+#pilar-0 .p0-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; }
+#pilar-0 .p0-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1rem; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(60,28,78,0.4), rgba(16,7,22,0.7)); }
+#pilar-0 .p0-card .p0-num { font: 700 0.76rem var(--mono); color: var(--rose-gold); letter-spacing: 0.06em; }
+#pilar-0 .p0-card h4 { font: 600 1rem/1.25 var(--sans); color: var(--ink); margin: 0; }
+#pilar-0 .p0-card p { font-size: 0.86rem; line-height: 1.45; color: var(--muted); margin: 0 0 0.4rem; flex: 1; }
+#pilar-0 .p0-card button { align-self: flex-start; min-height: 44px; padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer; font: 600 0.86rem var(--sans); color: var(--ink); border: 1px solid var(--line-hi); background: rgba(255,255,255,0.03); }
+#pilar-0 .p0-card button:hover { background: rgba(228,143,166,0.14); border-color: var(--rose-gold); }
+@media (max-width: 900px) {
+  #pilar-0 .p0-mapa { grid-template-columns: minmax(0, 1fr); }
+  #pilar-0 .p0-ficha { position: static; }
+  #pilar-0 .p0-aviso { display: block; }
+}
+@media (max-width: 480px) {
+  #pilar-0 .p0-barra .p0-btn { flex: 1 1 calc(50% - 0.6rem); padding-inline: 0.6rem; }
+  #pilar-0 .p0-paso { min-height: 10rem; }
+}
+</style>
+
+<div class="pilar-vista" id="pilar-0" data-pilar="0" hidden>
+  <div class="modulos-bar">
+    <nav class="modulos" role="tablist" aria-label="Módulos del Pilar 0">
+      <button type="button" class="modulo" role="tab" id="p0-tab-mapa" data-vista="p0-v-mapa" aria-controls="p0-v-mapa" aria-selected="true">
+        <span class="modulo-pin" aria-hidden="true"></span>
+        <svg class="modulo-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="10" height="10" rx="1.5" stroke="#E48FA6" stroke-width="1.3"/>
+          <rect class="p0-ic" x="7" y="7" width="4" height="4" fill="#F7D3BE"/>
+          <path d="M2 7h2M2 11h2M14 7h2M14 11h2M7 2v2M11 2v2M7 14v2M11 14v2" stroke="#F7D3BE" stroke-width="1.1" stroke-linecap="round"/>
+        </svg>
+        <span class="modulo-t">Mapa del computador</span>
+      </button>
+      <span class="modulos-pista" aria-hidden="true"></span>
+      <button type="button" class="modulo" role="tab" id="p0-tab-reto" data-vista="p0-v-reto" aria-controls="p0-v-reto" aria-selected="false" tabindex="-1">
+        <span class="modulo-pin" aria-hidden="true"></span>
+        <svg class="modulo-ico" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 2v14" stroke="#F7D3BE" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="p0-ic2" d="M4 3h9l-2 3 2 3H4z" fill="#E48FA6" stroke="#E48FA6" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
+        <span class="modulo-t">Reto final</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===================== MAPA ===================== -->
+  <div id="p0-v-mapa" class="vista" role="tabpanel" aria-labelledby="p0-tab-mapa">
+    <h2>Mapa del computador</h2>
+    <p class="p0-lead">Este es el interior de un PC de escritorio. <strong>Toca o selecciona cada pieza</strong> para ver qué es, un dato clave y a qué pilar ir para profundizar. Las líneas son los <strong>buses</strong> (pistas por donde viajan los datos) y los puntos son datos en tránsito.</p>
+
+    <div class="p0-barra">
+      <button type="button" class="p0-btn" id="p0-btn-anim" aria-pressed="false">Pausar datos</button>
+      <span id="p0-anim-nota" class="p0-lead" style="margin:0;font-size:0.82rem" aria-live="polite"></span>
+    </div>
+    <p class="p0-aviso" aria-hidden="true">Desliza el mapa horizontalmente para verlo completo.</p>
+
+    <div class="p0-mapa">
+      <div class="p0-svgbox" id="p0-svgbox" tabindex="0" role="region" aria-label="Mapa interactivo del interior de un computador. Desliza horizontalmente si no cabe.">
+        <svg class="p0-svg" id="p0-svg" viewBox="0 0 990 620" role="group" aria-label="Interior de un computador de escritorio con sus componentes y buses" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="p0-g-case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1738"/><stop offset="1" stop-color="#150a1f"/></linearGradient>
+            <linearGradient id="p0-g-mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b1a45"/><stop offset="1" stop-color="#1a0f2c"/></linearGradient>
+            <linearGradient id="p0-g-cpu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d3be"/><stop offset="1" stop-color="#c98a6b"/></linearGradient>
+            <linearGradient id="p0-g-gpu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d3b68"/><stop offset="1" stop-color="#42193a"/></linearGradient>
+            <linearGradient id="p0-g-ram" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b6bd0"/><stop offset="1" stop-color="#5a3f9c"/></linearGradient>
+            <linearGradient id="p0-g-ssd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d7783"/><stop offset="1" stop-color="#15434c"/></linearGradient>
+            <linearGradient id="p0-g-hdd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d7a5a"/><stop offset="1" stop-color="#4b3f2c"/></linearGradient>
+            <linearGradient id="p0-g-psu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4258"/><stop offset="1" stop-color="#2a2433"/></linearGradient>
+            <linearGradient id="p0-g-chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b58be0"/><stop offset="1" stop-color="#6c4aa8"/></linearGradient>
+            <linearGradient id="p0-g-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a6b"/><stop offset="1" stop-color="#5a2a6b"/></linearGradient>
+            <linearGradient id="p0-g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7a8b8"/><stop offset="1" stop-color="#ffd9b8"/></linearGradient>
+            <pattern id="p0-fins" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="4" height="9" fill="rgba(255,255,255,0.16)"/></pattern>
+            <pattern id="p0-gold" width="6" height="10" patternUnits="userSpaceOnUse"><rect width="3.5" height="10" fill="#d9b25a"/></pattern>
+          </defs>
+
+          <!-- Gabinete (decorativo) -->
+          <text class="p0-tx p0-t-s" x="30" y="16">GABINETE</text>
+          <rect x="16" y="24" width="668" height="580" rx="24" fill="url(#p0-g-case)" stroke="rgba(244,196,170,0.45)" stroke-width="2.5"/>
+          <g aria-hidden="true">
+            <circle cx="610" cy="98" r="38" fill="#120a1a" stroke="rgba(244,196,170,0.3)" stroke-width="2"/>
+            <g class="p0-spin"><path d="M610 98 L610 66 A32 32 0 0 1 638 82 Z M610 98 L638 114 A32 32 0 0 1 610 130 Z M610 98 L582 114 A32 32 0 0 1 582 82 Z" fill="rgba(155,120,216,0.55)"/></g>
+            <circle cx="610" cy="98" r="7" fill="#3a2650"/>
+            <text class="p0-tx p0-t-s" x="610" y="152" text-anchor="middle">ventilador</text>
+            <circle cx="650" cy="250" r="9" fill="none" stroke="rgba(244,196,170,0.5)" stroke-width="2"/>
+            <circle cx="650" cy="250" r="3" fill="var(--rose)"/>
+          </g>
+
+          <!-- Placa base -->
+          <g class="p0-z" id="p0-z-mb" data-z="mb" role="button" tabindex="0" aria-pressed="false" aria-label="Placa base. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="36" y="44" width="500" height="540" rx="14"/>
+            <rect x="38" y="46" width="496" height="536" rx="13" fill="url(#p0-g-mb)" stroke="rgba(155,120,216,0.5)" stroke-width="1.5"/>
+            <g stroke="rgba(155,120,216,0.22)" stroke-width="1.4" fill="none" aria-hidden="true">
+              <path d="M60 110 H130 V250 H60"/><path d="M60 140 H110"/><path d="M500 60 V90 H540"/><path d="M60 400 H300 V415"/><path d="M500 360 V400 H460"/>
+            </g>
+            <g fill="rgba(244,196,170,0.5)" aria-hidden="true"><circle cx="52" cy="60" r="4"/><circle cx="520" cy="60" r="4"/><circle cx="52" cy="568" r="4"/><circle cx="520" cy="568" r="4"/></g>
+            <text class="p0-tx p0-t-l" x="52" y="86">PLACA BASE</text>
+          </g>
+
+          <!-- Buses (pistas) -->
+          <g id="p0-buses" aria-hidden="true">
+            <path class="p0-pw" d="M552 540 H536"/>
+            <path class="p0-pw" d="M590 496 V385 H410 V367"/>
+            <path class="p0-bus" id="p0-b-ram1" d="M304 128 H325 V119 H346"/>
+            <path class="p0-bus" id="p0-b-ram2" d="M304 163 H346"/>
+            <path class="p0-bus" id="p0-b-pcie" d="M175 244 V285"/>
+            <path class="p0-bus" id="p0-b-dmi" d="M290 244 V262 H470 V400 H320 V425"/>
+            <path class="p0-bus" id="p0-b-sata" d="M280 460 H190"/>
+            <path class="p0-bus" id="p0-b-nvme" d="M325 495 V538 H395"/>
+            <path class="p0-bus" id="p0-b-usb" d="M370 460 H652"/>
+            <path class="p0-bus" id="p0-b-cable" d="M684 460 H790"/>
+            <path class="p0-bus" id="p0-b-hdmi" d="M424 323 H700 V150 H736"/>
+            <text class="p0-tx p0-t-b" x="186" y="272">PCIe</text>
+            <text class="p0-tx p0-t-b" x="478" y="296">DMI</text>
+            <text class="p0-tx p0-t-b" x="235" y="452" text-anchor="middle">SATA</text>
+            <text class="p0-tx p0-t-b" x="356" y="556" text-anchor="middle">NVMe</text>
+            <text class="p0-tx p0-t-b" x="520" y="452" text-anchor="middle">USB (bus)</text>
+            <text class="p0-tx p0-t-b" x="560" y="315" text-anchor="middle">HDMI / DisplayPort</text>
+            <text class="p0-tx p0-t-b" x="431" y="216" text-anchor="middle">bus de memoria</text>
+          </g>
+
+          <!-- CPU + disipador -->
+          <g class="p0-z" id="p0-z-cpu" data-z="cpu" role="button" tabindex="0" aria-pressed="false" aria-label="CPU con disipador: el procesador. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="152" y="92" width="156" height="156" rx="12"/>
+            <rect x="156" y="96" width="148" height="148" rx="10" fill="#4a3a5e" stroke="rgba(244,196,170,0.5)" stroke-width="1.5"/>
+            <rect x="156" y="96" width="148" height="148" rx="10" fill="url(#p0-fins)"/>
+            <text class="p0-tx p0-t-s" x="230" y="116" text-anchor="middle">DISIPADOR</text>
+            <rect x="190" y="126" width="80" height="92" rx="6" fill="url(#p0-g-cpu)" stroke="#fff3ea" stroke-width="1.5"/>
+            <text class="p0-tx" x="230" y="146" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#2a1220">CPU</text>
+            <g fill="#2a1220" aria-hidden="true"><rect x="198" y="152" width="14" height="14" rx="2"/><rect x="216" y="152" width="14" height="14" rx="2"/><rect x="234" y="152" width="14" height="14" rx="2"/><rect x="252" y="152" width="12" height="14" rx="2"/></g>
+            <rect id="p0-cache" x="198" y="174" width="64" height="36" rx="4" fill="#8a4a63" stroke="#2a1220" stroke-width="1"/>
+            <text class="p0-tx" x="230" y="190" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#fff3ea">caché</text>
+            <text class="p0-tx" x="230" y="203" text-anchor="middle" style="font-size:9px;font-weight:600;fill:#fff3ea">L1 · L2 · L3</text>
+          </g>
+
+          <!-- RAM -->
+          <g class="p0-z" id="p0-z-ram" data-z="ram" role="button" tabindex="0" aria-pressed="false" aria-label="Memoria RAM, dos módulos. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="336" y="92" width="190" height="124" rx="10"/>
+            <rect x="340" y="98" width="182" height="84" rx="6" fill="#140b1e" stroke="rgba(155,120,216,0.4)"/>
+            <rect x="346" y="104" width="170" height="30" rx="3" fill="url(#p0-g-ram)"/>
+            <rect x="346" y="148" width="170" height="30" rx="3" fill="url(#p0-g-ram)"/>
+            <g fill="#1c1030" aria-hidden="true">
+              <rect x="356" y="112" width="14" height="14" rx="2"/><rect x="375" y="112" width="14" height="14" rx="2"/><rect x="394" y="112" width="14" height="14" rx="2"/><rect x="413" y="112" width="14" height="14" rx="2"/><rect x="432" y="112" width="14" height="14" rx="2"/><rect x="451" y="112" width="14" height="14" rx="2"/><rect x="470" y="112" width="14" height="14" rx="2"/><rect x="489" y="112" width="14" height="14" rx="2"/>
+              <rect x="356" y="156" width="14" height="14" rx="2"/><rect x="375" y="156" width="14" height="14" rx="2"/><rect x="394" y="156" width="14" height="14" rx="2"/><rect x="413" y="156" width="14" height="14" rx="2"/><rect x="432" y="156" width="14" height="14" rx="2"/><rect x="451" y="156" width="14" height="14" rx="2"/><rect x="470" y="156" width="14" height="14" rx="2"/><rect x="489" y="156" width="14" height="14" rx="2"/>
+            </g>
+            <text class="p0-tx p0-t-l" x="431" y="200" text-anchor="middle">RAM · 2 módulos</text>
+          </g>
+
+          <!-- GPU -->
+          <g class="p0-z" id="p0-z-gpu" data-z="gpu" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta gráfica GPU en ranura PCIe. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="46" y="281" width="382" height="124" rx="10"/>
+            <rect x="50" y="285" width="370" height="82" rx="8" fill="url(#p0-g-gpu)" stroke="rgba(228,143,166,0.7)" stroke-width="1.5"/>
+            <g aria-hidden="true">
+              <circle cx="125" cy="326" r="30" fill="#1b0c1c" stroke="rgba(244,196,170,0.4)"/><g class="p0-spin"><path d="M125 326 L125 298 A28 28 0 0 1 150 314 Z M125 326 L150 338 A28 28 0 0 1 125 354 Z M125 326 L100 338 A28 28 0 0 1 100 314 Z" fill="rgba(228,143,166,0.7)"/></g><circle cx="125" cy="326" r="5" fill="#3a1d3a"/>
+              <circle cx="235" cy="326" r="30" fill="#1b0c1c" stroke="rgba(244,196,170,0.4)"/><g class="p0-spin"><path d="M235 326 L235 298 A28 28 0 0 1 260 314 Z M235 326 L260 338 A28 28 0 0 1 235 354 Z M235 326 L210 338 A28 28 0 0 1 210 314 Z" fill="rgba(228,143,166,0.7)"/></g><circle cx="235" cy="326" r="5" fill="#3a1d3a"/>
+              <rect x="300" y="332" width="14" height="14" rx="2" fill="#1b0c1c"/><rect x="319" y="332" width="14" height="14" rx="2" fill="#1b0c1c"/><rect x="338" y="332" width="14" height="14" rx="2" fill="#1b0c1c"/><rect x="357" y="332" width="14" height="14" rx="2" fill="#1b0c1c"/>
+              <rect x="414" y="316" width="10" height="14" rx="2" fill="#0a050e" stroke="rgba(244,196,170,0.6)"/>
+            </g>
+            <text class="p0-tx" x="336" y="316" text-anchor="middle" style="font-size:19px;font-weight:800;fill:#fff3ea">GPU</text>
+            <text class="p0-tx p0-t-s" x="336" y="360" text-anchor="middle" style="fill:#f0c9d6">VRAM</text>
+            <rect x="60" y="367" width="240" height="10" fill="url(#p0-gold)"/>
+            <rect x="52" y="377" width="376" height="8" rx="3" fill="#120a1a" stroke="rgba(244,196,170,0.3)"/>
+            <text class="p0-tx p0-t-l" x="60" y="400">Ranura PCIe x16</text>
+          </g>
+
+          <!-- Chipset -->
+          <g class="p0-z" id="p0-z-chipset" data-z="chipset" role="button" tabindex="0" aria-pressed="false" aria-label="Chipset: controlador de discos, USB y otros dispositivos. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="276" y="421" width="98" height="78" rx="10"/>
+            <rect x="280" y="425" width="90" height="70" rx="8" fill="url(#p0-g-chip)" stroke="#e6d4ff" stroke-width="1.5"/>
+            <path d="M292 432 V488 M304 432 V488 M316 432 V488 M328 432 V488 M340 432 V488 M352 432 V488" stroke="rgba(255,255,255,0.12)" stroke-width="2" aria-hidden="true"/>
+            <text class="p0-tx" x="325" y="458" text-anchor="middle" style="font-size:15px;font-weight:800;fill:#1d0f33">Chipset</text>
+            <text class="p0-tx" x="325" y="476" text-anchor="middle" style="font-size:11px;font-weight:600;fill:#2b1850">controlador E/S</text>
+          </g>
+
+          <!-- HDD -->
+          <g class="p0-z" id="p0-z-hdd" data-z="hdd" role="button" tabindex="0" aria-pressed="false" aria-label="Disco duro HDD. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="46" y="411" width="148" height="164" rx="10"/>
+            <rect x="50" y="415" width="140" height="130" rx="8" fill="url(#p0-g-hdd)" stroke="rgba(240,184,110,0.7)" stroke-width="1.5"/>
+            <circle cx="110" cy="478" r="46" fill="#1d1710" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+            <circle cx="110" cy="478" r="30" fill="none" stroke="rgba(255,255,255,0.15)"/>
+            <circle cx="110" cy="478" r="8" fill="#b0a082"/>
+            <path d="M176 424 L128 470" stroke="#e8dcc4" stroke-width="4" stroke-linecap="round"/><circle cx="176" cy="424" r="5" fill="#e8dcc4"/>
+            <rect x="184" y="452" width="8" height="16" rx="1" fill="#d9b25a" aria-hidden="true"/>
+            <text class="p0-tx p0-t-l" x="120" y="567" text-anchor="middle">Disco duro HDD</text>
+          </g>
+
+          <!-- SSD M.2 -->
+          <g class="p0-z" id="p0-z-ssd" data-z="ssd" role="button" tabindex="0" aria-pressed="false" aria-label="SSD M.2 NVMe. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="391" y="510" width="144" height="70" rx="8"/>
+            <rect x="395" y="520" width="135" height="36" rx="4" fill="url(#p0-g-ssd)" stroke="#7fd6e0" stroke-width="1.5"/>
+            <rect x="403" y="527" width="26" height="22" rx="2" fill="#0d2a30"/><rect x="435" y="527" width="26" height="22" rx="2" fill="#0d2a30"/><rect x="467" y="527" width="26" height="22" rx="2" fill="#0d2a30"/>
+            <circle cx="518" cy="538" r="4.5" fill="#d9b25a"/>
+            <text class="p0-tx p0-t-l" x="462" y="574" text-anchor="middle">SSD M.2 NVMe</text>
+          </g>
+
+          <!-- Fuente -->
+          <g class="p0-z" id="p0-z-psu" data-z="psu" role="button" tabindex="0" aria-pressed="false" aria-label="Fuente de poder. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="548" y="492" width="120" height="96" rx="10"/>
+            <rect x="552" y="496" width="112" height="88" rx="8" fill="url(#p0-g-psu)" stroke="rgba(240,184,110,0.6)" stroke-width="1.5"/>
+            <circle cx="608" cy="548" r="28" fill="#150f1c" stroke="rgba(255,255,255,0.18)"/>
+            <g class="p0-spin"><path d="M608 548 L608 524 A24 24 0 0 1 629 536 Z M608 548 L629 560 A24 24 0 0 1 608 572 Z M608 548 L587 560 A24 24 0 0 1 587 536 Z" fill="rgba(240,184,110,0.55)"/></g>
+            <text class="p0-tx p0-t-l" x="608" y="512" text-anchor="middle" style="font-size:11px">FUENTE DE PODER</text>
+          </g>
+
+          <!-- USB + ratón -->
+          <g class="p0-z" id="p0-z-usb" data-z="usb" role="button" tabindex="0" aria-pressed="false" aria-label="Puerto USB y ratón. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="640" y="428" width="50" height="70" rx="8"/>
+            <rect x="652" y="438" width="32" height="44" rx="4" fill="#0d0715" stroke="#7fd6e0" stroke-width="1.8"/>
+            <rect x="658" y="452" width="20" height="8" rx="1" fill="#3b7bd6"/>
+            <text class="p0-tx p0-t-l" x="668" y="496" text-anchor="middle">USB</text>
+            <rect class="p0-hit" x="784" y="400" width="74" height="136" rx="30"/>
+            <rect x="790" y="410" width="60" height="96" rx="28" fill="#2a1d3d" stroke="rgba(244,196,170,0.6)" stroke-width="1.5"/>
+            <path d="M790 450 H850 M820 410 V450" stroke="rgba(244,196,170,0.5)" stroke-width="1.5" fill="none"/>
+            <circle id="p0-clic" cx="805" cy="430" r="11" fill="none" stroke="#fff3ea" stroke-width="2.5"/>
+            <text class="p0-tx p0-t-l" x="820" y="526" text-anchor="middle">Ratón</text>
+          </g>
+
+          <!-- Monitor + Sistema operativo -->
+          <g class="p0-z" id="p0-z-os" data-z="os" role="button" tabindex="0" aria-pressed="false" aria-label="Monitor y capa del Sistema operativo. Pulsa para ver su ficha">
+            <rect class="p0-hit" x="728" y="32" width="246" height="236" rx="12"/>
+            <rect x="736" y="40" width="230" height="150" rx="10" fill="#0d0715" stroke="rgba(244,196,170,0.55)" stroke-width="2"/>
+            <rect x="746" y="50" width="210" height="130" rx="4" fill="url(#p0-g-scr)"/>
+            <rect x="766" y="58" width="170" height="86" rx="4" fill="rgba(13,7,21,0.55)" stroke="rgba(244,196,170,0.4)"/>
+            <rect x="766" y="58" width="170" height="14" rx="4" fill="rgba(244,196,170,0.25)"/>
+            <text class="p0-tx" x="774" y="69" style="font-size:9.5px;font-weight:700;fill:#fff3ea">Visor de fotos</text>
+            <g id="p0-foto" aria-hidden="true">
+              <rect x="772" y="76" width="158" height="62" fill="url(#p0-g-sky)"/>
+              <circle cx="895" cy="96" r="10" fill="#fff3ea"/>
+              <path d="M772 138 L808 100 L832 122 L860 92 L930 138 Z" fill="#7a4a8a"/>
+              <path d="M772 138 L800 118 L826 138 Z" fill="#4e2a63"/>
+            </g>
+            <rect x="746" y="150" width="210" height="30" rx="4" fill="rgba(242,196,171,0.22)" stroke="rgba(242,196,171,0.7)" stroke-dasharray="5 3"/>
+            <text class="p0-tx" x="851" y="169" text-anchor="middle" style="font-size:12.5px;font-weight:800;fill:#fff3ea">Sistema operativo</text>
+            <rect x="836" y="190" width="30" height="38" fill="#2a1d3d"/><rect x="806" y="226" width="90" height="10" rx="5" fill="#3a2650" stroke="rgba(244,196,170,0.4)"/>
+            <text class="p0-tx p0-t-l" x="851" y="256" text-anchor="middle">Monitor</text>
+          </g>
+
+          <!-- Leyenda -->
+          <g aria-hidden="true">
+            <text class="p0-tx p0-t-s" x="730" y="300">Pistas = buses · puntos = datos en viaje.</text>
+            <text class="p0-tx p0-t-s" x="730" y="318">Fuera del gabinete: monitor y ratón.</text>
+            <text class="p0-tx p0-t-s" x="730" y="336">Línea punteada ámbar = energía.</text>
+          </g>
+
+          <g id="p0-dots" aria-hidden="true"></g>
+        </svg>
+      </div>
+
+      <aside class="p0-ficha" id="p0-ficha" tabindex="-1" aria-live="polite" aria-label="Ficha del componente seleccionado"></aside>
+    </div>
+
+    <!-- Recorrido guiado -->
+    <section class="p0-tourbox" aria-labelledby="p0-tour-h">
+      <h3 id="p0-tour-h">Recorrido guiado: ¿qué pasa cuando abres una foto?</h3>
+      <p class="p0-lead" style="margin:0">Sigue el camino de un doble clic hasta ver la imagen en pantalla. Cada paso ilumina las piezas y los buses implicados.</p>
+      <ol class="p0-prog" id="p0-prog" aria-hidden="true"></ol>
+      <div class="p0-paso" id="p0-paso" aria-live="polite">
+        <div class="p0-paso-n" id="p0-paso-n"></div>
+        <div class="p0-paso-t" id="p0-paso-t"></div>
+        <p class="p0-paso-d" id="p0-paso-d"></p>
+        <div class="p0-gos" id="p0-paso-go"></div>
+      </div>
+      <div class="p0-barra" style="margin:0.9rem 0 0">
+        <button type="button" class="p0-btn" id="p0-t-ant">← Anterior</button>
+        <button type="button" class="p0-btn p0-btn-main" id="p0-t-sig">Paso →</button>
+        <button type="button" class="p0-btn" id="p0-t-play" aria-pressed="false">Reproducir</button>
+        <button type="button" class="p0-btn" id="p0-t-rst">Reiniciar</button>
+      </div>
+      <p class="p0-sabias"><b>¿Sabías que…?</b> La caché L1 responde en cerca de 1 ns, mientras que la RAM tarda del orden de 60 a 100 ns y un SSD NVMe unas decenas de microsegundos (1 µs = 1000 ns). Por eso hay una jerarquía de memorias.</p>
+    </section>
+
+    <h3 class="p0-tarjetas-h">Los seis pilares del laboratorio</h3>
+    <div class="p0-cards">
+      <div class="p0-card"><span class="p0-num">PILAR 1</span><h4>Evolución</h4><p>De las válvulas de vacío a los qubits, y la diferencia entre Von Neumann y Harvard.</p><button type="button" data-ir-pilar="1">Entrar al Pilar 1</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 2</span><h4>Numeración y medidas</h4><p>Binario, hexadecimal, unidades (KiB frente a kB) y puertas lógicas.</p><button type="button" data-ir-pilar="2">Entrar al Pilar 2</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 3</span><h4>Placa, buses y E/S</h4><p>Cómo se arma una placa base y cómo viajan los datos por buses y puertos.</p><button type="button" data-ir-pilar="3">Entrar al Pilar 3</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 4</span><h4>CPU y memoria</h4><p>Ciclo de instrucción, jerarquía de memoria y direcciones efectivas.</p><button type="button" data-ir-pilar="4">Entrar al Pilar 4</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 5</span><h4>Almacenamiento y respaldo</h4><p>HDD frente a SSD, desgaste de celdas NAND y la regla de respaldo 3-2-1-1-0.</p><button type="button" data-ir-pilar="5">Entrar al Pilar 5</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 6</span><h4>Sistema operativo</h4><p>Capas, llamadas al sistema, procesos, memoria virtual y arranque.</p><button type="button" data-ir-pilar="6">Entrar al Pilar 6</button></div>
+    </div>
+
+    <div class="pie-vista">
+      <button type="button" class="siguiente" data-ir="p0-v-reto">Ir al Reto final</button>
+      <button type="button" class="siguiente" data-ir-pilar="1">Empezar por el Pilar 1 →</button>
+    </div>
+  </div>
+
+  <!-- ===================== RETO ===================== -->
+  <div id="p0-v-reto" class="vista" role="tabpanel" aria-labelledby="p0-tab-reto" hidden>
+    <h2>Reto final integrador</h2>
+    <p class="p0-lead">Pon a prueba todo lo aprendido en los seis pilares con un reto que integra numeración, hardware, memoria, almacenamiento y sistema operativo.</p>
+    <div id="p0-reto-root"></div>
+    <div class="pie-vista">
+      <button type="button" class="siguiente" data-ir="p0-v-mapa">← Volver al mapa</button>
+      <button type="button" class="siguiente" data-ir-pilar="1">Empezar por el Pilar 1 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const raiz = document.getElementById('pilar-0');
+  if (!raiz) return;
+  const g = id => document.getElementById(id);
+  const html = document.documentElement;
+  const mqRed = matchMedia('(prefers-reduced-motion: reduce)');
+  const mqCel = matchMedia('(max-width: 900px)');
+
+  /* [pilar, etiqueta] de cada módulo al que se puede saltar */
+  const MODS = {
+    'v-evo': ['1', 'Evolución del computador'], 'v-arch': ['1', 'Von Neumann vs. Harvard'],
+    'p2-v-conv': ['2', 'Conversor de bases'], 'p2-v-med': ['2', 'Almacenamiento y transmisión'], 'p2-v-bool': ['2', 'Laboratorio booleano'], 'p2-v-quiz': ['2', 'Mini reto'],
+    'p3-v-placa': ['3', 'Anatomía de la placa'], 'p3-v-ens': ['3', 'Ensamblador y validador'], 'p3-v-bus': ['3', 'Simulador de buses'], 'p3-v-es': ['3', 'Puertos de E/S'],
+    'p4-v-ciclo': ['4', 'Ciclo de instrucción'], 'p4-v-cpu': ['4', 'Procesadores'], 'p4-v-mem': ['4', 'Memoria'], 'p4-v-ea': ['4', 'Direcciones efectivas'],
+    'p5-v-hdd': ['5', 'HDD vs. SSD'], 'p5-v-nand': ['5', 'Celdas NAND y desgaste'], 'p5-v-321': ['5', 'Auditor 3-2-1-1-0'], 'p5-v-crisis': ['5', 'Crisis Lab'], 'p5-v-mant': ['5', 'Mantenimiento de discos'],
+    'p6-v-capas': ['6', 'Capas y syscall'], 'p6-v-proc': ['6', 'Procesos y planificación'], 'p6-v-mem': ['6', 'Memoria virtual'], 'p6-v-esc': ['6', 'SO y archivos por escenario'], 'p6-v-boot': ['6', 'Firmware y arranque']
+  };
+  const irA = id => {
+    const m = MODS[id];
+    if (!m) return;
+    if (typeof window.irPilar === 'function') window.irPilar(m[0], true);
+    if (typeof window.mostrarVista === 'function') window.mostrarVista(id, true);
+  };
+  const botonIr = id => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'p0-go';
+    b.textContent = 'Ir al Pilar ' + MODS[id][0] + ' · ' + MODS[id][1] + ' →';
+    b.addEventListener('click', () => irA(id));
+    return b;
+  };
+
+  /* ---------- Fichas de componentes ---------- */
+  const ZONAS = {
+    cpu: { t: 'CPU y disipador', q: 'El procesador es el cerebro del computador: capta, decodifica y ejecuta instrucciones una tras otra. Se calienta mucho, por eso lleva encima un disipador (y un ventilador) que evacua el calor.',
+      d: 'Una CPU de 3 GHz realiza 3 000 000 000 de ciclos de reloj por segundo; en cada ciclo avanza una pequeña parte de una instrucción.', m: ['p4-v-ciclo', 'p4-v-cpu', 'v-arch', 'p2-v-bool'] },
+    ram: { t: 'Memoria RAM (2 módulos)', q: 'Es la memoria de trabajo: guarda los programas y datos que se están usando ahora. Es rápida pero volátil, es decir, se borra al apagar el equipo.',
+      d: 'Dos módulos en canales distintos (dual-channel) pueden, en teoría, duplicar el ancho de banda hacia la CPU respecto a uno solo.', m: ['p4-v-mem', 'p6-v-mem'] },
+    gpu: { t: 'Tarjeta gráfica (GPU)', q: 'Procesador especializado en hacer muchos cálculos a la vez para generar imágenes. Tiene su propia memoria (VRAM) y se instala en una ranura PCIe x16 de la placa.',
+      d: 'En PCIe 4.0 cada carril transfiere cerca de 2 GB/s por sentido; una ranura x16 (16 carriles) llega a unos 31,5 GB/s por sentido.', m: ['p3-v-bus', 'p3-v-placa'] },
+    ssd: { t: 'SSD M.2 NVMe', q: 'Unidad de almacenamiento sin partes móviles: guarda los datos en chips de memoria flash NAND. Es rápida, silenciosa y resistente a golpes.',
+      d: 'Un SSD NVMe PCIe 4.0 puede superar los 7000 MB/s de lectura secuencial; un HDD típico ronda los 100 a 200 MB/s.', m: ['p5-v-nand', 'p5-v-hdd', 'p5-v-321'] },
+    hdd: { t: 'Disco duro (HDD)', q: 'Guarda los datos magnéticamente en platos que giran, y un brazo con cabezal los lee y escribe. Ofrece mucha capacidad por poco precio, pero es más lento y sensible a golpes.',
+      d: 'A 7200 rpm, una vuelta completa dura 60 / 7200 = 8,33 ms, así que esperar media vuelta cuesta en promedio unos 4,17 ms.', m: ['p5-v-hdd', 'p5-v-mant', 'p5-v-crisis'] },
+    psu: { t: 'Fuente de poder', q: 'Convierte la corriente alterna de la toma de pared en voltajes continuos (por ejemplo 12 V, 5 V y 3,3 V) que necesitan la placa, los discos y la GPU.',
+      d: 'Una certificación 80 PLUS indica que al menos el 80 % de la energía de la pared llega al equipo; el resto se pierde como calor.', m: ['p3-v-placa', 'p5-v-mant'] },
+    chipset: { t: 'Chipset', q: 'Es el controlador que reparte el tráfico entre la CPU y los dispositivos más lentos: discos SATA, puertos USB, red y audio.',
+      d: 'Se une a la CPU por un único enlace de alta velocidad (DMI en Intel), que comparten todos los dispositivos conectados al chipset.', m: ['p3-v-bus', 'p3-v-es'] },
+    mb: { t: 'Placa base', q: 'Es la placa de circuitos donde se conectan todos los componentes. Sus pistas de cobre son los buses y sus ranuras permiten instalar CPU, RAM, GPU y discos.',
+      d: 'El factor de forma (ATX, micro-ATX, mini-ITX) define el tamaño de la placa y la posición de los tornillos en el gabinete.', m: ['p3-v-placa', 'p3-v-ens'] },
+    usb: { t: 'Puerto USB y ratón', q: 'USB es una conexión serie estándar para periféricos como ratón, teclado o memorias. El ratón envía por ahí sus movimientos y clics.',
+      d: 'USB 3.0 llega a 5 Gbps (5000 / 8 = 625 MB/s teóricos); en la práctica se obtiene menos por la sobrecarga del protocolo.', m: ['p3-v-es', 'p2-v-med'] },
+    os: { t: 'Monitor y Sistema operativo', q: 'El monitor muestra la imagen. Entre los programas y el hardware está el sistema operativo (SO), que administra los recursos y ofrece servicios como archivos, procesos y memoria.',
+      d: 'Un programa nunca habla directamente con el disco: pide el servicio al SO mediante una llamada al sistema (syscall).', m: ['p6-v-capas', 'p6-v-proc', 'p6-v-boot', 'p2-v-conv'] }
+  };
+  const zonas = [...raiz.querySelectorAll('.p0-z')];
+  const ficha = g('p0-ficha');
+  let sel = null;
+
+  const pintarFicha = () => {
+    ficha.textContent = '';
+    if (!sel) {
+      const h = document.createElement('h3'); h.textContent = 'Elige una pieza';
+      const p = document.createElement('p'); p.className = 'p0-vacio';
+      p.textContent = 'Toca o selecciona un componente del mapa (también con Tab y Enter) para ver aquí qué es, un dato clave y dónde profundizar.';
+      ficha.append(h, p);
+      return;
+    }
+    const z = ZONAS[sel];
+    const h = document.createElement('h3'); h.textContent = z.t;
+    const e1 = document.createElement('span'); e1.className = 'p0-etq'; e1.textContent = 'Qué es';
+    const p1 = document.createElement('p'); p1.textContent = z.q;
+    const p2 = document.createElement('p'); p2.className = 'p0-dato';
+    const e2 = document.createElement('span'); e2.className = 'p0-etq'; e2.textContent = 'Dato clave';
+    p2.append(e2, document.createTextNode(z.d));
+    const e3 = document.createElement('span'); e3.className = 'p0-etq'; e3.textContent = 'Profundiza';
+    const gos = document.createElement('div'); gos.className = 'p0-gos';
+    z.m.forEach(id => gos.appendChild(botonIr(id)));
+    ficha.append(h, e1, p1, p2, e3, gos);
+  };
+  const elegir = (z, usuario) => {
+    sel = z;
+    zonas.forEach(el => { const on = el.dataset.z === z; el.classList.toggle('p0-sel', on); el.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    pintarFicha();
+    if (usuario && z && mqCel.matches) ficha.scrollIntoView({ block: 'nearest', behavior: mqRed.matches || html.classList.contains('calm') ? 'auto' : 'smooth' });
+  };
+  zonas.forEach(el => {
+    el.addEventListener('click', () => elegir(el.dataset.z, true));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(el.dataset.z, true); }
+      else if (e.key === 'Escape') { elegir(null, false); }
+    });
+  });
+  pintarFicha();
+
+  /* ---------- Animación de datos por los buses ---------- */
+  const BUS = {
+    ram: ['p0-b-ram1', 'p0-b-ram2'], pcie: ['p0-b-pcie'], dmi: ['p0-b-dmi'], sata: ['p0-b-sata'],
+    nvme: ['p0-b-nvme'], usb: ['p0-b-usb', 'p0-b-cable'], hdmi: ['p0-b-hdmi']
+  };
+  const VEL = 75;                   /* unidades del SVG por segundo */
+  const sentido = {}, activo = {};
+  const dots = [];
+  let listo = false, pausado = false, raf = 0, t0 = 0;
+  const svg = g('p0-svg');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  const colocar = () => {
+    dots.forEach(d => {
+      const pt = d.p.getPointAtLength(d.f * d.len);
+      d.c.setAttribute('cx', pt.x.toFixed(1));
+      d.c.setAttribute('cy', pt.y.toFixed(1));
+    });
+  };
+  const sincDots = () => dots.forEach(d => d.c.classList.toggle('p0-dot-act', !!activo[d.bus]));
+  const iniciar = () => {
+    if (listo) return true;
+    try {
+      const plan = [];
+      Object.keys(BUS).forEach(b => BUS[b].forEach(id => {
+        const p = g(id), len = p.getTotalLength();
+        if (!(len > 0)) throw new Error('sin geometría');
+        plan.push({ b, p, len });
+      }));
+      const capa = g('p0-dots');
+      plan.forEach(o => {
+        const n = Math.max(2, Math.round(o.len / 55));
+        for (let i = 0; i < n; i++) {
+          const c = document.createElementNS(NS, 'circle');
+          c.setAttribute('r', '4'); c.setAttribute('class', 'p0-dot');
+          capa.appendChild(c);
+          dots.push({ c, p: o.p, len: o.len, f: i / n, bus: o.b });
+        }
+      });
+      listo = true;
+      sincDots(); colocar();
+      return true;
+    } catch (e) { return false; }
+  };
+  const frame = t => {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (t - t0) / 1000);
+    t0 = t;
+    dots.forEach(d => { d.f = (d.f + (sentido[d.bus] || 1) * VEL * dt / d.len + 1) % 1; });
+    colocar();
+  };
+  const visible = () => !raiz.hidden && !g('p0-v-mapa').hidden && !document.hidden;
+  const calmo = () => html.classList.contains('calm') || mqRed.matches;
+  const btnAnim = g('p0-btn-anim'), notaAnim = g('p0-anim-nota');
+  const refrescar = () => {
+    const vis = visible();
+    if (vis && !listo) iniciar();
+    const correr = vis && listo && !pausado && !calmo();
+    if (correr && !raf) { t0 = performance.now(); raf = requestAnimationFrame(frame); }
+    else if (!correr && raf) { cancelAnimationFrame(raf); raf = 0; }
+    svg.classList.toggle('p0-pausa', pausado || calmo());
+    btnAnim.disabled = calmo();
+    btnAnim.setAttribute('aria-pressed', pausado ? 'true' : 'false');
+    btnAnim.textContent = pausado ? 'Reanudar datos' : 'Pausar datos';
+    notaAnim.textContent = calmo() ? 'Animación desactivada por el modo calmado o por tu preferencia de movimiento reducido.' : '';
+    if (!vis) parar();
+  };
+  btnAnim.addEventListener('click', () => { pausado = !pausado; refrescar(); });
+  document.addEventListener('pilar-mostrado', () => refrescar());
+  document.addEventListener('vista-mostrada', () => refrescar());
+  document.addEventListener('visibilitychange', refrescar);
+  new MutationObserver(refrescar).observe(html, { attributes: true, attributeFilter: ['class'] });
+  if (mqRed.addEventListener) mqRed.addEventListener('change', refrescar);
+
+  /* ---------- Recorrido guiado ---------- */
+  const PASOS = [
+    { t: 'Clic del ratón por USB', z: ['usb', 'chipset', 'cpu'], b: { usb: -1, dmi: -1 }, x: 'clic',
+      d: 'Al hacer doble clic sobre la foto, el ratón envía una señal digital por el cable USB hasta el puerto. De ahí pasa al chipset y llega a la CPU como una interrupción: un aviso de que ocurrió algo que requiere atención. Se profundiza en el Pilar 3 (puertos de E/S y buses).',
+      m: ['p3-v-es', 'p3-v-bus'] },
+    { t: 'El sistema operativo recibe la orden y pide el archivo', z: ['os', 'cpu'], b: {},
+      d: 'El visor de fotos no toca el disco por su cuenta. Hace una llamada al sistema (syscall, por ejemplo abrir y leer el archivo) y el SO, que corre en modo privilegiado en la CPU, decide cómo obtenerlo. Se profundiza en el Pilar 6 (capas y syscall).',
+      m: ['p6-v-capas', 'p6-v-proc'] },
+    { t: 'El controlador lee el SSD', z: ['ssd', 'chipset'], b: { nvme: -1 },
+      d: 'El controlador del SSD traduce la dirección lógica del archivo a la ubicación física en los chips NAND y lee esas páginas de celdas. Se profundiza en el Pilar 5 (celdas NAND y SSD).',
+      m: ['p5-v-nand', 'p5-v-hdd'] },
+    { t: 'Los datos viajan por el bus al chipset y a la RAM', z: ['ssd', 'chipset', 'cpu', 'ram'], b: { nvme: -1, dmi: -1, ram: 1 },
+      d: 'Los bytes de la foto suben desde el SSD por el chipset hasta la CPU (que contiene el controlador de memoria) y se copian en la RAM, normalmente por DMA, sin que la CPU los mueva uno a uno. Se profundiza en el Pilar 3 (buses) y el Pilar 4 (memoria).',
+      m: ['p3-v-bus', 'p4-v-mem'] },
+    { t: 'La CPU ejecuta instrucciones usando la caché', z: ['cpu', 'ram'], b: { ram: -1 }, x: 'cache',
+      d: 'La CPU repite el ciclo captar, decodificar y ejecutar (fetch-decode-execute) para procesar la imagen. La caché guarda copias de lo usado recientemente para no esperar a la RAM, que es más lenta. Se profundiza en el Pilar 4 (ciclo de instrucción y memoria).',
+      m: ['p4-v-ciclo', 'p4-v-mem'] },
+    { t: 'La GPU recibe los datos por PCIe', z: ['cpu', 'gpu'], b: { pcie: 1 },
+      d: 'La CPU envía los datos de la imagen a la GPU por el bus PCIe, que usa varios carriles en paralelo. La GPU los escala y compone en su memoria de video (VRAM). Se profundiza en el Pilar 3 (simulador de buses).',
+      m: ['p3-v-bus', 'p3-v-placa'] },
+    { t: 'El monitor muestra la imagen', z: ['gpu', 'os'], b: { hdmi: 1 }, x: 'foto',
+      d: 'La GPU envía el cuadro al monitor por HDMI o DisplayPort. Una pantalla de 1920 × 1080 píxeles con 3 bytes por píxel ocupa 1920 × 1080 × 3 = 6 220 800 bytes (unos 5,93 MiB) por imagen. Se profundiza en el Pilar 2 (datos digitales) y el Pilar 6.',
+      m: ['p2-v-med', 'p6-v-capas'] }
+  ];
+  let paso = 0, auto = 0;
+  const N = PASOS.length;
+  const prog = g('p0-prog');
+  for (let i = 0; i < N; i++) prog.appendChild(document.createElement('li'));
+  const bAnt = g('p0-t-ant'), bSig = g('p0-t-sig'), bPlay = g('p0-t-play'), bRst = g('p0-t-rst');
+
+  function parar() {
+    if (auto) { clearInterval(auto); auto = 0; }
+    bPlay.textContent = 'Reproducir';
+    bPlay.setAttribute('aria-pressed', 'false');
+  }
+  const aplicar = () => {
+    const P = paso > 0 ? PASOS[paso - 1] : null;
+    zonas.forEach(el => el.classList.toggle('p0-act', !!P && P.z.indexOf(el.dataset.z) >= 0));
+    Object.keys(BUS).forEach(b => {
+      activo[b] = !!P && Object.prototype.hasOwnProperty.call(P.b, b);
+      sentido[b] = activo[b] ? P.b[b] : 1;
+      BUS[b].forEach(id => g(id).classList.toggle('p0-bus-act', activo[b]));
+    });
+    svg.classList.toggle('p0-tour', !!P);
+    g('p0-cache').classList.toggle('p0-act', !!P && P.x === 'cache');
+    g('p0-foto').classList.toggle('p0-on', !!P && P.x === 'foto');
+    g('p0-clic').classList.toggle('p0-on', !!P && P.x === 'clic');
+    sincDots();
+    [...prog.children].forEach((li, i) => { li.className = i + 1 < paso ? 'p0-hecho' : (i + 1 === paso ? 'p0-ahora' : ''); });
+    g('p0-paso-n').textContent = P ? 'PASO ' + paso + ' DE ' + N : 'LISTO PARA EMPEZAR';
+    g('p0-paso-t').textContent = P ? P.t : 'Tu doble clic sobre una foto';
+    g('p0-paso-d').textContent = P ? P.d : 'Pulsa «Paso» para avanzar de uno en uno, o «Reproducir» para ver el recorrido completo. Verás cómo cambian las piezas y los buses iluminados.';
+    const gos = g('p0-paso-go'); gos.textContent = '';
+    if (P) P.m.forEach(id => gos.appendChild(botonIr(id)));
+    bAnt.disabled = paso === 0;
+    bSig.disabled = paso === N;
+  };
+  const irPaso = n => { paso = Math.max(0, Math.min(N, n)); aplicar(); };
+  const jugar = () => {
+    if (auto) { parar(); return; }
+    if (paso >= N) irPaso(0);
+    irPaso(paso + 1);
+    bPlay.textContent = 'Pausar';
+    bPlay.setAttribute('aria-pressed', 'true');
+    auto = setInterval(() => { if (paso >= N) { parar(); return; } irPaso(paso + 1); }, 6000);
+  };
+  bSig.addEventListener('click', () => { parar(); irPaso(paso + 1); });
+  bAnt.addEventListener('click', () => { parar(); irPaso(paso - 1); });
+  bPlay.addEventListener('click', jugar);
+  bRst.addEventListener('click', () => { parar(); irPaso(0); });
+  aplicar();
+  refrescar();
+})();
+</script>
+
       <div class="pilar-vista" id="pilar-1" data-pilar="1">
       <div class="modulos-bar">
         <nav class="modulos" role="tablist" aria-label="Módulos del Pilar 1">
@@ -1699,6 +2358,7 @@
           Detener animaciones
         </button>
         <button type="button" class="calma" id="centrar3d">Centrar modelo 3D</button>
+        <button type="button" class="calma" id="partes3d" aria-pressed="false">🏷 Mostrar partes</button>
       </div>
 
       <div class="pie-vista"><button type="button" class="siguiente" data-ir="v-arch">Siguiente: Von Neumann vs. Harvard →</button></div>
@@ -8360,6 +9020,122 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             disposed = false;
           const t0 = performance.now();
 
+          /* Etiquetas de partes (HTML) ancladas a puntos del modelo.
+             Cada parte del modelo: { t: título, d: frase, o: Object3D, p: [x,y,z] local a o, n: normal local
+             (o 'r' = radial desde el origen de o; sin n = parte interior, siempre visible) }. */
+          const layer = document.createElement('div'),
+            NS = 'http://www.w3.org/2000/svg',
+            svgL = document.createElementNS(NS, 'svg'),
+            vp = new T.Vector3(),
+            vc = new T.Vector3(),
+            vn = new T.Vector3(),
+            vd = new T.Vector3();
+          let pl = [],
+            pOpen = null,
+            pDirty = 1;
+          layer.className = 'a3l';
+          layer.hidden = true;
+          svgL.setAttribute('aria-hidden', 'true');
+          layer.appendChild(svgL);
+          host.appendChild(layer);
+          const buildParts = () => {
+            layer.querySelectorAll('.a3p').forEach(e => e.remove());
+            svgL.textContent = '';
+            pl = [];
+            pOpen = null;
+            layer.hidden = !(host.hasAttribute('data-t3parts') && B && B.parts && B.parts.length);
+            if (layer.hidden) return;
+            B.parts.forEach(p => {
+              const b = document.createElement('button'),
+                s = document.createElement('span'),
+                d = document.createElement('span'),
+                ln = document.createElementNS(NS, 'line'),
+                dot = document.createElementNS(NS, 'circle');
+              b.type = 'button';
+              b.className = 'a3p';
+              b.setAttribute('aria-expanded', 'false');
+              s.textContent = p.t;
+              d.className = 'd';
+              d.textContent = p.d;
+              b.append(s, d);
+              dot.setAttribute('r', 4);
+              svgL.append(ln, dot);
+              layer.appendChild(b);
+              b.addEventListener('click', () => {
+                const abre = pOpen !== b;
+                if (pOpen) pOpen.setAttribute('aria-expanded', 'false');
+                pOpen = abre ? b : null;
+                if (abre) b.setAttribute('aria-expanded', 'true');
+                pDirty = 1;
+                need();
+              });
+              pl.push({ p, b, ln, dot, w: 0, h: 0, side: '', back: null });
+            });
+            pDirty = 1;
+            need();
+          };
+          const placeParts = () => {
+            if (layer.hidden || !pl.length) return;
+            const W = host.clientWidth || 1,
+              H = host.clientHeight || 1,
+              M = 8;
+            if (pDirty) {
+              pl.forEach(o => {
+                o.w = o.b.offsetWidth;
+                o.h = o.b.offsetHeight;
+              });
+              pDirty = 0;
+            }
+            vc.copy(cam.position);
+            const col = { l: [], r: [] };
+            pl.forEach(o => {
+              const p = o.p;
+              p.o.localToWorld(vp.set(p.p[0], p.p[1], p.p[2]));
+              let back = false;
+              if (p.n) {
+                const n = p.n === 'r' ? p.p : p.n;
+                vn.set(n[0], n[1], n[2]).transformDirection(p.o.matrixWorld);
+                back = vn.dot(vd.copy(vc).sub(vp).normalize()) < 0.05;
+              }
+              vp.project(cam);
+              o.x = ((vp.x + 1) / 2) * W;
+              o.y = ((1 - vp.y) / 2) * H;
+              if (!o.side || Math.abs(o.x - W / 2) > W * 0.06) o.side = o.x < W / 2 ? 'l' : 'r';
+              if (back !== o.back) {
+                o.back = back;
+                if (back) o.b.setAttribute('data-bk', '');
+                else o.b.removeAttribute('data-bk');
+                o.ln.setAttribute('opacity', back ? 0.15 : 0.9);
+                o.dot.setAttribute('opacity', back ? 0.2 : 1);
+              }
+              col[o.side].push(o);
+            });
+            ['l', 'r'].forEach(sd => {
+              const a = col[sd].sort((u, v) => u.y - v.y);
+              let top = M;
+              a.forEach(o => {
+                o.ty = Math.max(top, Math.min(o.y - o.h / 2, H - M - o.h));
+                top = o.ty + o.h + 4;
+              });
+              let bot = H - M;
+              for (let i = a.length - 1; i >= 0; i--) {
+                if (a[i].ty + a[i].h > bot) a[i].ty = Math.max(M, bot - a[i].h);
+                bot = a[i].ty - 4;
+              }
+              a.forEach(o => {
+                const lx = sd === 'l' ? M : W - M - o.w,
+                  ex = sd === 'l' ? lx + o.w : lx;
+                o.b.style.transform = 'translate(' + lx + 'px,' + o.ty + 'px)';
+                o.ln.setAttribute('x1', o.x);
+                o.ln.setAttribute('y1', o.y);
+                o.ln.setAttribute('x2', ex);
+                o.ln.setAttribute('y2', o.ty + o.h / 2);
+                o.dot.setAttribute('cx', o.x);
+                o.dot.setAttribute('cy', o.y);
+              });
+            });
+          };
+
           const buildModel = k => {
             if (models.has(k)) return models.get(k);
             const fn = window.T3M && window.T3M[k];
@@ -8396,6 +9172,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             cam.position.set(0, V.ey, Math.max(V.h / 2 / t, V.w / 2 / (t * a)));
             cam.lookAt(0, V.cy, 0);
             cam.updateProjectionMatrix();
+            pDirty = 1;
             need();
           };
           const swap = nextKind => {
@@ -8418,6 +9195,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             gr.visible = !B.noGround;
             cv.setAttribute('aria-label', B.label || 'Modelo 3D interactivo. Arrástralo o usa las flechas para girarlo.');
             host.setAttribute('data-t3', nextKind);
+            buildParts();
             fit();
             if (raf) {
               cancelAnimationFrame(raf);
@@ -8484,6 +9262,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
               r.forceContextLoss();
             } catch (e) {}
             cv.remove();
+            layer.remove();
           };
           const caer = () => {
             host.removeAttribute('data-t3on');
@@ -8529,6 +9308,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             sw.rotation.x = still ? 0 : -0.026 * w * sy;
             B.anim(ms);
             r.render(sc, cam);
+            placeParts();
             if (isVisible() && (!c || mov())) raf = requestAnimationFrame(frame);
           }
 
@@ -8635,6 +9415,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             need,
             quita,
             swap,
+            parts: buildParts,
             btn: d => {
               if (!d) tq = q0.clone();
               else tq = (tq || gi.quaternion).clone().premultiply(qa.setFromAxisAngle(Y, (d * Math.PI) / 4));
@@ -8687,6 +9468,15 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
         window.a3Swap = (host, kind) => {
           const entry = inst.get(host);
           return entry ? entry.swap(kind) : false;
+        };
+        window.a3Partes = (art, on) => {
+          const h = art && (art.matches && art.matches('.a3w') ? art : art.querySelector('.a3w'));
+          if (!h) return false;
+          const v = on == null ? !h.hasAttribute('data-t3parts') : !!on;
+          h.toggleAttribute('data-t3parts', v);
+          const e = inst.get(h);
+          if (e) e.parts();
+          return v;
         };
         sched();
         new MutationObserver(() => inst.forEach(i => i.need())).observe(R, {
@@ -8998,6 +9788,14 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
           v.add(luz);
 
           return fin(B, own, {
+            parts: [
+              { t: 'Ampolla de vidrio', d: 'Envoltura sellada al vacío: sin aire, los electrones viajan de un extremo a otro sin chocar con moléculas.', o: v, p: [0.6, 2.0, 0], n: [1, 0, 0] },
+              { t: 'Filamento / cátodo', d: 'Se calienta al rojo y libera electrones (emisión termoiónica). Es la fuente de la corriente.', o: v, p: [0, 1.75, 0] },
+              { t: 'Rejilla', d: 'Espiral de alambre entre cátodo y placa: una pequeña tensión en ella deja pasar más o menos electrones, como una llave.', o: v, p: [-0.2, 2.23, 0] },
+              { t: 'Placa (ánodo)', d: 'Lámina metálica con tensión positiva que atrae y recoge los electrones emitidos por el cátodo.', o: v, p: [0.36, 1.4, 0.25] },
+              { t: 'Base', d: 'Soporte aislante que sostiene los electrodos y los conecta con los pines.', o: v, p: [0.7, 0.3, 0], n: [1, 0, 0] },
+              { t: 'Pines', d: 'Terminales metálicos que enchufan la válvula en su zócalo y la unen al circuito.', o: v, p: [0.46, -0.22, 0.19] }
+            ],
             anim: ms => {
               const p = ms ? 0.75 + 0.25 * cosw(ms, 2400) + 0.05 * Math.sin(ms / 97) : 1;
               fil.emissiveIntensity = 0.7 + 0.6 * p;
@@ -9096,7 +9894,14 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             mk(new T.CylinderGeometry(0.04, 0.04, 1.62, 12), rg, px, 0.81, pz);
             mk(new T.CylinderGeometry(0.1, 0.1, 0.2, 20), std(0xf6efe8, 0.12, 0.05), px, 1.4, pz);
           });
-          return fin(B, own, {});
+          return fin(B, own, {
+            parts: [
+              { t: 'Encapsulado metálico', d: 'Lata que protege el cristal de semiconductor, lo aísla de la humedad y ayuda a disipar el calor.', o: v, p: [0, 2.2, 0.58], n: [0, 0, 1] },
+              { t: 'Brida', d: 'Borde ancho en la base de la lata; sirve para fijarla y sellarla contra la base.', o: v, p: [0, 1.685, 0.93], n: [0, 0, 1] },
+              { t: 'Pestaña', d: 'Marca de orientación. En los encapsulados TO-5/TO-18 suele señalar el lado de la patilla del emisor.', o: v, p: [0.97, 1.73, 0], n: [0, 1, 0] },
+              { t: 'Patillas (E, B, C)', d: 'Emisor, base y colector. Una pequeña corriente en la base controla la corriente mucho mayor entre colector y emisor.', o: v, p: [0.24, 0.9, -0.14] }
+            ]
+          });
         };
 
         /* 3G · Circuito integrado DIP-14 sobre placa */
@@ -9295,7 +10100,15 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             false
           );
 
-          const o = fin(B, own, {});
+          const o = fin(B, own, {
+            parts: [
+              { t: 'Encapsulado', d: 'Cuerpo de plástico negro que protege el chip de silicio; aquí son cuatro compuertas NAND (SN7400).', o: v, p: [0.4, 0.64, 0.4], n: [0, 1, 0] },
+              { t: 'Muesca (pin 1)', d: 'Marca semicircular que indica la orientación: el pin 1 queda a su izquierda y se cuenta en sentido antihorario.', o: v, p: [-2.0, 0.64, 0], n: [0, 1, 0] },
+              { t: 'Patillas', d: 'Terminales metálicos soldados a la placa; llevan alimentación y señales entre el chip y el resto del circuito.', o: v, p: [0.9, 0.2, 0.92], n: [0, 0, 1] },
+              { t: 'Condensador', d: 'Componente cilíndrico que almacena carga y estabiliza la tensión de alimentación.', o: v, p: [1.62, 0.47, 0.5], n: [0, 1, 0] },
+              { t: 'Placa de circuito', d: 'Soporte con pistas de cobre que conectan los componentes entre sí.', o: v, p: [-1.9, 0.105, 1.2], n: [0, 1, 0] }
+            ]
+          });
           o.m.rotation.y = -0.45;
           return o;
         };
@@ -9823,7 +10636,17 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             halo.material.opacity = (0.12 + 0.12 * pl) * e;
             luz.intensity = (0.5 + 0.25 * pl) * (0.4 + 0.6 * e);
           };
-          const o = B.out({ anim }),
+          const o = B.out({
+              anim,
+              parts: [
+                { t: 'Dado de silicio', d: 'Pastilla de silicio donde están grabados millones de transistores; es el "cerebro" del chip.', o: ch, p: [0.72, 0.172, 0.72], n: [0, 1, 0] },
+                { t: 'Unidad de control', d: 'Lee cada instrucción, la decodifica y ordena a las demás partes qué hacer y cuándo.', o: ch, p: [-0.32, 0.18, -0.57], n: [0, 1, 0] },
+                { t: 'ALU', d: 'Unidad aritmético-lógica: realiza las sumas, restas y operaciones lógicas.', o: ch, p: [0.34, 0.18, -0.57], n: [0, 1, 0] },
+                { t: 'Registros', d: 'Memorias diminutas y muy rápidas dentro del procesador; guardan los datos con los que trabaja ahora mismo.', o: ch, p: [0, 0.18, 0.4], n: [0, 1, 0] },
+                { t: 'Tapa metálica', d: 'Marco dorado del encapsulado que protege el dado y ayuda a disipar el calor.', o: ch, p: [1.14, 0.22, 0.3], n: [0, 1, 0] },
+                { t: 'Pines', d: 'Terminales bajo el encapsulado que conectan el procesador con la placa base (buses de datos, direcciones y energía).', o: ch, p: [0.15, -0.3, 1.35], n: [0, 0, 1] }
+              ]
+            }),
             d0 = o.dispose;
           o.dispose = () => {
             d0();
@@ -10078,6 +10901,13 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
           ch.add(luz);
 
           const o = fin(B, own, {
+            parts: [
+              { t: 'Núcleos (4 × 4)', d: 'Cada chiplet tiene cuatro núcleos; los 16 ejecutan instrucciones en paralelo.', o: ch, p: [-1.08, 0.125, 0.7], n: [0, 1, 0] },
+              { t: 'Chiplet de E/S', d: 'Módulo central de entrada/salida: comunica a los núcleos con la memoria y los dispositivos externos.', o: ch, p: [0, 0.125, 0.45], n: [0, 1, 0] },
+              { t: 'Enlaces entre chiplets', d: 'Vías de interconexión por donde viajan los datos entre los núcleos y el chiplet de E/S.', o: ch, p: [0.525, 0.128, 0.7], n: [0, 1, 0] },
+              { t: 'Condensadores', d: 'Componentes que estabilizan la energía que reciben los chiplets.', o: ch, p: [-0.33, 0.05, -1.45], n: [0, 1, 0] },
+              { t: 'Sustrato', d: 'Base del encapsulado que sostiene los chiplets y lleva las conexiones hacia la placa.', o: ch, p: [1.55, -0.08, 1.45], n: [0, 1, 0] }
+            ],
             anim: ms => {
               const qq = !ms;
               ch.position.y = 0.1 + (qq ? 0 : 0.05 * Math.sin(ms / 620));
@@ -10269,6 +11099,14 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
           sph.add(luz);
 
           return fin(B, own, {
+            parts: [
+              { t: 'Esfera de Bloch', d: 'Representa todos los estados posibles de un qubit: cada punto de su superficie es un estado distinto.', o: sph, p: [0.95, -0.7, 0.55], n: 'r' },
+              { t: 'Polo |0⟩', d: 'Uno de los dos estados base del qubit (el análogo del 0 clásico).', o: sph, p: [0, 1.6, 0] },
+              { t: 'Polo |1⟩', d: 'El otro estado base (el análogo del 1 clásico). Entre ambos polos hay superposiciones.', o: sph, p: [0, -1.6, 0] },
+              { t: 'Vector de estado', d: 'La flecha indica el estado actual del qubit; su dirección combina |0⟩ y |1⟩ en superposición.', o: tilt, p: [0, 0.8, 0] },
+              { t: 'Ángulo θ', d: 'Ángulo entre la flecha y el eje |0⟩: determina la probabilidad de medir 0 o 1.', o: st, p: [-0.22, 0.45, 0] },
+              { t: 'Anillo de base', d: 'Aro metálico que sirve de soporte visual a la esfera.', o: sph, p: [0.95, -2.12, 0] }
+            ],
             sway: 0,
             noGround: true,
             anim: ms => {
@@ -10416,6 +11254,12 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
 
       $('centrar3d').onclick = () => {
         if (window.a3Giro) window.a3Giro(st, 0);
+      };
+
+      $('partes3d').onclick = e => {
+        const on = window.a3Partes ? window.a3Partes(st) : false;
+        e.currentTarget.setAttribute('aria-pressed', on);
+        e.currentTarget.textContent = on ? '🏷 Ocultar partes' : '🏷 Mostrar partes';
       };
 
       btnPrev.onclick = () => show(Math.max(cur - 1, 0));
@@ -10753,6 +11597,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
 
         /* Cambio de pilar */
         const NOMBRES = {
+          0: ['Inicio', 'Inicio · Mapa del computador: recorre sus partes y entra al pilar que quieras. Al final, el reto integrador.'],
           1: ['Evolución', 'Pilar 1 · Evolución del computador y modelos de arquitectura: de las válvulas de vacío a los qubits.'],
           2: ['Numeración y medidas', 'Pilar 2 · Sistemas numéricos, unidades de almacenamiento y transmisión, y lógica booleana.'],
           3: ['Placa, buses y E/S', 'Pilar 3 · Ensamblador de hardware por perfil y simulador de buses del sistema.'],
@@ -10770,8 +11615,8 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
             if (b.dataset.pilar === n) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
           });
           const [corto, largo] = NOMBRES[n];
-          btn.querySelector('.pm-n').textContent = n;
-          btn.querySelector('.pilar-txt').textContent = 'Pilar ' + n + ' · ' + corto;
+          btn.querySelector('.pm-n').textContent = n === '0' ? '⌂' : n;
+          btn.querySelector('.pilar-txt').textContent = n === '0' ? corto : 'Pilar ' + n + ' · ' + corto;
           const sub = document.getElementById('pilar-sub');
           if (sub) sub.textContent = largo;
           if (history.replaceState) history.replaceState(null, '', '#pilar-' + n);
@@ -10786,8 +11631,8 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
           const b = e.target.closest && e.target.closest('[data-ir-pilar]');
           if (b) irPilar(b.dataset.irPilar, true);
         });
-        const h = /^#pilar-([1-6])$/.exec(location.hash);
-        irPilar(h ? h[1] : '1', false);
+        const h = /^#pilar-([0-6])$/.exec(location.hash);
+        irPilar(h ? h[1] : (document.getElementById('pilar-0') ? '0' : '1'), false);
         document.addEventListener('click', e => {
           if (!menu.hidden && !menu.contains(e.target) && !btn.contains(e.target)) abrir(false);
         });
@@ -12660,5 +13505,933 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
           h2 ? h2.after(d) : panel.prepend(d);
         });
       })();
-    </script>  </body>
+    </script>  <style>
+#p0-reto-root { margin: 1.4rem 0 0; color: var(--text); font-family: var(--sans); }
+#p0-reto-root .reto-card { border: 1px solid var(--line); background: var(--panel); border-radius: 18px; padding: clamp(1rem, 3vw, 1.7rem); backdrop-filter: blur(6px); }
+#p0-reto-root .reto-h { font-family: var(--display); color: var(--ink); font-size: clamp(1.3rem, 3.4vw, 1.8rem); line-height: 1.2; margin: 0 0 0.5rem; }
+#p0-reto-root .reto-sub { color: var(--muted); font-size: 0.95rem; max-width: 70ch; }
+#p0-reto-root .reto-lista { margin: 0.9rem 0 1.1rem 1.2rem; padding: 0; color: var(--text); font-size: 0.95rem; }
+#p0-reto-root .reto-lista li { margin: 0.2rem 0; }
+#p0-reto-root .reto-mejor { display: inline-block; margin: 0 0 1rem; padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid var(--line-hi); color: var(--peach); font-family: var(--mono); font-size: 0.85rem; }
+#p0-reto-root .reto-btn { min-height: 44px; min-width: 44px; padding: 0.6rem 1.3rem; border-radius: 999px; border: 1px solid var(--line-hi); background: var(--grad); color: #1b0b22; font: 700 0.95rem var(--sans); cursor: pointer; transition: transform 0.15s, filter 0.15s; }
+#p0-reto-root .reto-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+#p0-reto-root .reto-btn.reto-sec { background: transparent; color: var(--peach); }
+#p0-reto-root .reto-btn.reto-sec:hover { background: rgba(244, 196, 170, 0.1); }
+#p0-reto-root .reto-btn:focus-visible, #p0-reto-root .reto-op:focus-visible, #p0-reto-root .reto-inp:focus-visible { outline: 3px solid var(--rose-gold); outline-offset: 2px; }
+#p0-reto-root .reto-top { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; justify-content: space-between; margin-bottom: 0.6rem; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); }
+#p0-reto-root .reto-prog { height: 10px; border-radius: 999px; background: rgba(235, 190, 215, 0.12); overflow: hidden; margin-bottom: 1.2rem; }
+#p0-reto-root .reto-prog > i { display: block; height: 100%; width: 0; background: var(--grad); border-radius: 999px; transition: width 0.4s ease; }
+#p0-reto-root .reto-tag { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; background: rgba(155, 120, 216, 0.22); color: var(--peach); font-size: 0.8rem; margin-bottom: 0.6rem; }
+#p0-reto-root .reto-q { font-size: clamp(1.05rem, 2.6vw, 1.25rem); color: var(--ink); line-height: 1.5; margin: 0 0 1rem; }
+#p0-reto-root .reto-ops { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+#p0-reto-root .reto-op { width: 100%; min-height: 44px; display: flex; gap: 0.7rem; align-items: flex-start; text-align: left; padding: 0.7rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: rgba(14, 7, 19, 0.5); color: var(--text); font: 500 0.98rem / 1.45 var(--sans); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+#p0-reto-root .reto-op:hover:not(:disabled) { border-color: var(--line-hi); background: rgba(244, 196, 170, 0.08); }
+#p0-reto-root .reto-op:disabled { cursor: default; }
+#p0-reto-root .reto-let { flex: none; font-family: var(--mono); color: var(--rose-gold); font-weight: 600; }
+#p0-reto-root .reto-op.reto-ok { border-color: #8ee0b0; background: rgba(142, 224, 176, 0.12); }
+#p0-reto-root .reto-op.reto-bad { border-color: #e88a8a; background: rgba(232, 138, 138, 0.12); }
+#p0-reto-root .reto-mark { margin-left: auto; flex: none; font-size: 0.8rem; font-weight: 700; }
+#p0-reto-root .reto-ok .reto-mark { color: #8ee0b0; }
+#p0-reto-root .reto-bad .reto-mark { color: #e88a8a; }
+#p0-reto-root .reto-form { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; }
+#p0-reto-root .reto-fld { display: grid; gap: 0.3rem; }
+#p0-reto-root .reto-fld label { font-size: 0.85rem; color: var(--muted); }
+#p0-reto-root .reto-inp { min-height: 44px; width: min(16rem, 100%); padding: 0.5rem 0.8rem; border-radius: 12px; border: 1px solid var(--line-hi); background: rgba(14, 7, 19, 0.7); color: var(--ink); font: 500 1.05rem var(--mono); }
+#p0-reto-root .reto-unit { font-family: var(--mono); color: var(--peach); padding-bottom: 0.7rem; }
+#p0-reto-root .reto-tol { flex-basis: 100%; font-size: 0.82rem; color: var(--muted); margin: 0; }
+#p0-reto-root .reto-fb { margin-top: 1rem; }
+#p0-reto-root .reto-fbox { padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line); background: rgba(14, 7, 19, 0.55); }
+#p0-reto-root .reto-fbox.reto-ok { border-color: #8ee0b0; }
+#p0-reto-root .reto-fbox.reto-bad { border-color: #e88a8a; }
+#p0-reto-root .reto-fbox strong.reto-v { display: block; margin-bottom: 0.4rem; font-size: 1.05rem; }
+#p0-reto-root .reto-fbox.reto-ok strong.reto-v { color: #8ee0b0; }
+#p0-reto-root .reto-fbox.reto-bad strong.reto-v { color: #e88a8a; }
+#p0-reto-root .reto-fbox ol { margin: 0.4rem 0 0.4rem 1.2rem; padding: 0; font-size: 0.93rem; }
+#p0-reto-root .reto-fbox li { margin: 0.15rem 0; }
+#p0-reto-root .reto-fbox code { font-family: var(--mono); color: var(--peach); }
+#p0-reto-root .reto-acc { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+#p0-reto-root .reto-score { font-family: var(--display); font-size: clamp(2.2rem, 8vw, 3.4rem); color: var(--ink); line-height: 1; margin: 0.3rem 0 0.2rem; }
+#p0-reto-root .reto-score small { font-size: 0.4em; color: var(--muted); }
+#p0-reto-root .reto-rows { display: grid; gap: 0.7rem; margin: 1.1rem 0; }
+#p0-reto-root .reto-row { display: grid; grid-template-columns: minmax(8rem, 15rem) 1fr auto; gap: 0.4rem 0.9rem; align-items: center; font-size: 0.92rem; }
+#p0-reto-root .reto-bar { height: 12px; border-radius: 999px; background: rgba(235, 190, 215, 0.12); overflow: hidden; }
+#p0-reto-root .reto-bar > i { display: block; height: 100%; border-radius: 999px; background: #8ee0b0; width: 0; transition: width 0.5s ease; }
+#p0-reto-root .reto-bar > i.reto-low { background: #e88a8a; }
+#p0-reto-root .reto-row b { font-family: var(--mono); font-weight: 600; }
+#p0-reto-root .reto-rec { margin-top: 0.4rem; padding: 0.9rem 1.1rem; border-radius: 14px; border: 1px solid var(--line-hi); background: rgba(155, 120, 216, 0.1); }
+#p0-reto-root .reto-rec p { margin: 0 0 0.3rem; }
+#p0-reto-root .reto-rec .reto-acc { margin-top: 0.6rem; }
+@media (max-width: 520px) {
+  #p0-reto-root .reto-row { grid-template-columns: 1fr auto; }
+  #p0-reto-root .reto-row .reto-bar { grid-column: 1 / -1; order: 3; }
+  #p0-reto-root .reto-btn { width: 100%; }
+  #p0-reto-root .reto-inp { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #p0-reto-root .reto-prog > i, #p0-reto-root .reto-bar > i, #p0-reto-root .reto-btn, #p0-reto-root .reto-op { transition: none; }
+}
+html.calm #p0-reto-root .reto-prog > i, html.calm #p0-reto-root .reto-bar > i, html.calm #p0-reto-root .reto-btn, html.calm #p0-reto-root .reto-op { transition: none; }
+</style>
+<script>
+(() => {
+  'use strict';
+  const root = document.getElementById('p0-reto-root');
+  if (!root) return;
+
+  const CLAVE = 'lab-ac-reto-mejor';
+  const TOTAL = 15;
+  const MIN_POR_PILAR = 2;
+  const PILARES = {
+    1: 'Evolución y arquitecturas',
+    2: 'Numeración y lógica',
+    3: 'Placa base y buses',
+    4: 'CPU y memoria',
+    5: 'Almacenamiento',
+    6: 'Sistemas operativos'
+  };
+
+  /* Banco: tipo 'mc' (la primera opción en ops es la correcta; se barajan al mostrar)
+     o 'num' (ans, tol, unit). mod = id del módulo para repasar. */
+  const BANCO = [
+    /* Pilar 1 */
+    { id: 'm-vn', p: 1, t: 'mc', mod: 'v-arch',
+      q: '¿Qué distingue a la arquitectura Von Neumann?',
+      ops: ['Instrucciones y datos comparten la misma memoria y el mismo bus',
+            'Usa memorias y buses separados para instrucciones y datos',
+            'Solo ejecuta instrucciones y nunca accede a la memoria',
+            'La CPU opera directamente sobre el disco y no necesita registros'],
+      proc: ['Von Neumann propone un programa almacenado: instrucciones y datos viven en la misma memoria.',
+             'Como comparten memoria, comparten también el bus que las conecta con la CPU.',
+             'La opción de memorias y buses separados describe la arquitectura Harvard.'] },
+    { id: 'm-hv', p: 1, t: 'mc', mod: 'v-arch',
+      q: '¿Cuál es la ventaja principal de la arquitectura Harvard frente a Von Neumann?',
+      ops: ['Puede buscar la siguiente instrucción y acceder a datos al mismo tiempo, porque tiene buses separados',
+            'Usa un solo bus y por eso es siempre más barata',
+            'Trata las instrucciones como datos, sin ningún cambio de hardware',
+            'Elimina la necesidad de registros en la CPU'],
+      proc: ['Harvard separa memoria (y bus) de instrucciones y de datos.',
+             'Con dos caminos independientes, el fetch de la siguiente instrucción y la lectura o escritura de datos pueden solaparse.',
+             'Ese paralelismo en el acceso es lo que reduce la espera por el bus compartido.'] },
+    { id: 'm-cuello', p: 1, t: 'mc', mod: 'v-arch',
+      q: '¿A qué se refiere el "cuello de botella de Von Neumann"?',
+      ops: ['A que el bus compartido entre CPU y memoria limita la rapidez con que llegan instrucciones y datos',
+            'A que la memoria siempre es más rápida que la CPU',
+            'A que solo se pueden almacenar números enteros',
+            'A que el disco duro no cabe dentro del gabinete'],
+      proc: ['Instrucciones y datos viajan por el mismo bus.',
+             'Si la CPU necesita ambos, debe esperar su turno: el bus (no la CPU) fija el ritmo máximo.',
+             'En la práctica es la CPU la que suele ser más rápida que la memoria, no al revés.'] },
+    { id: 'm-gen', p: 1, t: 'mc', mod: 'v-evo',
+      q: '¿Qué tecnología caracteriza a la segunda generación de computadoras?',
+      ops: ['Transistores', 'Tubos de vacío', 'Circuitos integrados', 'Microprocesadores en un solo chip'],
+      proc: ['Primera generación: tubos de vacío.',
+             'Segunda generación: transistores, más pequeños, rápidos y fiables.',
+             'Tercera generación: circuitos integrados; cuarta: microprocesador.'] },
+    /* Pilar 2 */
+    { id: 'n-gib', p: 2, t: 'num', mod: 'p2-v-med', ans: 465.7, tol: 0.1, unit: 'GiB',
+      q: 'Un fabricante anuncia un disco de 500 GB (1 GB = 10^9 bytes). El sistema operativo muestra el tamaño en GiB (1 GiB = 2^30 bytes). ¿Cuántos GiB muestra? Redondea a 1 decimal.',
+      proc: ['Pasa a bytes con base 1000: <code>500 × 10^9 = 500 000 000 000 B</code>.',
+             'Divide entre el GiB en bytes: <code>2^30 = 1 073 741 824 B</code>.',
+             '<code>500 000 000 000 ÷ 1 073 741 824 ≈ 465,66</code>, es decir 465,7 GiB. No "pierdes" espacio: son dos unidades distintas.'] },
+    { id: 'n-bin', p: 2, t: 'num', mod: 'p2-v-conv', ans: 181, tol: 0, unit: 'decimal',
+      q: 'Convierte el número binario 10110101 (base 2) a decimal.',
+      proc: ['Escribe los pesos de derecha a izquierda: 1, 2, 4, 8, 16, 32, 64, 128.',
+             'Suma los pesos donde hay un 1: <code>128 + 32 + 16 + 4 + 1</code>.',
+             'Resultado: <code>181</code>.'] },
+    { id: 'm-kib', p: 2, t: 'mc', mod: 'p2-v-med',
+      q: '¿Cuántos bytes hay en 1 KiB y en 1 kB?',
+      ops: ['1 KiB = 1024 B y 1 kB = 1000 B',
+            '1 KiB = 1000 B y 1 kB = 1024 B',
+            'Ambos valen 1024 B',
+            'Ambos valen 1000 B'],
+      proc: ['El prefijo con "i" (kibi, mebi, gibi) es binario: potencias de 2, así 1 KiB = 2^10 = 1024 B.',
+             'El prefijo SI (kilo, mega, giga) es decimal: 1 kB = 10^3 = 1000 B.'] },
+    { id: 'm-dem', p: 2, t: 'mc', mod: 'p2-v-bool',
+      q: 'Según las leyes de De Morgan, NOT(A AND B) es equivalente a:',
+      ops: ['(NOT A) OR (NOT B)', '(NOT A) AND (NOT B)', 'A XOR B', 'A OR B'],
+      proc: ['De Morgan: negar una conjunción equivale a la disyunción de las negaciones.',
+             'Comprobación con A=0, B=0: NOT(0 AND 0) = 1 y (NOT 0) OR (NOT 0) = 1. Con A=1, B=1: ambos dan 0.',
+             'A XOR B daría 0 con A=B=0, así que no coincide.'] },
+    /* Pilar 3 */
+    { id: 'n-bus', p: 3, t: 'num', mod: 'p3-v-bus', ans: 25600, tol: 0, unit: 'MB/s',
+      q: 'Un módulo DDR4-3200 usa un bus de datos de 64 bits. ¿Cuál es su ancho de banda máximo teórico en MB/s? Escribe el número sin separadores de miles.',
+      proc: ['Fórmula: <code>MB/s = MT/s × bits ÷ 8</code>.',
+             '<code>3200 × 64 = 204 800</code> megabits por segundo.',
+             'Divide entre 8 para pasar a bytes: <code>204 800 ÷ 8 = 25 600 MB/s</code>.'] },
+    { id: 'm-sock', p: 3, t: 'mc', mod: 'p3-v-ens',
+      q: 'Vas a instalar un procesador en una placa base. ¿Qué debe coincidir obligatoriamente?',
+      ops: ['El tipo de socket, y que el chipset y la BIOS/UEFI soporten esa CPU',
+            'Solo la marca del disipador',
+            'El tamaño de la caja del PC con el de la CPU',
+            'La velocidad del disco duro con la de la CPU'],
+      proc: ['La CPU encaja físicamente en un socket concreto (por ejemplo LGA1700 o AM5).',
+             'Además, el chipset y la versión de BIOS/UEFI de la placa deben reconocer esa CPU.',
+             'Comprueba siempre la lista de compatibilidad del fabricante antes de comprar.'] },
+    { id: 'm-ddr', p: 3, t: 'mc', mod: 'p3-v-placa',
+      q: 'Tienes un módulo de memoria DDR5 y una placa con ranuras DDR4. ¿Qué ocurre?',
+      ops: ['No son compatibles: la muesca está en otra posición y el voltaje y el protocolo son distintos',
+            'Es compatible, porque DDR5 es retrocompatible con DDR4',
+            'Funciona, pero a la mitad de velocidad',
+            'Funciona si la placa tiene más de 4 ranuras'],
+      proc: ['Cada generación DDR tiene la muesca en una posición distinta para evitar instalarla mal.',
+             'Además cambian voltajes y señales, por lo que no son intercambiables.',
+             'La placa solo acepta el tipo de RAM para el que fue diseñada.'] },
+    { id: 'm-clk', p: 3, t: 'mc', mod: 'p3-v-bus',
+      q: 'Una memoria DDR4-3200 transfiere datos en ambos flancos del reloj. ¿Cuál es la frecuencia real del reloj de E/S?',
+      ops: ['1600 MHz', '3200 MHz', '6400 MHz', '800 MHz'],
+      proc: ['"DDR" significa doble tasa de datos: 2 transferencias por ciclo de reloj.',
+             '<code>reloj = MT/s ÷ 2 = 3200 ÷ 2 = 1600 MHz</code>.',
+             'Por eso se habla de 3200 MT/s (transferencias), no de 3200 MHz.'] },
+    /* Pilar 4 */
+    { id: 'n-lat', p: 4, t: 'num', mod: 'p4-v-mem', ans: 10, tol: 0, unit: 'ns',
+      q: 'Una memoria tiene CL = 16 y trabaja a 3200 MT/s. ¿Cuál es su latencia CAS en nanosegundos?',
+      proc: ['Fórmula: <code>latencia (ns) = CL × 2000 ÷ MT/s</code>.',
+             '<code>16 × 2000 = 32 000</code>.',
+             '<code>32 000 ÷ 3200 = 10 ns</code>.'] },
+    { id: 'n-ea', p: 4, t: 'num', mod: 'p4-v-ea', ans: 1550, tol: 0, unit: '',
+      q: 'En direccionamiento indexado, la instrucción trae A = 1200 y el registro índice R contiene 350. Con EA = A + (R), ¿cuál es la dirección efectiva EA (en decimal)?',
+      proc: ['Fórmula: <code>EA = A + (R)</code>, donde (R) es el contenido del registro.',
+             'Sustituye: <code>EA = 1200 + 350</code>.',
+             'Resultado: <code>EA = 1550</code>.'] },
+    { id: 'm-fetch', p: 4, t: 'mc', mod: 'p4-v-ciclo',
+      q: 'En la fase de búsqueda (fetch) del ciclo de instrucción, ¿qué ocurre?',
+      ops: ['La dirección del PC pasa al MAR, se lee la memoria, el dato llega al MDR, se copia al IR y el PC se incrementa',
+            'La ALU suma el ACC con el IR y guarda el resultado en el PC',
+            'El IR envía la instrucción al disco antes de consultar el PC',
+            'El MDR se copia al PC y se omite la lectura de memoria'],
+      proc: ['PC contiene la dirección de la siguiente instrucción: se copia al MAR.',
+             'La memoria entrega el contenido de esa dirección al MDR.',
+             'El MDR se copia al IR (instrucción actual) y el PC se incrementa para apuntar a la siguiente. Luego viene decodificar.'] },
+    { id: 'm-fis', p: 4, t: 'mc', mod: 'p4-v-ea',
+      q: 'En modo real x86: segmento = 2000h y desplazamiento = 0100h (hexadecimal). ¿Cuál es la dirección física?',
+      ops: ['20100h', '2100h', '20010h', '22000h'],
+      proc: ['Fórmula: <code>física = segmento × 16 + desplazamiento</code>.',
+             'Multiplicar por 16 equivale a añadir un 0 a la derecha en hexadecimal: 2000h × 16 = 20000h.',
+             '<code>20000h + 0100h = 20100h</code>.'] },
+    /* Pilar 5 */
+    { id: 'n-ssd', p: 5, t: 'num', mod: 'p5-v-hdd', ans: 240, tol: 0, unit: 's',
+      q: 'Copias 120 GB (1 GB = 1000 MB) a un SSD que sostiene 500 MB/s de escritura. ¿Cuántos segundos tarda?',
+      proc: ['Pasa a MB: <code>120 GB × 1000 = 120 000 MB</code>.',
+             'Tiempo = datos ÷ velocidad: <code>120 000 ÷ 500 = 240 s</code>.',
+             '240 s son 4 minutos.'] },
+    { id: 'm-qlc', p: 5, t: 'mc', mod: 'p5-v-nand',
+      q: '¿Cuántos bits guarda una celda NAND QLC y cuántos niveles de voltaje debe distinguir?',
+      ops: ['4 bits y 16 niveles', '3 bits y 8 niveles', '4 bits y 8 niveles', '2 bits y 4 niveles'],
+      proc: ['QLC significa Quad-Level Cell: 4 bits por celda.',
+             'Niveles = 2^bits: <code>2^4 = 16</code>.',
+             'SLC = 1 bit (2 niveles), MLC = 2 (4), TLC = 3 (8). Más bits por celda dan más capacidad, pero menos velocidad y durabilidad.'] },
+    { id: 'm-cero', p: 5, t: 'mc', mod: 'p5-v-321',
+      q: 'En la regla de respaldo 3-2-1-1-0, ¿qué significa el 0 final?',
+      ops: ['0 errores: los respaldos se verifican con pruebas de restauración',
+            '0 copias en la nube',
+            '0 días de retención',
+            '0 usuarios con acceso a los datos'],
+      proc: ['3 copias de los datos, en 2 tipos de medios distintos, 1 copia fuera del sitio.',
+             'El segundo 1: una copia fuera de línea o inmutable.',
+             'El 0: cero errores tras verificar los respaldos. Un respaldo que no se prueba no es confiable.'] },
+    { id: 'm-clic', p: 5, t: 'mc', mod: 'p5-v-crisis',
+      q: 'Un disco duro HDD hace clics repetitivos y ya no lee. ¿Qué es lo más recomendable?',
+      ops: ['Apagarlo y dejar de usarlo; recuperar desde un respaldo o acudir a recuperación profesional',
+            'Desfragmentarlo para repararlo',
+            'Formatearlo de inmediato para limpiar errores',
+            'Seguir usándolo y esperar a que se recupere solo'],
+      proc: ['Los clics repetitivos suelen indicar una falla mecánica (cabezales o platos).',
+             'Cada minuto encendido puede dañar más los platos y empeorar la pérdida.',
+             'Desfragmentar o formatear escriben en el disco y no arreglan un fallo físico.'] },
+    /* Pilar 6 */
+    { id: 'n-pag', p: 6, t: 'num', mod: 'p6-v-mem', ans: 3616, tol: 0, unit: 'bytes',
+      q: 'Páginas de T = 4096 B. Una dirección virtual vale DV = 20000 (decimal). ¿Cuál es el desplazamiento d?',
+      proc: ['Fórmulas: <code>p = ⌊DV / T⌋</code> y <code>d = DV mod T</code>.',
+             '<code>p = ⌊20000 / 4096⌋ = 4</code>, porque 4 × 4096 = 16 384 y 5 × 4096 = 20 480 se pasa.',
+             '<code>d = 20000 − 16 384 = 3616</code>.'] },
+    { id: 'n-fat', p: 6, t: 'num', mod: 'p6-v-esc', ans: 4294967295, tol: 0, unit: 'bytes',
+      q: 'FAT32 limita el tamaño de un archivo a 4 GiB − 1 B. ¿Cuántos bytes es ese límite? Escribe el número sin separadores.',
+      proc: ['1 GiB = 2^30 bytes, así que <code>4 GiB = 4 × 2^30 = 2^32 = 4 294 967 296 B</code>.',
+             'Resta 1 byte: <code>4 294 967 296 − 1 = 4 294 967 295 B</code>.',
+             'Un archivo de 4 GiB exactos ya no cabe: por eso se usa exFAT o NTFS para archivos grandes.'] },
+    { id: 'm-sys', p: 6, t: 'mc', mod: 'p6-v-capas',
+      q: '¿Qué ocurre cuando un programa de usuario invoca una llamada al sistema (syscall)?',
+      ops: ['La CPU pasa de modo usuario a modo kernel, el SO atiende la solicitud y luego regresa a modo usuario',
+            'El programa pasa a modo kernel y conserva ese modo para siempre',
+            'El programa accede directo al hardware sin intervención del SO',
+            'El sistema se reinicia para cambiar de modo'],
+      proc: ['Un programa de usuario no puede tocar el hardware directamente.',
+             'La syscall cambia a modo kernel de forma controlada; el SO valida y ejecuta la operación.',
+             'Al terminar, se regresa a modo usuario con el resultado.'] },
+    { id: 'm-rr', p: 6, t: 'mc', mod: 'p6-v-proc',
+      q: 'En Round Robin, ¿qué pasa con un proceso que agota su quantum sin haber terminado?',
+      ops: ['Pasa al final de la cola de listos y espera su siguiente turno',
+            'Es terminado por el sistema',
+            'Conserva la CPU hasta terminar',
+            'Pasa al inicio de la cola con prioridad máxima'],
+      proc: ['Round Robin reparte la CPU en turnos de duración fija (quantum).',
+             'Si el proceso no termina, se expropia y se coloca al final de la cola de listos.',
+             'Así todos los procesos avanzan por turnos de forma equitativa.'] }
+  ];
+
+  /* ---------- utilidades ---------- */
+  const el = (tag, cls, txt) => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined) e.textContent = txt;
+    return e;
+  };
+  const baraja = (arr) => {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  };
+  const LET = ['A', 'B', 'C', 'D'];
+
+  const leerMejor = () => {
+    try {
+      const v = parseInt(localStorage.getItem(CLAVE), 10);
+      return Number.isFinite(v) && v >= 0 && v <= TOTAL ? v : null;
+    } catch (e) { return null; }
+  };
+  const guardarMejor = (n) => {
+    try { localStorage.setItem(CLAVE, String(n)); } catch (e) { /* sin almacenamiento */ }
+  };
+
+  /* Selecciona TOTAL preguntas con al menos MIN_POR_PILAR de cada pilar. */
+  const elegirIntento = () => {
+    const elegidas = [];
+    let resto = [];
+    Object.keys(PILARES).forEach((k) => {
+      const delPilar = baraja(BANCO.filter((q) => q.p === Number(k)));
+      elegidas.push(...delPilar.slice(0, MIN_POR_PILAR));
+      resto.push(...delPilar.slice(MIN_POR_PILAR));
+    });
+    resto = baraja(resto);
+    elegidas.push(...resto.slice(0, TOTAL - elegidas.length));
+    return baraja(elegidas);
+  };
+
+  /* Interpreta el texto numérico: admite coma o punto decimal, sin separadores de miles. */
+  const parseNum = (s) => {
+    const t = String(s).trim().replace(/\s+/g, '').replace(',', '.');
+    if (!/^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
+    return Number(t);
+  };
+  const fmtTol = (tol) => (tol === 0 ? 'Debe ser exacta.' : 'Se acepta un margen de ±' + String(tol).replace('.', ',') + '.');
+  const fmtNum = (n) => (Number.isInteger(n) ? String(n) : String(n).replace('.', ','));
+
+  const repasar = (p, mod) => {
+    if (typeof window.irPilar === 'function') window.irPilar(String(p), true);
+    if (typeof window.mostrarVista === 'function') window.mostrarVista(mod, true);
+  };
+
+  /* ---------- estado ---------- */
+  let preguntas = [];
+  let idx = 0;
+  let aciertos = 0;
+  let registro = [];
+
+  /* ---------- pantallas ---------- */
+  const pantallaInicio = () => {
+    root.textContent = '';
+    const card = el('section', 'reto-card');
+    card.setAttribute('aria-labelledby', 'p0-reto-titulo');
+    const h = el('h3', 'reto-h', 'Reto final integrador');
+    h.id = 'p0-reto-titulo';
+    card.appendChild(h);
+    card.appendChild(el('p', 'reto-sub', 'Pon a prueba todo lo aprendido en los seis pilares. Cada intento toma 15 preguntas al azar de un banco de ' + BANCO.length + ', con al menos 2 de cada pilar.'));
+    const ul = el('ul', 'reto-lista');
+    ['Opción múltiple y respuestas numéricas (con tolerancia y unidad indicadas).',
+     'Retroalimentación inmediata con el procedimiento paso a paso.',
+     'Al final verás tu resultado por pilar y dónde reforzar.'].forEach((t) => ul.appendChild(el('li', '', t)));
+    card.appendChild(ul);
+    const mejor = leerMejor();
+    card.appendChild(el('p', 'reto-mejor', mejor === null ? 'Mejor puntaje: aún sin intentos' : 'Mejor puntaje: ' + mejor + ' / ' + TOTAL));
+    const b = el('button', 'reto-btn', 'Comenzar el reto');
+    b.type = 'button';
+    b.addEventListener('click', comenzar);
+    card.appendChild(b);
+    root.appendChild(card);
+  };
+
+  const comenzar = () => {
+    preguntas = elegirIntento();
+    idx = 0;
+    aciertos = 0;
+    registro = [];
+    pantallaPregunta();
+  };
+
+  const pantallaPregunta = () => {
+    const q = preguntas[idx];
+    root.textContent = '';
+    const card = el('section', 'reto-card');
+    card.setAttribute('aria-label', 'Reto final, pregunta ' + (idx + 1) + ' de ' + TOTAL);
+
+    const top = el('div', 'reto-top');
+    top.appendChild(el('span', '', 'Pregunta ' + (idx + 1) + ' de ' + TOTAL));
+    top.appendChild(el('span', '', 'Puntaje: ' + aciertos));
+    card.appendChild(top);
+
+    const prog = el('div', 'reto-prog');
+    prog.setAttribute('role', 'progressbar');
+    prog.setAttribute('aria-label', 'Progreso del reto');
+    prog.setAttribute('aria-valuemin', '0');
+    prog.setAttribute('aria-valuemax', String(TOTAL));
+    prog.setAttribute('aria-valuenow', String(idx));
+    const fill = el('i');
+    prog.appendChild(fill);
+    card.appendChild(prog);
+    requestAnimationFrame(() => { fill.style.width = (idx / TOTAL * 100) + '%'; });
+
+    card.appendChild(el('span', 'reto-tag', 'Pilar ' + q.p + ' · ' + PILARES[q.p]));
+    const qt = el('p', 'reto-q', q.q);
+    qt.id = 'p0-reto-enun';
+    card.appendChild(qt);
+
+    const fb = el('div', 'reto-fb');
+    fb.id = 'p0-reto-fb';
+    fb.setAttribute('aria-live', 'polite');
+
+    if (q.t === 'mc') {
+      const orden = baraja(q.ops.map((t, i) => ({ t, ok: i === 0 })));
+      const ul = el('ul', 'reto-ops');
+      ul.setAttribute('aria-labelledby', 'p0-reto-enun');
+      const botones = [];
+      orden.forEach((o, i) => {
+        const li = el('li');
+        const b = el('button', 'reto-op');
+        b.type = 'button';
+        b.appendChild(el('span', 'reto-let', LET[i] + '.'));
+        b.appendChild(el('span', '', o.t));
+        b.addEventListener('click', () => {
+          botones.forEach((x, k) => {
+            x.disabled = true;
+            if (orden[k].ok) {
+              x.classList.add('reto-ok');
+              x.appendChild(el('span', 'reto-mark', '✔ Correcta'));
+            } else if (x === b) {
+              x.classList.add('reto-bad');
+              x.appendChild(el('span', 'reto-mark', '✘ Tu respuesta'));
+            }
+          });
+          responder(q, o.ok, o.t, fb);
+        });
+        botones.push(b);
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    } else {
+      const form = el('form', 'reto-form');
+      form.noValidate = true;
+      const fld = el('div', 'reto-fld');
+      const lab = el('label', '', 'Tu respuesta' + (q.unit ? ' (en ' + q.unit + ')' : ''));
+      lab.htmlFor = 'p0-reto-inp';
+      const inp = el('input', 'reto-inp');
+      inp.id = 'p0-reto-inp';
+      inp.type = 'text';
+      inp.inputMode = 'decimal';
+      inp.autocomplete = 'off';
+      inp.setAttribute('aria-describedby', 'p0-reto-tol');
+      fld.appendChild(lab);
+      fld.appendChild(inp);
+      form.appendChild(fld);
+      if (q.unit) form.appendChild(el('span', 'reto-unit', q.unit));
+      const ok = el('button', 'reto-btn', 'Comprobar');
+      ok.type = 'submit';
+      form.appendChild(ok);
+      const tol = el('p', 'reto-tol', fmtTol(q.tol) + ' Usa coma o punto decimal.');
+      tol.id = 'p0-reto-tol';
+      form.appendChild(tol);
+      form.addEventListener('submit', (ev) => {
+        ev.preventDefault();
+        const v = parseNum(inp.value);
+        if (Number.isNaN(v)) {
+          tol.textContent = 'Escribe un número válido (por ejemplo 465,7), sin separadores de miles.';
+          inp.focus();
+          return;
+        }
+        inp.disabled = true;
+        ok.disabled = true;
+        const acierto = Math.abs(v - q.ans) <= q.tol + 1e-9;
+        responder(q, acierto, fmtNum(v) + (q.unit ? ' ' + q.unit : ''), fb);
+      });
+      card.appendChild(form);
+      setTimeout(() => inp.focus(), 0);
+    }
+    card.appendChild(fb);
+    root.appendChild(card);
+  };
+
+  const responder = (q, acierto, dada, fb) => {
+    if (acierto) aciertos++;
+    registro.push({ q, ok: acierto });
+    fb.textContent = '';
+    const box = el('div', 'reto-fbox ' + (acierto ? 'reto-ok' : 'reto-bad'));
+    box.appendChild(el('strong', 'reto-v', acierto ? '✔ ¡Correcto!' : '✘ Incorrecto'));
+    if (!acierto) {
+      if (q.t === 'num') {
+        box.appendChild(el('p', '', 'Tu respuesta: ' + dada + '. Respuesta correcta: ' + fmtNum(q.ans) + (q.unit ? ' ' + q.unit : '') + '.'));
+      } else {
+        box.appendChild(el('p', '', 'La opción correcta está marcada con ✔.'));
+      }
+    }
+    box.appendChild(el('p', '', 'Procedimiento:'));
+    const ol = el('ol');
+    q.proc.forEach((s) => { const li = el('li'); li.innerHTML = s; ol.appendChild(li); });
+    box.appendChild(ol);
+    const acc = el('div', 'reto-acc');
+    const rep = el('button', 'reto-btn reto-sec', 'Repasar en Pilar ' + q.p);
+    rep.type = 'button';
+    rep.addEventListener('click', () => repasar(q.p, q.mod));
+    acc.appendChild(rep);
+    const ultima = idx === TOTAL - 1;
+    const sig = el('button', 'reto-btn', ultima ? 'Ver resultados' : 'Siguiente pregunta');
+    sig.type = 'button';
+    sig.addEventListener('click', () => {
+      idx++;
+      if (idx >= TOTAL) pantallaResultados(); else pantallaPregunta();
+    });
+    acc.appendChild(sig);
+    box.appendChild(acc);
+    fb.appendChild(box);
+    const prog = root.querySelector('.reto-prog');
+    if (prog) {
+      prog.setAttribute('aria-valuenow', String(idx + 1));
+      const f = prog.firstChild;
+      if (f) f.style.width = ((idx + 1) / TOTAL * 100) + '%';
+    }
+    const top = root.querySelector('.reto-top');
+    if (top && top.lastChild) top.lastChild.textContent = 'Puntaje: ' + aciertos;
+    sig.focus();
+  };
+
+  const pantallaResultados = () => {
+    const previo = leerMejor();
+    const nuevoRecord = previo === null || aciertos > previo;
+    if (nuevoRecord) guardarMejor(aciertos);
+    const mejor = nuevoRecord ? aciertos : previo;
+
+    root.textContent = '';
+    const card = el('section', 'reto-card');
+    card.setAttribute('aria-labelledby', 'p0-reto-res');
+    const h = el('h3', 'reto-h', 'Resultados del reto');
+    h.id = 'p0-reto-res';
+    h.tabIndex = -1;
+    card.appendChild(h);
+    const sc = el('p', 'reto-score', String(aciertos));
+    sc.appendChild(el('small', '', ' / ' + TOTAL));
+    card.appendChild(sc);
+    const pct = Math.round(aciertos / TOTAL * 100);
+    card.appendChild(el('p', 'reto-sub', pct + ' % de aciertos. ' + (nuevoRecord ? '¡Nuevo mejor puntaje!' : 'Mejor puntaje: ' + mejor + ' / ' + TOTAL + '.')));
+
+    const stats = {};
+    Object.keys(PILARES).forEach((k) => { stats[k] = { ok: 0, n: 0, fallo: null }; });
+    registro.forEach((r) => {
+      const s = stats[r.q.p];
+      s.n++;
+      if (r.ok) s.ok++; else if (!s.fallo) s.fallo = r.q;
+    });
+
+    const rows = el('div', 'reto-rows');
+    rows.setAttribute('role', 'list');
+    rows.setAttribute('aria-label', 'Aciertos por pilar');
+    const debiles = [];
+    Object.keys(PILARES).forEach((k) => {
+      const s = stats[k];
+      const r = s.n ? s.ok / s.n : 1;
+      const row = el('div', 'reto-row');
+      row.setAttribute('role', 'listitem');
+      row.appendChild(el('span', '', 'Pilar ' + k + ' · ' + PILARES[k]));
+      const bar = el('div', 'reto-bar');
+      const i = el('i', r < 0.6 ? 'reto-low' : '');
+      bar.appendChild(i);
+      row.appendChild(bar);
+      row.appendChild(el('b', '', s.ok + '/' + s.n));
+      rows.appendChild(row);
+      requestAnimationFrame(() => { i.style.width = (r * 100) + '%'; });
+      if (r < 0.6 && s.fallo) debiles.push({ p: Number(k), r, q: s.fallo });
+    });
+    card.appendChild(rows);
+
+    const rec = el('div', 'reto-rec');
+    rec.setAttribute('aria-live', 'polite');
+    if (debiles.length === 0) {
+      rec.appendChild(el('p', '', 'Buen dominio en todos los pilares. Para seguir afianzando, intenta de nuevo: las preguntas cambian en cada intento.'));
+    } else {
+      debiles.sort((a, b) => a.r - b.r);
+      rec.appendChild(el('p', '', 'Conviene reforzar: ' + debiles.map((d) => 'Pilar ' + d.p + ' (' + PILARES[d.p] + ')').join(', ') + '.'));
+      const acc = el('div', 'reto-acc');
+      debiles.forEach((d) => {
+        const b = el('button', 'reto-btn reto-sec', 'Repasar en Pilar ' + d.p);
+        b.type = 'button';
+        b.addEventListener('click', () => repasar(d.p, d.q.mod));
+        acc.appendChild(b);
+      });
+      rec.appendChild(acc);
+    }
+    card.appendChild(rec);
+
+    const acc2 = el('div', 'reto-acc');
+    const again = el('button', 'reto-btn', 'Intentar de nuevo');
+    again.type = 'button';
+    again.addEventListener('click', comenzar);
+    acc2.appendChild(again);
+    card.appendChild(acc2);
+    root.appendChild(card);
+    h.focus();
+  };
+
+  pantallaInicio();
+})();
+</script>
+  <style>
+.glo-t{font:inherit;color:inherit;background:none;border:0;border-bottom:1px dotted var(--rose-gold,#d9a58f);padding:0;margin:0;cursor:help;text-align:inherit;letter-spacing:inherit;position:relative;display:inline;border-radius:2px}
+.glo-t::after{content:"";position:absolute;inset:-13px -3px}
+.glo-t:hover{border-bottom-style:solid;color:var(--peach,#f2c6b0)}
+.glo-t[aria-expanded="true"]{border-bottom-style:solid;background:rgba(217,165,143,.16)}
+.glo-t:focus-visible{outline:2px solid var(--rose-gold,#d9a58f);outline-offset:2px}
+#glo-pop{position:fixed;z-index:9999;left:0;top:0;width:min(310px,calc(100vw - 24px));box-sizing:border-box;padding:12px 14px 12px;background:var(--panel,#1d1626);color:var(--text,#f3ebf3);border:1px solid var(--line-hi,#6b4a6a);border-radius:12px;box-shadow:0 10px 32px rgba(0,0,0,.55);font-family:var(--sans,system-ui,sans-serif);font-size:.9rem;line-height:1.45;opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease}
+#glo-pop.glo-on{opacity:1;pointer-events:auto;transform:none}
+#glo-pop[hidden]{display:none}
+#glo-pop .glo-n{display:block;font-family:var(--display,Georgia,serif);font-weight:600;font-size:1.02rem;color:var(--peach,#f2c6b0);margin:0 0 4px}
+#glo-pop .glo-d{margin:0}
+#glo-pop .glo-ver{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;padding:0 2px;background:none;border:0;color:var(--rose,#e58fb0);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#glo-pop .glo-ver:hover{color:var(--peach,#f2c6b0)}
+#glo-pop .glo-ver:focus-visible{outline:2px solid var(--rose-gold,#d9a58f);outline-offset:2px;border-radius:4px}
+#glo-pop .glo-ver[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){#glo-pop{transition:none}}
+html.calm #glo-pop{transition:none}
+</style>
+<script>
+(() => {
+  'use strict';
+
+  /* Diccionario. [formas (regex, ' ' = espacios), 'c' si distingue mayúsculas, nombre, definición, 'pilar:vista', {prefijoDeVista: definición alterna}] */
+  const D = [
+    /* CPU */
+    ['CPU', 'c', 'CPU', 'Unidad Central de Procesamiento: el chip que ejecuta las instrucciones de los programas; es el "cerebro" del computador.', '4:p4-v-cpu'],
+    ['ALU', 'c', 'ALU', 'Unidad Aritmético-Lógica: circuito de la CPU que realiza sumas, restas y operaciones lógicas con los datos.', '4:p4-v-cpu'],
+    ['UC', 'c', 'UC', 'Unidad de Control: parte de la CPU que interpreta cada instrucción y genera las señales que coordinan al resto del sistema.', '4:p4-v-cpu'],
+    ['PC', 'c', 'PC', 'Computadora personal (Personal Computer): equipo de escritorio o portátil de uso general.', '3:p3-v-placa', { 'p4-': 'Contador de programa (Program Counter): registro que guarda la dirección de la siguiente instrucción por ejecutar.' }],
+    ['IR', 'c', 'IR', 'Registro de instrucción: guarda la instrucción que la CPU está decodificando y ejecutando en este momento.', '4:p4-v-ciclo'],
+    ['MAR', 'c', 'MAR', 'Registro de dirección de memoria: contiene la dirección que la CPU quiere leer o escribir.', '4:p4-v-ciclo'],
+    ['MDR', 'c', 'MDR', 'Registro de datos de memoria: guarda temporalmente el dato leído de la memoria o el que se va a escribir.', '4:p4-v-ciclo'],
+    ['registros?', '', 'registro', 'Memoria diminuta y ultrarrápida dentro de la CPU que guarda datos, direcciones o resultados mientras se ejecuta una instrucción.', '4:p4-v-cpu'],
+    ['acumuladores?', '', 'acumulador', 'Registro de la CPU donde la ALU deja resultados intermedios y que suele ser operando implícito de muchas instrucciones.', '4:p4-v-cpu'],
+    ['dirección efectiva|direcciones efectivas', '', 'dirección efectiva', 'Dirección real de memoria que resulta de aplicar el modo de direccionamiento (base, índice, desplazamiento) a una instrucción.', '4:p4-v-ea'],
+    ['ciclo de instrucción', '', 'ciclo de instrucción', 'Secuencia repetida que realiza la CPU con cada instrucción: captura, decodificación y ejecución.', '4:p4-v-ciclo'],
+    ['SMT|Hyper-Threading|Hyper Threading', 'c', 'SMT', 'Multihilo simultáneo: un núcleo físico ejecuta dos hilos a la vez, aprovechando sus unidades libres. Intel lo llama Hyper-Threading.', '3:p3-v-placa'],
+    ['P-cores?', 'c', 'P-core', 'Núcleo de rendimiento: grande y rápido, pensado para tareas pesadas, en CPU híbridas de Intel.', '3:p3-v-placa'],
+    ['E-cores?', 'c', 'E-core', 'Núcleo de eficiencia: pequeño y de bajo consumo, pensado para tareas ligeras y segundo plano, en CPU híbridas.', '3:p3-v-placa'],
+    ['CISC', 'c', 'CISC', 'Computador de conjunto complejo de instrucciones: muchas instrucciones, algunas muy elaboradas y de longitud variable (por ejemplo x86).', '1:v-arch'],
+    ['RISC', 'c', 'RISC', 'Computador de conjunto reducido de instrucciones: pocas instrucciones simples y regulares que se ejecutan rápido (por ejemplo ARM).', '1:v-arch'],
+    ['SoC', 'c', 'SoC', 'Sistema en un chip: CPU, GPU, memoria y controladores integrados en un solo circuito, típico de celulares.', '3:p3-v-placa'],
+    ['GPU', 'c', 'GPU', 'Unidad de procesamiento gráfico: procesador con muchísimos núcleos simples, ideal para gráficos y cálculos en paralelo.', '3:p3-v-placa'],
+    ['Von Neumann', '', 'Von Neumann', 'Modelo donde instrucciones y datos comparten la misma memoria y el mismo bus; es la base de casi todos los computadores.', '1:v-arch'],
+    ['Harvard', 'c', 'Harvard', 'Modelo con memorias y buses separados para instrucciones y datos, que permite acceder a ambos al mismo tiempo.', '1:v-arch'],
+    ['cuellos? de botella', '', 'cuello de botella', 'Componente más lento de una cadena, que limita el rendimiento total aunque los demás sean más veloces.', '1:v-arch'],
+    ['microprocesador(?:es)?', '', 'microprocesador', 'CPU completa fabricada en un solo circuito integrado.', '1:v-evo'],
+    ['válvulas? de vacío', '', 'válvula de vacío', 'Tubo de vidrio sin aire que controlaba el paso de corriente; fue el interruptor de los primeros computadores.', '1:v-evo'],
+    ['transistor(?:es)?', '', 'transistor', 'Interruptor electrónico minúsculo de estado sólido que sustituyó a la válvula; es el ladrillo básico de los chips.', '1:v-evo'],
+    ['circuitos? integrados?', '', 'circuito integrado', 'Chip que reúne muchos transistores y conexiones sobre una pastilla de silicio.', '1:v-evo'],
+    ['VLSI', 'c', 'VLSI', 'Integración a muy gran escala: chips con cientos de miles a millones de transistores.', '1:v-evo'],
+    ['qubits?', '', 'qubit', 'Bit cuántico: unidad de información que puede estar en 0, en 1 o en una superposición de ambos.', '1:v-evo'],
+    ['quantum', '', 'quantum', 'En sistemas operativos, el tiempo máximo que un proceso usa la CPU antes de cederla al siguiente.', '6:p6-v-proc'],
+
+    /* Memoria */
+    ['RAM', 'c', 'RAM', 'Memoria de acceso aleatorio: memoria principal, rápida y volátil, donde viven los programas y datos en uso.', '4:p4-v-mem'],
+    ['ROM', 'c', 'ROM', 'Memoria de solo lectura: conserva su contenido sin energía; guarda, por ejemplo, el firmware inicial.', '4:p4-v-mem'],
+    ['cachés?|caches?', '', 'caché', 'Memoria pequeña y muy rápida cercana a la CPU que guarda copias de los datos usados con más frecuencia.', '4:p4-v-mem'],
+    ['SRAM', 'c', 'SRAM', 'RAM estática: celdas de transistores que retienen el dato sin refresco; muy rápida y cara, usada en la caché.', '4:p4-v-mem'],
+    ['DRAM', 'c', 'DRAM', 'RAM dinámica: cada bit es un condensador que se descarga y debe refrescarse; más densa y barata, usada como memoria principal.', '4:p4-v-mem'],
+    ['DDR\\d?', 'c', 'DDR', 'Doble tasa de datos: memoria que transfiere datos en los dos flancos del reloj, duplicando la tasa de transferencia.', '4:p4-v-mem'],
+    ['MT\\/s', 'c', 'MT/s', 'Megatransferencias por segundo: millones de transferencias de datos que realiza la memoria cada segundo.', '4:p4-v-mem'],
+    ['latencia CAS|CL\\d{0,2}', 'c', 'latencia CAS (CL)', 'Ciclos de reloj que tarda la memoria en entregar un dato después de recibir la columna solicitada.', '4:p4-v-mem'],
+    ['latencias?', '', 'latencia', 'Tiempo que transcurre entre pedir un dato y empezar a recibirlo.', '4:p4-v-mem'],
+    ['dual channel|doble canal', '', 'dual channel', 'Configuración con dos canales de memoria en paralelo que duplica el ancho del bus entre la RAM y la CPU.', '3:p3-v-placa'],
+    ['DIMM', 'c', 'DIMM', 'Módulo de memoria rectangular que se inserta en la placa base y lleva varios chips de RAM.', '3:p3-v-placa'],
+    ['ancho de banda', '', 'ancho de banda', 'Cantidad máxima de datos que se pueden transferir por segundo por un bus o enlace.', '3:p3-v-bus'],
+    ['memoria virtual', '', 'memoria virtual', 'Técnica que da a cada proceso un espacio de direcciones propio y grande, usando disco como respaldo de la RAM.', '6:p6-v-mem'],
+    ['fallos? de página', '', 'fallo de página', 'Excepción que ocurre cuando un proceso accede a una página que no está en RAM; el sistema debe cargarla.', '6:p6-v-mem'],
+    ['páginas?', '', 'página', 'Bloque de tamaño fijo (típicamente 4 KiB) en que se divide la memoria virtual.', '6:p6-v-mem'],
+    ['marcos?', '', 'marco', 'Bloque de RAM física del mismo tamaño que una página, donde se puede cargar una página.', '6:p6-v-mem'],
+    ['MMU', 'c', 'MMU', 'Unidad de gestión de memoria: circuito que traduce direcciones virtuales a físicas en cada acceso.', '6:p6-v-mem'],
+
+    /* Placa, buses, E/S */
+    ['bus de datos|buses de datos', '', 'bus de datos', 'Líneas por las que viajan los datos entre CPU, memoria y E/S; su ancho define cuántos bits se mueven a la vez.', '3:p3-v-bus'],
+    ['bus de direcciones|buses de direcciones', '', 'bus de direcciones', 'Líneas por las que la CPU indica la dirección de memoria o dispositivo; su ancho fija cuánta memoria puede direccionar.', '3:p3-v-bus'],
+    ['bus de control|buses de control', '', 'bus de control', 'Líneas que transportan señales de coordinación, como lectura, escritura, reloj e interrupciones.', '3:p3-v-bus'],
+    ['bus|buses', '', 'bus', 'Canal compartido de comunicación que transporta datos, direcciones o señales entre componentes del computador.', '3:p3-v-bus'],
+    ['chipsets?', '', 'chipset', 'Conjunto de chips de la placa base que conecta la CPU con los periféricos, el almacenamiento y las ranuras de expansión.', '3:p3-v-placa'],
+    ['VRM', 'c', 'VRM', 'Módulo regulador de voltaje: convierte la tensión de la fuente en la baja tensión estable que necesita la CPU.', '3:p3-v-placa'],
+    ['socket', '', 'socket', 'Zócalo de la placa base donde se instala la CPU; debe coincidir con el tipo de procesador.', '3:p3-v-placa'],
+    ['LGA', 'c', 'LGA', 'Land Grid Array: zócalo con pines en la placa y contactos planos en la CPU.', '3:p3-v-placa'],
+    ['PGA', 'c', 'PGA', 'Pin Grid Array: la CPU tiene los pines y el zócalo de la placa tiene los orificios.', '3:p3-v-placa'],
+    ['PCIe', 'c', 'PCIe', 'PCI Express: bus serie de alta velocidad formado por carriles, usado por tarjetas gráficas y SSD NVMe.', '3:p3-v-bus'],
+    ['carriles?', '', 'carril', 'Par de enlaces (envío y recepción) de PCIe; sumar carriles (x1, x4, x16) multiplica el ancho de banda.', '3:p3-v-bus'],
+    ['NVMe', 'c', 'NVMe', 'Protocolo para SSD pensado para memoria flash que se comunica por PCIe, con mucha más velocidad que SATA.', '5:p5-v-nand'],
+    ['M\\.2', 'c', 'M.2', 'Formato compacto de ranura para SSD y otras tarjetas; puede usar PCIe/NVMe o SATA.', '3:p3-v-placa'],
+    ['SATA', 'c', 'SATA', 'Interfaz serie para conectar discos y SSD; llega a unos 600 MB/s en su versión 3.', '3:p3-v-bus'],
+    ['USB', 'c', 'USB', 'Bus serie universal para conectar periféricos; sus versiones se distinguen por la velocidad.', '3:p3-v-es'],
+    ['DMA', 'c', 'DMA', 'Acceso directo a memoria: permite que un dispositivo copie datos a la RAM sin que la CPU lo haga byte a byte.', '3:p3-v-es'],
+    ['E\\/S', 'c', 'E/S', 'Entrada/Salida: comunicación del computador con dispositivos externos como discos, teclado o pantalla.', '3:p3-v-es'],
+    ['POST', 'c', 'POST', 'Autoprueba de encendido: revisión rápida de CPU, memoria y dispositivos que hace el firmware antes de arrancar el sistema.', '6:p6-v-boot'],
+    ['BIOS', 'c', 'BIOS', 'Firmware clásico de la placa base que inicializa el hardware y carga el sistema operativo desde el sector de arranque.', '6:p6-v-boot'],
+    ['UEFI', 'c', 'UEFI', 'Firmware moderno que sustituye a la BIOS: arranque más rápido, discos GPT y Secure Boot.', '6:p6-v-boot'],
+    ['CMOS', 'c', 'CMOS', 'Pequeña memoria alimentada por una pila que guarda la configuración y la hora de la placa base.', '6:p6-v-boot'],
+    ['firmware', '', 'firmware', 'Software grabado en un chip del hardware que lo controla en su nivel más básico.', '6:p6-v-boot'],
+
+    /* Almacenamiento */
+    ['SSD', 'c', 'SSD', 'Unidad de estado sólido: almacena datos en memoria flash, sin partes móviles; es rápida y silenciosa.', '5:p5-v-nand'],
+    ['HDD', 'c', 'HDD', 'Disco duro mecánico: guarda datos en platos magnéticos giratorios leídos por cabezales móviles.', '5:p5-v-hdd'],
+    ['NAND', 'c', 'NAND', 'Compuerta lógica NO-Y; también da nombre a la memoria flash construida con esas celdas, usada en los SSD.', '5:p5-v-nand'],
+    ['SLC', 'c', 'SLC', 'Celda flash que guarda 1 bit: la más rápida y duradera, pero la más cara.', '5:p5-v-nand'],
+    ['MLC', 'c', 'MLC', 'Celda flash que guarda 2 bits por celda: equilibrio entre costo y durabilidad.', '5:p5-v-nand'],
+    ['TLC', 'c', 'TLC', 'Celda flash que guarda 3 bits por celda: la más común en SSD de consumo.', '5:p5-v-nand'],
+    ['QLC', 'c', 'QLC', 'Celda flash que guarda 4 bits por celda: mucha capacidad por precio, con menor durabilidad y velocidad de escritura.', '5:p5-v-nand'],
+    ['wear leveling|nivelación del desgaste', '', 'wear leveling', 'Técnica del SSD que reparte las escrituras entre todas las celdas para que se desgasten por igual.', '5:p5-v-nand'],
+    ['TRIM', 'c', 'TRIM', 'Orden con la que el sistema avisa al SSD qué bloques ya no se usan, para que pueda borrarlos con anticipación.', '5:p5-v-nand'],
+    ['bit rot', '', 'bit rot', 'Corrupción silenciosa: bits que cambian con el tiempo en el medio de almacenamiento sin que nadie lo note.', '5:p5-v-crisis'],
+    ['SMART|S\\.M\\.A\\.R\\.T\\.', 'c', 'SMART', 'Sistema de autodiagnóstico del disco que registra indicadores de salud para anticipar fallos.', '5:p5-v-mant'],
+    ['RAID', 'c', 'RAID', 'Combinación de varios discos en uno lógico para ganar velocidad, tolerancia a fallos o ambas.', '5:p5-v-mant'],
+    ['air[- ]gap(?:ped)?', '', 'air-gap', 'Copia de respaldo aislada físicamente de cualquier red, de modo que el malware no pueda alcanzarla.', '5:p5-v-321'],
+    ['inmutables?', '', 'inmutable', 'Copia que no puede modificarse ni borrarse durante un periodo definido, ni siquiera con credenciales de administrador.', '5:p5-v-321'],
+    ['ransomware', '', 'ransomware', 'Malware que cifra tus archivos y exige un rescate para devolver el acceso.', '5:p5-v-crisis'],
+    ['MBR', 'c', 'MBR', 'Registro de arranque maestro: esquema de particiones clásico, limitado a 4 particiones primarias y discos de hasta 2 TiB.', '6:p6-v-esc'],
+    ['GPT', 'c', 'GPT', 'Tabla de particiones GUID: esquema moderno que admite discos enormes y muchas particiones; propio de UEFI.', '6:p6-v-esc'],
+    ['FAT32', 'c', 'FAT32', 'Sistema de archivos muy compatible, pero con archivos de máximo 4 GiB menos 1 byte.', '6:p6-v-esc'],
+    ['exFAT', 'c', 'exFAT', 'Sistema de archivos para medios flash, sin el límite de 4 GiB de FAT32.', '6:p6-v-esc'],
+    ['NTFS', 'c', 'NTFS', 'Sistema de archivos de Windows con permisos, cifrado, compresión y registro de cambios (journaling).', '6:p6-v-esc'],
+    ['ext4', 'c', 'ext4', 'Sistema de archivos habitual en Linux, con journaling y archivos muy grandes.', '6:p6-v-esc'],
+    ['journaling', '', 'journaling', 'Registro previo de los cambios que se van a hacer, para recuperar el sistema de archivos tras un corte de energía.', '6:p6-v-esc'],
+
+    /* Sistema operativo */
+    ['kernel', '', 'kernel', 'Núcleo del sistema operativo: gestiona CPU, memoria y dispositivos con privilegios máximos.', '6:p6-v-capas'],
+    ['llamadas? al sistema|syscalls?', '', 'llamada al sistema', 'Solicitud con la que un programa pide un servicio al kernel, como abrir un archivo o reservar memoria.', '6:p6-v-capas'],
+    ['interrupci(?:ón|ones)', '', 'interrupción', 'Señal que detiene momentáneamente a la CPU para atender un evento urgente y luego retomar lo que hacía.', '3:p3-v-es'],
+    ['modo usuario', '', 'modo usuario', 'Estado restringido de la CPU en que corren las aplicaciones, sin acceso directo al hardware.', '6:p6-v-capas'],
+    ['modo kernel', '', 'modo kernel', 'Estado privilegiado de la CPU en que el sistema operativo puede acceder a todo el hardware.', '6:p6-v-capas'],
+    ['anillos? de protección|anillos? [0-3]', '', 'anillo de protección', 'Nivel de privilegio de la CPU: el anillo 0 es el del kernel y los anillos externos son los de las aplicaciones.', '6:p6-v-capas'],
+    ['drivers?|controladores? de dispositivo', '', 'driver', 'Software que permite al sistema operativo comunicarse con un dispositivo de hardware concreto.', '6:p6-v-capas'],
+    ['procesos?', '', 'proceso', 'Programa en ejecución, con su propio espacio de memoria, registros y estado.', '6:p6-v-proc'],
+    ['PCB', 'c', 'PCB', 'Bloque de control de proceso: estructura del kernel que guarda el estado, los registros y los recursos de un proceso.', '6:p6-v-proc'],
+    ['Round Robin|round-robin', '', 'Round Robin', 'Planificación por turnos: cada proceso usa la CPU un quantum y, si no termina, pasa al final de la cola.', '6:p6-v-proc'],
+    ['planificador(?:es)?', '', 'planificador', 'Parte del kernel que decide qué proceso usa la CPU y por cuánto tiempo.', '6:p6-v-proc'],
+
+    /* Datos y numeración */
+    ['bits?', '', 'bit', 'Unidad mínima de información: un dígito binario, 0 o 1.', '2:p2-v-conv'],
+    ['bytes?', '', 'byte', 'Grupo de 8 bits; permite representar 256 valores distintos.', '2:p2-v-med'],
+    ['nibbles?', '', 'nibble', 'Grupo de 4 bits, o medio byte; equivale a un dígito hexadecimal.', '2:p2-v-conv'],
+    ['KiB', 'c', 'KiB', 'Kibibyte: 1024 bytes (2^10). No confundir con kB, que son 1000 bytes.', '2:p2-v-med'],
+    ['MiB', 'c', 'MiB', 'Mebibyte: 1024 KiB, es decir 1 048 576 bytes (2^20).', '2:p2-v-med'],
+    ['GiB', 'c', 'GiB', 'Gibibyte: 1024 MiB, es decir 1 073 741 824 bytes (2^30).', '2:p2-v-med'],
+    ['TiB', 'c', 'TiB', 'Tebibyte: 1024 GiB (2^40 bytes).', '2:p2-v-med'],
+    ['kB|KB', 'c', 'kB', 'Kilobyte decimal: 1000 bytes según el SI; a veces se usa mal para 1024 bytes.', '2:p2-v-med'],
+    ['MB', 'c', 'MB', 'Megabyte decimal: 1 000 000 de bytes según el SI.', '2:p2-v-med'],
+    ['GB', 'c', 'GB', 'Gigabyte decimal: 1 000 000 000 de bytes; los fabricantes de discos lo usan para la capacidad.', '2:p2-v-med'],
+    ['TB', 'c', 'TB', 'Terabyte decimal: 10^12 bytes.', '2:p2-v-med'],
+    ['Mbps', 'c', 'Mbps', 'Megabits por segundo: velocidad de transmisión; 8 Mbps equivalen a 1 MB/s.', '2:p2-v-med'],
+    ['hexadecimal(?:es)?', '', 'hexadecimal', 'Sistema de numeración en base 16 (0-9 y A-F); cada dígito representa 4 bits.', '2:p2-v-conv'],
+    ['binario', '', 'binario', 'Sistema de numeración en base 2 que usa solo los dígitos 0 y 1.', '2:p2-v-conv'],
+    ['complemento a dos|complemento a 2', '', 'complemento a dos', 'Forma de representar enteros con signo en binario: el negativo se obtiene invirtiendo los bits y sumando 1.', '2:p2-v-conv'],
+    ['compuertas? lógicas?', '', 'compuerta lógica', 'Circuito que aplica una operación booleana a una o más entradas de 0 y 1 y entrega una salida.', '2:p2-v-bool'],
+    ['AND', 'c', 'AND', 'Operación lógica Y: da 1 solo si todas las entradas valen 1.', '2:p2-v-bool'],
+    ['OR', 'c', 'OR', 'Operación lógica O: da 1 si al menos una entrada vale 1.', '2:p2-v-bool'],
+    ['XOR', 'c', 'XOR', 'O exclusivo: da 1 solo cuando las entradas son distintas.', '2:p2-v-bool'],
+    ['NOT', 'c', 'NOT', 'Operación lógica de negación: invierte la entrada, de 0 a 1 y de 1 a 0.', '2:p2-v-bool'],
+    ['tablas? de verdad', '', 'tabla de verdad', 'Tabla que lista todas las combinaciones de entradas de una función lógica y su salida.', '2:p2-v-bool']
+  ];
+
+  /* ---- Matcher (lógica pura, probada en node) ---- */
+  const L = '(?<![\\p{L}\\p{N}_])', R = '(?![\\p{L}\\p{N}_])';
+  const armar = (cs) => {
+    const ent = [];
+    D.forEach((e, i) => { if ((e[1] === 'c') === cs) ent.push(i); });
+    const partes = ent.map(i => '(' + D[i][0].split('|').map(f => f.replace(/ /g, '\\s+')).join('|') + ')');
+    return { ent, re: new RegExp(L + '(?:' + partes.join('|') + ')' + R, cs ? 'gu' : 'giu') };
+  };
+  const M = [armar(true), armar(false)];
+
+  /* Devuelve [{i, n, e}] con la PRIMERA aparición aún no vista de cada término; actualiza `vistos`. */
+  const buscar = (texto, vistos) => {
+    const hall = [];
+    M.forEach(m => {
+      m.re.lastIndex = 0;
+      let x;
+      while ((x = m.re.exec(texto))) {
+        let g = 1;
+        while (g < x.length && x[g] === undefined) g++;
+        hall.push({ i: x.index, n: x[0].length, e: m.ent[g - 1] });
+        if (x[0].length === 0) m.re.lastIndex++;
+      }
+    });
+    hall.sort((a, b) => a.i - b.i || b.n - a.n);
+    const out = [];
+    let fin = -1;
+    for (const h of hall) {
+      if (h.i < fin) continue;             /* solapado con otra coincidencia */
+      if (vistos.has(h.e)) continue;        /* ya marcado en este panel */
+      vistos.add(h.e);
+      out.push(h);
+      fin = h.i + h.n;
+    }
+    return out;
+  };
+  const definicion = (e, vistaId) => {
+    const alt = D[e][5];
+    if (alt && vistaId) for (const k in alt) if (vistaId.indexOf(k) === 0) return alt[k];
+    return D[e][3];
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = { D, buscar, definicion }; }
+  if (typeof document === 'undefined' || !document.body) return;
+
+  /* ---- DOM ---- */
+  const INC = 'p,li,dd,td,th,.r30-cuerpo,figcaption,small';
+  const EXC = 'svg,button,input,select,textarea,code,pre,h1,h2,h3,h4,label,a,summary,script,style,[role="tab"],.glo-t,[contenteditable],[contenteditable="true"],[aria-live],.modulo,.siguiente,.pie-vista,#glo-pop';
+
+  const procesar = (panel) => {
+    if (!panel || panel.dataset.glo) return;
+    panel.dataset.glo = '1';
+    const vistos = new Set();
+    const tw = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => {
+        if (n.nodeValue.length < 2 || !/\S/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        const p = n.parentElement;
+        if (!p || p.closest(EXC)) return NodeFilter.FILTER_REJECT;
+        const c = p.closest(INC);
+        return c && panel.contains(c) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodos = [];
+    while (tw.nextNode()) nodos.push(tw.currentNode);
+    nodos.forEach(nodo => {
+      if (vistos.size >= D.length) return;
+      const txt = nodo.nodeValue;
+      const hs = buscar(txt, vistos);
+      if (!hs.length) return;
+      const frag = document.createDocumentFragment();
+      let pos = 0;
+      hs.forEach(h => {
+        if (h.i > pos) frag.appendChild(document.createTextNode(txt.slice(pos, h.i)));
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'glo-t';
+        b.dataset.e = String(h.e);
+        b.setAttribute('aria-expanded', 'false');
+        b.setAttribute('aria-controls', 'glo-pop');
+        b.textContent = txt.substr(h.i, h.n);
+        frag.appendChild(b);
+        pos = h.i + h.n;
+      });
+      if (pos < txt.length) frag.appendChild(document.createTextNode(txt.slice(pos)));
+      nodo.parentNode.replaceChild(frag, nodo);
+    });
+  };
+
+  /* ---- Popover ---- */
+  const pop = document.createElement('div');
+  pop.id = 'glo-pop';
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-modal', 'false');
+  pop.setAttribute('aria-label', 'Definición del término');
+  pop.hidden = true;
+  pop.innerHTML = '<strong class="glo-n"></strong><p class="glo-d"></p><button type="button" class="glo-ver" hidden></button>';
+  document.body.appendChild(pop);
+  const pN = pop.querySelector('.glo-n'), pD = pop.querySelector('.glo-d'), pV = pop.querySelector('.glo-ver');
+  let actual = null, tOcultar = 0, tAbierto = 0;
+
+  const colocar = () => {
+    if (!actual) return;
+    const r = actual.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    const w = pop.offsetWidth, h = pop.offsetHeight, m = 8;
+    let x = r.left + r.width / 2 - w / 2;
+    x = Math.max(m, Math.min(x, vw - w - m));
+    let y = r.bottom + 8;
+    if (y + h > vh - m) y = r.top - h - 8;
+    if (y < m) y = Math.max(m, Math.min(vh - h - m, y));
+    pop.style.left = Math.round(x) + 'px';
+    pop.style.top = Math.round(y) + 'px';
+  };
+  const cerrar = (devolverFoco) => {
+    if (!actual) return;
+    const b = actual;
+    actual = null;
+    b.setAttribute('aria-expanded', 'false');
+    b.removeAttribute('aria-describedby');
+    pop.classList.remove('glo-on');
+    clearTimeout(tOcultar);
+    tOcultar = setTimeout(() => { if (!actual) pop.hidden = true; }, 160);
+    if (devolverFoco) b.focus({ preventScroll: true });
+  };
+  const abrir = (b) => {
+    if (actual === b) { cerrar(false); return; }
+    cerrar(false);
+    clearTimeout(tOcultar);
+    const e = +b.dataset.e;
+    const vista = b.closest('.vista');
+    const vid = vista ? vista.id : '';
+    pN.textContent = D[e][2];
+    pD.textContent = definicion(e, vid);
+    const ver = D[e][4] ? D[e][4].split(':') : null;
+    if (ver && ver[1] !== vid) {
+      pV.hidden = false;
+      pV.textContent = 'Ver en Pilar ' + ver[0] + ' →';
+      pV.dataset.pilar = ver[0];
+      pV.dataset.vista = ver[1];
+    } else {
+      pV.hidden = true;
+    }
+    actual = b;
+    b.setAttribute('aria-expanded', 'true');
+    b.setAttribute('aria-describedby', 'glo-pop');
+    pop.hidden = false;
+    pop.style.left = '0px'; pop.style.top = '0px';
+    colocar();
+    tAbierto = Date.now();
+    requestAnimationFrame(() => pop.classList.add('glo-on'));
+  };
+
+  document.addEventListener('click', (ev) => {
+    const t = ev.target;
+    if (!t || !t.closest) return;
+    const b = t.closest('.glo-t');
+    if (b) { ev.preventDefault(); abrir(b); return; }
+    const v = t.closest('#glo-pop .glo-ver');
+    if (v) {
+      const p = v.dataset.pilar, id = v.dataset.vista;
+      cerrar(false);
+      if (typeof window.irPilar === 'function') window.irPilar(p, true);
+      if (typeof window.mostrarVista === 'function') window.mostrarVista(id, true);
+      return;
+    }
+    if (actual && !pop.contains(t)) cerrar(false);
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (!actual) return;
+    if (ev.key === 'Escape') { ev.stopPropagation(); cerrar(true); return; }
+    if (ev.key === 'Tab' && !pV.hidden) {
+      if (!ev.shiftKey && document.activeElement === actual) { ev.preventDefault(); pV.focus(); }
+      else if (document.activeElement === pV) { ev.preventDefault(); if (ev.shiftKey) actual.focus(); else cerrar(true); }
+    }
+  }, true);
+  window.addEventListener('scroll', () => { if (actual && Date.now() - tAbierto > 250) cerrar(false); }, { passive: true, capture: true });
+  window.addEventListener('resize', () => { if (actual) colocar(); });
+
+  /* ---- Cuándo procesar ---- */
+  const visibles = () => {
+    document.querySelectorAll('.pilar-vista:not([hidden]) .vista:not([hidden])').forEach(procesar);
+  };
+  document.addEventListener('vista-mostrada', (e) => {
+    cerrar(false);
+    const id = e.detail && e.detail.id;
+    procesar(id && document.getElementById(id));
+  });
+  document.addEventListener('pilar-mostrado', () => { cerrar(false); visibles(); });
+  visibles();
+})();
+</script>
+  </body>
 </html>
