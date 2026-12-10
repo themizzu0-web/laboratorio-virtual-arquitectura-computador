@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Bitácora de IA · Laboratorio Virtual de Arquitectura del Computador</title>
+<style>
+  @page { size: A4; margin: 15mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { font: 9.6pt/1.42 "Segoe UI", Arial, sans-serif; color: #1d1a22; margin: 0; }
+  h1 { font: 700 17pt/1.15 Georgia, serif; margin: 0 0 2px; color: #4a1d4f; }
+  .meta { color: #5d5566; font-size: 8.8pt; margin-bottom: 8px; border-bottom: 2px solid #c98ad8; padding-bottom: 6px; }
+  .meta b { color: #1d1a22; }
+  h2 { font: 700 11.5pt/1.2 Georgia, serif; color: #4a1d4f; margin: 11px 0 5px; }
+  h3 { font-size: 9.8pt; margin: 8px 0 3px; color: #2c2333; }
+  p { margin: 0 0 5px; }
+  ol, ul { margin: 0 0 5px; padding-left: 17px; }
+  li { margin-bottom: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 8.7pt; }
+  th, td { border: 1px solid #d9cfe0; padding: 3px 5px; vertical-align: top; text-align: left; }
+  th { background: #f3ecf6; }
+  .prompt { background: #f7f4f9; border-left: 3px solid #c98ad8; padding: 4px 7px; margin: 3px 0 6px; font: 8.6pt/1.38 Consolas, monospace; white-space: pre-wrap; }
+  .err { border: 1px solid #e3d6ea; border-radius: 5px; padding: 6px 8px 4px; margin: 0 0 7px; break-inside: avoid; }
+  .err h3 { margin-top: 0; }
+  .tag { display: inline-block; font-size: 7.8pt; font-weight: 700; padding: 0 5px; border-radius: 3px; margin-right: 4px; }
+  .t-mat { background: #ffe1d6; color: #8a2f10; }
+  .t-con { background: #e4dcff; color: #3c2a85; }
+  .t-log { background: #d8f2e4; color: #1d6040; }
+  .k { font-weight: 700; }
+  .mal { color: #a3261c; font-weight: 600; }
+  .bien { color: #1d6b3f; font-weight: 600; }
+  .calc { font-family: Consolas, monospace; font-size: 8.7pt; background: #f5f9f6; padding: 1px 4px; }
+  .pend { background: #fff6cc; padding: 0 3px; }
+  .nota { font-size: 8.4pt; color: #5d5566; }
+</style>
+</head>
+<body>
+
+<h1>Bitácora de IA: Laboratorio Virtual de Arquitectura del Computador</h1>
+<div class="meta">
+  <b>Asignatura:</b> IS-102 Arquitectura del Computador · ULEAM, Carrera de Software ·
+  <b>Estudiante:</b> <span class="pend">[Apellido Nombre]</span> ·
+  <b>Herramientas de IA:</b> Google AI Studio (Pilar 1), Gemini Notebook (infografías de estudio), Claude Code (pilares 2 a 6 e integración) ·
+  <b>Repositorio:</b> github.com/themizzu0-web/laboratorio-virtual-arquitectura-computador
+</div>
+
+<h2>1. Metodología</h2>
+<p>La IA se usó como <span class="k">asistente de construcción</span>, no como fuente de verdad. Cada pilar se pidió por separado con un encargo cerrado (requisitos del proyecto, fórmulas exigidas, reglas de estilo y de exactitud) y su resultado se auditó en tres capas:</p>
+<ol>
+  <li><span class="k">Contraste con los apuntes de clase:</span> PDF de Buses, Datos Digitales y Memoria, presentaciones de Historia y sílabo IS-102.</li>
+  <li><span class="k">Recálculo independiente</span> de cada fórmula con ejemplos a mano y con <span class="calc">node</span> (latencia, ancho de banda, dirección efectiva, paginación, límites FAT32/MBR).</li>
+  <li><span class="k">Prueba en el navegador:</span> 6 pilares y 24 módulos sin errores de consola ni identificadores duplicados, también en el sitio publicado.</li>
+</ol>
+
+<h2>2. Prompts principales</h2>
+<h3>P1. Construcción del Pilar 1 (Google AI Studio)</h3>
+<div class="prompt"><span class="pend">[Pega aquí el prompt principal que usaste en AI Studio para el explorador de generaciones 3D y el simulador Von Neumann vs. Harvard.]</span></div>
+
+<h3>P2. Encargo común de cada pilar (resumen del prompt usado en Claude Code)</h3>
+<div class="prompt">Construye el Pilar N como fragmento autónomo del index.html único. Reutiliza la paleta y los componentes del Pilar 1. Cada simulador debe mostrar la fórmula y el PROCEDIMIENTO paso a paso, no solo el resultado. Exactitud obligatoria: distingue base 1024 (KiB, MiB, GiB) de base 1000 (kB, MB, Mbps). Sin librerías ni red. Accesible (etiquetas, aria-live, teclado). Antes de terminar: node --check y comprueba los cálculos con 2-3 ejemplos a mano.</div>
+
+<h3>P3. Requisitos específicos (ejemplo: Pilar 4)</h3>
+<div class="prompt">Simulador Fetch–Decode–Execute–Store con UC, PC, IR, MAR, MDR, ACC, ALU y RAM de 16 celdas, paso a paso. Analizador de memoria: latencia real (ns) = CL × 2000 / MT/s, comparando kits. Calculadora de dirección efectiva (EA = A + (R)) y modo real x86: Dirección física = Segmento × 16 + Desplazamiento.</div>
+
+<h3>P4. Historia ampliada sin ocupar espacio</h3>
+<div class="prompt">Añade un botón "Historia completa" que abra un diálogo por generación con pestañas: cómo surgió, creadores, máquinas y hitos, datos técnicos y curiosidades. Datos históricos exactos y conservadores; si una cifra varía según la fuente, indícalo con "aprox.". No inventes.</div>
+
+<h2>3. Auditoría técnica: errores de la IA detectados y corregidos</h2>
+
+<div class="err">
+  <h3><span class="tag t-con">CONCEPTUAL</span> Error 1: Prebúsqueda DDR3 y DDR4 mal indicada (infografía de Memoria, Gemini)</h3>
+  <p><span class="k">Lo que dijo la IA:</span> en la tabla "Evolución DDR" aparecen <span class="mal">DDR3 = 6n</span> y <span class="mal">DDR4 = 5n</span> de prebúsqueda, y el rango "DDR2 400-1006 MHz". La misma infografía se contradice: en el círculo de DDR4 escribe "Prebúsqueda 8n".</p>
+  <p><span class="k">Corrección según los apuntes</span> (El Plano Arquitectónico de la Memoria, p. 6): DDR1 2n · DDR2 4n · <span class="bien">DDR3 8n</span>. DDR4 mantiene <span class="bien">8n</span> y sube el ancho de banda con grupos de bancos; DDR5 usa 16n. La prebúsqueda siempre es potencia de 2, porque cada paso duplica los bits leídos por acceso, así que 5n y 6n son imposibles. El rango de DDR2 corregido es 400–1066 MT/s.</p>
+  <p><span class="k">En el laboratorio:</span> la tabla DDR1–DDR5 del Pilar 4 › Memoria usa 2n/4n/8n/8n/16n y 2,5/1,8/1,5/1,2/1,1 V.</p>
+</div>
+
+<div class="err">
+  <h3><span class="tag t-mat">MATEMÁTICO</span> Error 2: Latencia de DDR5-6000 CL40 (material de Memoria, p. 10)</h3>
+  <p><span class="k">Lo que dijo la fuente generada:</span> "6000 MT/s con CL40 = <span class="mal">15 ns</span> (50 % más lento que CL30)".</p>
+  <p><span class="k">Recálculo con la fórmula de la misma unidad:</span> <span class="calc">latencia = CL × 2000 / MT/s = 40 × 2000 / 6000 = 13,33 ns</span>. Para CL30: <span class="calc">30 × 2000 / 6000 = 10 ns</span>. La diferencia es de <span class="bien">33 %</span>, no de 50 %. El 50 % solo sería cierto con la misma frecuencia y CL45.</p>
+  <p><span class="k">En el laboratorio:</span> el comparador de kits del Pilar 4 calcula con la fórmula, muestra el procedimiento y da 13,33 ns.</p>
+</div>
+
+<div class="err">
+  <h3><span class="tag t-mat">MATEMÁTICO</span><span class="tag t-con">CONCEPTUAL</span> Error 3: Tiempo de descarga con bases mezcladas (Datos Digitales, p. 13)</h3>
+  <p><span class="k">Lo que dijo la fuente:</span> película de 1,3 GB a 10 Mbps: <span class="calc">1,3 × 1024 = 1331,2 MB; 1331,2 ÷ 1,25 = 1064,96 s</span> y titular "<span class="mal">≈ 18 minutos</span>".</p>
+  <p><span class="k">Problemas:</span> (a) 1064,96 s ÷ 60 = <span class="bien">17,75 min</span>; redondear a 18 contradice el propio cálculo. (b) Mezcla de bases: si el tamaño viene en GB (base 1000) y la red en Mbps (base 1000), lo coherente es <span class="calc">1,3 GB × 8 = 10 400 Mb ÷ 10 Mbps = 1040 s = 17 min 20 s</span>. El valor de 1064,96 s solo vale si el archivo mide 1,3 <span class="k">GiB</span>.</p>
+  <p><span class="k">En el laboratorio:</span> el Pilar 2 pide explícitamente la unidad (MB/GB frente a MiB/GiB) y separa almacenamiento (base 1024) de transmisión (base 1000) en cada paso.</p>
+</div>
+
+<div class="err">
+  <h3><span class="tag t-con">CONCEPTUAL</span> Error 4: "1 núcleo físico = 2 hilos lógicos" como regla general (infografía de Procesadores, Gemini)</h3>
+  <p><span class="k">Lo que dijo la IA:</span> presenta la igualdad como universal y, en el mismo póster, pone de ejemplo el Core i7-14700K.</p>
+  <p><span class="k">Corrección:</span> SMT/Hyper-Threading es opcional. En la arquitectura híbrida de Intel solo los P-cores tienen 2 hilos; los E-cores tienen 1. El i7-14700K tiene 8 P + 12 E = 20 núcleos y <span class="calc">8×2 + 12×1 = 28 hilos</span>, no 40. En la misma infografía aparecen erratas como "U (Eficiencia Mévil)" y, en la de Placa Base, "gráficas (xT6)" en lugar de <span class="bien">PCIe x16</span> (Buses del PC, p. 11 y 14).</p>
+  <p><span class="k">En el laboratorio:</span> el visor de núcleos del Pilar 4 calcula los hilos por tipo de núcleo.</p>
+</div>
+
+<div class="err">
+  <h3><span class="tag t-log">LÓGICO</span> Error 5: Script de pestañas que no escalaba (código del Pilar 1 generado en AI Studio)</h3>
+  <p><span class="k">Lo que hizo la IA:</span> la función <span class="calc">mostrar(id)</span> seleccionaba <span class="k">todas</span> las pestañas y ocultaba <span class="k">todas</span> las <span class="calc">.vista</span> del documento. Funcionaba con un solo pilar, pero al añadir los pilares 2–6, abrir un módulo de un pilar ocultaba los de los demás. Además, los pilares 2–6 estaban como botones deshabilitados ("Próximamente").</p>
+  <p><span class="k">Corrección:</span> las pestañas y vistas se agrupan por contenedor <span class="calc">.pilar-vista</span>; cada pilar maneja las suyas, se navega con el riel 1–6 y con <span class="calc">#pilar-N</span> en la URL. Se verificó en el navegador: 24 módulos, 0 errores y 0 identificadores duplicados.</p>
+</div>
+
+<p class="nota"><span class="k">Otros hallazgos menores corregidos:</span> la presentación de Historia atribuye al UNIVAC "30 toneladas y un salón de 20×40 pies", cifras que corresponden al ENIAC (≈ 27–30 t); en el laboratorio se aclara en "Datos técnicos". El límite de FAT32 se expresa con exactitud como 2³² − 1 B = 4 GiB − 1 B, no "4 GB": un archivo de 4 GB (4 000 000 000 B) sí cabe y uno de 8 GB falla.</p>
+
+<h2>4. Conclusión</h2>
+<p>La IA aceleró la construcción, pero <span class="k">5 de sus resultados contenían errores</span> de prebúsqueda, latencia, bases numéricas, núcleos/hilos y lógica de navegación. Todos se detectaron recalculando con las fórmulas de clase y contrastando con los apuntes. La lección: una cifra bien presentada no es una cifra correcta; cada simulador del laboratorio muestra su procedimiento para que el estudiante pueda auditarlo.</p>
+
+</body>
+</html>
