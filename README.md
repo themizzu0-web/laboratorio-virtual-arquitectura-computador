@@ -3,6 +3,11 @@
 Proyecto final de **IS-102 Arquitectura del Computador** (ULEAM · Carrera de Software).
 Es una aplicación web interactiva en un solo archivo (`index.html`) que permite explorar, simular y poner a prueba los componentes del computador, su arquitectura y la capa del sistema operativo.
 
+## Enlaces
+
+- Sitio publicado en GitHub Pages: https://themizzu0-web.github.io/laboratorio-virtual-arquitectura-computador/
+- Publicado desde Google AI Studio: https://lab-arquitectura-is102.ai.studio/
+
 ## Pilares
 
 | Pilar | Unidad | Módulos |
