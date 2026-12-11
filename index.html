@@ -2394,7 +2394,7 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
           Detener animaciones
         </button>
         <button type="button" class="calma" id="centrar3d">Centrar modelo 3D</button>
-        <button type="button" class="calma" id="partes3d" aria-pressed="false">🏷 Mostrar partes</button>
+        <button type="button" class="calma" id="partes3d" aria-pressed="false">
       </div>
 
       <div class="pie-vista"><button type="button" class="siguiente" data-ir="v-arch">Siguiente: Von Neumann vs. Harvard →</button></div>
@@ -2665,9 +2665,9 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
             <p class="ex-q-texto" id="ex-q"></p>
 
             <div class="ex-pistas-bar" role="group" aria-label="Opciones de ayuda">
-              <button type="button" class="ex-pista-btn" id="ex-pista1" aria-pressed="false">💡 Pista 1 · Idea clave</button>
-              <button type="button" class="ex-pista-btn" id="ex-pista2" aria-pressed="false">🧭 Pista 2 · Paso guía</button>
-              <button type="button" class="ex-pista-btn" id="ex-descartar">✂ Descartar 1 incorrecta</button>
+              <button type="button" class="ex-pista-btn" id="ex-pista1" aria-pressed="false"> · Idea clave</button>
+              <button type="button" class="ex-pista-btn" id="ex-pista2" aria-pressed="false"> · Paso guía</button>
+              <button type="button" class="ex-pista-btn" id="ex-descartar"> 1 incorrecta</button>
             </div>
             <div class="ex-pista-box" id="ex-pistas-box" hidden aria-live="polite"></div>
 
@@ -11416,7 +11416,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
       $('partes3d').onclick = e => {
         const on = window.a3Partes ? window.a3Partes(st) : false;
         e.currentTarget.setAttribute('aria-pressed', on);
-        e.currentTarget.textContent = on ? '🏷 Ocultar partes' : '🏷 Mostrar partes';
+        e.currentTarget.innerHTML = '<svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg>' + (on ? 'Ocultar partes' : 'Mostrar partes');
       };
 
       btnPrev.onclick = () => show(Math.max(cur - 1, 0));
@@ -13151,7 +13151,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
         b.type = 'button';
         b.className = 'hist-btn';
         b.id = 'hist-open';
-        b.innerHTML = '<span aria-hidden="true">📜</span> Historia completa';
+        b.innerHTML = '<svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM8 7h7"/></svg>';
         b.setAttribute('aria-haspopup', 'dialog');
         b.addEventListener('click', () => {
           const i = typeof cur === 'number' && cur >= 0 ? cur : 0;
@@ -13330,7 +13330,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
         btn.type = 'button'; btn.className = 'calma'; btn.id = 'ampliar3d';
         btn.setAttribute('aria-pressed', 'false');
         btn.title = 'Ver el modelo 3D a pantalla completa (Esc para salir; también doble clic sobre el modelo)';
-        btn.textContent = '⛶ Ampliar 3D';
+        btn.innerHTML = '<svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' + 'Ampliar 3D';
         pie.append(btn);
 
         const x = document.createElement('button');
@@ -13349,7 +13349,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
           if (!on && conHistoria) { conHistoria = false; if (!desdeAtras) history.back(); }
           document.documentElement.classList.toggle('ampliado3d', on);
           btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-          btn.textContent = on ? '⛶ Reducir 3D' : '⛶ Ampliar 3D';
+          btn.innerHTML = on ? '<svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>' + 'Reducir 3D' : '<svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' + 'Ampliar 3D';
           if (tl && lab) {
             if (on) lab.append(tl);
             else tlSitio ? tlSitio.parentNode.insertBefore(tl, tlSitio) : lab.after(tl);
@@ -13650,7 +13650,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
           const s = el('summary');
           const idea = el('span', null, 'r30-idea');
           idea.append(el('small', 'En 30 segundos'), document.createTextNode(r.idea));
-          s.append(el('span', '💡', 'r30-ico'), idea, el('span', 'Ver analogía y pasos ▾', 'r30-mas'));
+          const ico = el('span', null, 'r30-ico'); ico.innerHTML = '<svg class="ico-l" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>'; s.append(ico, idea, el('span', 'Ver analogía y pasos ▾', 'r30-mas'));
           const c = el('div', null, 'r30-cuerpo');
           const a = el('div'); a.append(el('h4', 'Piénsalo así'), el('p', r.analogia)); c.append(a);
           if (r.pasos && r.pasos.length) {
@@ -14740,6 +14740,10 @@ html.proyector * { text-shadow: none !important; }
 html.proyector #brillo, html.proyector .portada::before { display: none; }
 html.proyector body { font-size: 17px; }
 @media (max-width: 760px) { .proy-btn span { display: none; } .proy-btn { padding: 0.2rem 0.45rem; } }
+
+/* Iconos de línea (sustituyen a los emojis) */
+.ico-l { width: 1.1em; height: 1.1em; vertical-align: -0.2em; margin-right: 0.4em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.r30-ico .ico-l { margin: 0; width: 1.25em; height: 1.25em; color: var(--ambar); }
 
 /* Avance por pilar */
 .pm-prog { margin-left: auto; padding-left: 0.75rem; font: 500 0.75rem var(--mono); color: var(--seda-t); white-space: nowrap; }
