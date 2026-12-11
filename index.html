@@ -2287,7 +2287,7 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
     bAnt.disabled = paso === 0;
     bSig.disabled = paso === N;
   };
-  const irPaso = n => { paso = Math.max(0, Math.min(N, n)); aplicar(); };
+  const irPaso = n => { paso = Math.max(0, Math.min(N, n)); if (sel) elegir(null, false); aplicar(); };
   const jugar = () => {
     if (auto) { parar(); return; }
     if (paso >= N) irPaso(0);
@@ -14775,6 +14775,9 @@ html.proyector body { font-size: 17px; }
 #p0-svg .p0-z, #p0-svg [id^="p0-b-"], #p0-svg #p0-dots { transition: opacity 0.25s, filter 0.25s; }
 #p0-svg:has(.p0-z.p0-sel) .p0-z:not(.p0-sel) { opacity: 0.4 !important; filter: grayscale(1) brightness(0.7) !important; }
 #p0-svg:has(.p0-z.p0-sel) [id^="p0-b-"], #p0-svg:has(.p0-z.p0-sel) #p0-dots { opacity: 0.3; filter: grayscale(1); }
+/* recorrido guiado sin pieza elegida: se iluminan las piezas y buses del paso, el resto a gris */
+#p0-svg.p0-tour:not(:has(.p0-z.p0-sel)) .p0-z:not(.p0-act) { opacity: 0.4 !important; filter: grayscale(1) brightness(0.7) !important; }
+#p0-svg.p0-tour:not(:has(.p0-z.p0-sel)) [id^="p0-b-"]:not(.p0-bus-act) { opacity: 0.3; filter: grayscale(1); }
 
 /* Mapa: zoom, arrastre y pantalla completa */
 #pilar-0 .p0-svgbox { position: relative; }
@@ -14795,15 +14798,18 @@ html.proyector body { font-size: 17px; }
 html.mapa-grande { overflow: hidden; }
 html.mapa-grande #contenido-principal { z-index: 1001; }
 #pilar-0 .p0-mapa.p0-grande { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
-  background: var(--cir-0); grid-template-columns: minmax(0, 1fr) 320px; align-items: stretch; overflow: auto; }
+  background: var(--cir-0); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; overflow: auto; }
 #pilar-0 .p0-grande .p0-svgbox { height: calc(100dvh - 24px); display: flex; align-items: center; justify-content: center; }
 #pilar-0 .p0-grande .p0-svg { width: 100%; height: 100%; max-height: none; touch-action: none; }
 #pilar-0 .p0-grande .p0-ficha { position: static; max-height: calc(100dvh - 24px); overflow: auto; }
+#pilar-0 .p0-grande .p0-ficha, #pilar-0 .p0-grande .p0-tourbox { grid-column: 2; grid-row: 1; margin: 0; max-height: calc(100dvh - 24px); overflow: auto; }
+#pilar-0 .p0-grande:not(:has(.p0-z.p0-sel)) .p0-ficha { display: none; }
+#pilar-0 .p0-grande:has(.p0-z.p0-sel) .p0-tourbox { display: none; }
 @media (max-width: 760px) {
   #pilar-0 .p0-mapa.p0-grande { grid-template-columns: minmax(0, 1fr); align-content: start; }
   #pilar-0 .p0-grande .p0-svgbox { height: auto; padding-top: 3.25rem; }
   #pilar-0 .p0-grande .p0-svg { height: auto; }
-  #pilar-0 .p0-grande .p0-ficha { max-height: none; }
+  #pilar-0 .p0-grande .p0-ficha, #pilar-0 .p0-grande .p0-tourbox { grid-column: 1; grid-row: 2; max-height: none; }
   .p0-zoom-ctl button { width: 40px; height: 40px; }
 }
 .portada-datos .portada-avance dt { color: var(--ambar); }
@@ -14907,7 +14913,10 @@ html.calm #brillo { display: none; }
     };
     var reset = function () { v = { x: X0, y: Y0, w: W0, h: H0 }; aplicar(); };
 
+    var tour = document.querySelector('#pilar-0 .p0-tourbox'), marca = document.createComment('lugar del recorrido');
     var ponerGrande = function (on) {
+      if (tour && on && !marca.parentNode) { tour.parentNode.insertBefore(marca, tour); mapa.appendChild(tour); }
+      if (tour && !on && marca.parentNode) { marca.parentNode.insertBefore(tour, marca); marca.remove(); }
       mapa.classList.toggle('p0-grande', on);
       document.documentElement.classList.toggle('mapa-grande', on);
       bGrande.setAttribute('aria-pressed', on ? 'true' : 'false');
