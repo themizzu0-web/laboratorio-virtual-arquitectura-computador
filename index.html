@@ -1662,7 +1662,7 @@
           </button>
           <ol class="pilar-riel" aria-label="Avance por pilares"><li><button type="button" class="dot" data-pilar="0" aria-label="Inicio: mapa del computador y reto final">⌂</button></li><li><button type="button" class="dot" data-pilar="1" aria-current="page" aria-label="Pilar 1: Evolución">1</button></li><li><button type="button" class="dot" data-pilar="2" aria-label="Pilar 2: Numeración y medidas">2</button></li><li><button type="button" class="dot" data-pilar="3" aria-label="Pilar 3: Placa, buses y E/S">3</button></li><li><button type="button" class="dot" data-pilar="4" aria-label="Pilar 4: CPU y memoria">4</button></li><li><button type="button" class="dot" data-pilar="5" aria-label="Pilar 5: Almacenamiento y respaldo">5</button></li><li><button type="button" class="dot" data-pilar="6" aria-label="Pilar 6: Sistema operativo">6</button></li></ol>
         </div>
-        <div class="pilar-menu" id="pilar-menu" role="group" aria-label="Pilares del curso" hidden><button type="button" class="pm-item" data-pilar="0"><span class="pm-n">⌂</span><span>Inicio · mapa y reto final</span></button><button type="button" class="pm-item" data-pilar="1" aria-current="page"><span class="pm-n">1</span>Evolución</button><button type="button" class="pm-item" data-pilar="2"><span class="pm-n">2</span><span>Numeración y medidas</span></button><button type="button" class="pm-item" data-pilar="3"><span class="pm-n">3</span><span>Placa, buses y E/S</span></button><button type="button" class="pm-item" data-pilar="4"><span class="pm-n">4</span><span>CPU y memoria</span></button><button type="button" class="pm-item" data-pilar="5"><span class="pm-n">5</span><span>Almacenamiento y respaldo</span></button><button type="button" class="pm-item" data-pilar="6"><span class="pm-n">6</span><span>Sistema operativo</span></button></div>
+        <div class="pilar-menu" id="pilar-menu" role="group" aria-label="Pilares del curso" hidden><button type="button" class="pm-item" data-pilar="0"><span class="pm-n">⌂</span><span>Inicio</span></button><button type="button" class="pm-item" data-pilar="1" aria-current="page"><span class="pm-n">1</span>Evolución</button><button type="button" class="pm-item" data-pilar="2"><span class="pm-n">2</span><span>Numeración y medidas</span></button><button type="button" class="pm-item" data-pilar="3"><span class="pm-n">3</span><span>Placa, buses y E/S</span></button><button type="button" class="pm-item" data-pilar="4"><span class="pm-n">4</span><span>CPU y memoria</span></button><button type="button" class="pm-item" data-pilar="5"><span class="pm-n">5</span><span>Almacenamiento y respaldo</span></button><button type="button" class="pm-item" data-pilar="6"><span class="pm-n">6</span><span>Sistema operativo</span></button></div>
       </div>
     </header>
 
@@ -1680,8 +1680,8 @@
 #pilar-0 .p0-btn:focus-visible, #pilar-0 .p0-go:focus-visible, #pilar-0 .p0-card button:focus-visible, #pilar-0 .p0-svgbox:focus-visible, #pilar-0 .p0-ficha:focus-visible { outline: 2px solid var(--rose-gold); outline-offset: 3px; }
 #pilar-0 .p0-aviso { display: none; font: 500 0.82rem var(--sans); color: var(--peach); margin: 0 0 0.5rem; }
 #pilar-0 .p0-mapa { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 1rem; align-items: start; }
-#pilar-0 .p0-svgbox { overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(47, 26, 59,0.4), rgba(16,7,22,0.7)); padding: 0.5rem; }
-#pilar-0 .p0-svg { display: block; width: 100%; min-width: 700px; height: auto; }
+#pilar-0 .p0-svgbox { overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(160deg, rgba(47, 26, 59,0.4), rgba(16,7,22,0.7)); padding: 0.5rem; }
+#pilar-0 .p0-svg { display: block; width: 100%; height: auto; max-height: calc(100dvh - 8rem); }
 #pilar-0 .p0-tx { pointer-events: none; user-select: none; -webkit-user-select: none; font-family: var(--sans); }
 #pilar-0 .p0-t-l { font-size: 13px; font-weight: 700; fill: var(--ink); }
 #pilar-0 .p0-t-s { font-size: 11px; font-weight: 600; fill: var(--muted); }
@@ -1696,7 +1696,7 @@
 #pilar-0 .p0-hit { fill: transparent; stroke: transparent; stroke-width: 2.5; transition: stroke 0.2s, fill 0.2s; }
 @media (hover: hover) and (pointer: fine) { #pilar-0 .p0-z:hover .p0-hit { stroke: rgba(233, 181, 162,0.6); fill: rgba(233, 181, 162,0.06); } }
 #pilar-0 .p0-z:focus-visible .p0-hit { stroke: var(--rose-gold); stroke-width: 3.5; stroke-dasharray: 8 4; }
-#pilar-0 .p0-z.p0-sel .p0-hit { stroke: #f4f2f7; stroke-width: 3; fill: rgba(217, 160, 140,0.14); }
+#pilar-0 .p0-z.p0-sel, #pilar-0 .p0-tour .p0-z.p0-sel { opacity: 1 !important; filter: drop-shadow(0 0 10px rgba(246, 185, 78, 0.85)) brightness(1.15); }
 #pilar-0 .p0-z.p0-act { filter: drop-shadow(0 0 9px rgba(233, 181, 162,0.9)); }
 #pilar-0 .p0-z.p0-act .p0-hit { stroke: var(--peach); stroke-dasharray: none; fill: rgba(233, 181, 162,0.12); }
 #pilar-0 .p0-tour .p0-z:not(.p0-act) { opacity: 0.5; }
@@ -1749,7 +1749,7 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
 #pilar-0 .p0-card p { font-size: 0.86rem; line-height: 1.45; color: var(--muted); margin: 0 0 0.4rem; flex: 1; }
 #pilar-0 .p0-card button { align-self: flex-start; min-height: 44px; padding: 0.4rem 1rem; border-radius: 999px; cursor: pointer; font: 600 0.86rem var(--sans); color: var(--ink); border: 1px solid var(--line-hi); background: rgba(255,255,255,0.03); }
 @media (hover: hover) and (pointer: fine) { #pilar-0 .p0-card button:hover { background: rgba(217, 160, 140,0.14); border-color: var(--rose-gold); } }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   #pilar-0 .p0-mapa { grid-template-columns: minmax(0, 1fr); }
   #pilar-0 .p0-ficha { position: static; }
   #pilar-0 .p0-aviso { display: block; }
@@ -1767,8 +1767,9 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
       <h2 id="portada-t" class="portada-t">Mira por dentro la máquina que usas todos los días.</h2>
       <p class="portada-lead">Seis pilares, veinticuatro simuladores y un mapa interactivo: de las válvulas de vacío al sistema operativo, con cada cálculo explicado paso a paso.</p>
       <div class="portada-cta">
-        <button type="button" class="portada-btn" id="portada-ir">Comenzar recorrido</button>
-        <button type="button" class="portada-btn2" id="portada-p1">Ir al Pilar 1 →</button>
+        <button type="button" class="portada-btn" id="portada-ir">Mapa del computador</button>
+        <button type="button" class="portada-btn2" id="portada-reto">Reto final</button>
+        <button type="button" class="portada-btn3" id="portada-p1">Ir al Pilar 1 →</button>
       </div>
       <dl class="portada-datos">
         <div><dt>6</dt><dd>pilares</dd></div>
@@ -1778,7 +1779,19 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
     </div>
     <div class="portada-3d" aria-hidden="true"><canvas id="portada-cv"></canvas></div>
   </section>
+  <section class="p0-pilares" aria-labelledby="p0-pilares-h">
+    <h3 class="p0-tarjetas-h" id="p0-pilares-h">Los seis pilares del laboratorio</h3>
+    <div class="p0-cards">
+      <div class="p0-card"><span class="p0-num">PILAR 1</span><h4>Evolución</h4><p>De las válvulas de vacío a los qubits, y la diferencia entre Von Neumann y Harvard.</p><button type="button" data-ir-pilar="1">Entrar al Pilar 1</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 2</span><h4>Numeración y medidas</h4><p>Binario, hexadecimal, unidades (KiB frente a kB) y puertas lógicas.</p><button type="button" data-ir-pilar="2">Entrar al Pilar 2</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 3</span><h4>Placa, buses y E/S</h4><p>Cómo se arma una placa base y cómo viajan los datos por buses y puertos.</p><button type="button" data-ir-pilar="3">Entrar al Pilar 3</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 4</span><h4>CPU y memoria</h4><p>Ciclo de instrucción, jerarquía de memoria y direcciones efectivas.</p><button type="button" data-ir-pilar="4">Entrar al Pilar 4</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 5</span><h4>Almacenamiento y respaldo</h4><p>HDD frente a SSD, desgaste de celdas NAND y la regla de respaldo 3-2-1-1-0.</p><button type="button" data-ir-pilar="5">Entrar al Pilar 5</button></div>
+      <div class="p0-card"><span class="p0-num">PILAR 6</span><h4>Sistema operativo</h4><p>Capas, llamadas al sistema, procesos, memoria virtual y arranque.</p><button type="button" data-ir-pilar="6">Entrar al Pilar 6</button></div>
+    </div>
+  </section>
   <div class="modulos-bar">
+    <button type="button" class="p0-volver" id="p0-volver">← Inicio</button>
     <nav class="modulos" role="tablist" aria-label="Módulos del Pilar 0">
       <button type="button" class="modulo" role="tab" id="p0-tab-mapa" data-vista="p0-v-mapa" aria-controls="p0-v-mapa" aria-selected="true">
         <span class="modulo-pin" aria-hidden="true"></span>
@@ -1810,10 +1823,10 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
       <button type="button" class="p0-btn" id="p0-btn-anim" aria-pressed="false">Pausar datos</button>
       <span id="p0-anim-nota" class="p0-lead" style="margin:0;font-size:0.82rem" aria-live="polite"></span>
     </div>
-    <p class="p0-aviso" aria-hidden="true">Desliza el mapa horizontalmente para verlo completo.</p>
+    
 
     <div class="p0-mapa">
-      <div class="p0-svgbox" id="p0-svgbox" tabindex="0" role="region" aria-label="Mapa interactivo del interior de un computador. Desliza horizontalmente si no cabe.">
+      <div class="p0-svgbox" id="p0-svgbox" tabindex="0" role="region" aria-label="Mapa interactivo del interior de un computador.">
         <svg class="p0-svg" id="p0-svg" viewBox="0 0 990 620" role="group" aria-label="Interior de un computador de escritorio con sus componentes y buses" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="p0-g-case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1738"/><stop offset="1" stop-color="#150a1f"/></linearGradient>
@@ -2026,15 +2039,6 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
       <p class="p0-sabias"><b>¿Sabías que…?</b> La caché L1 responde en cerca de 1 ns, mientras que la RAM tarda del orden de 60 a 100 ns y un SSD NVMe unas decenas de microsegundos (1 µs = 1000 ns). Por eso hay una jerarquía de memorias.</p>
     </section>
 
-    <h3 class="p0-tarjetas-h">Los seis pilares del laboratorio</h3>
-    <div class="p0-cards">
-      <div class="p0-card"><span class="p0-num">PILAR 1</span><h4>Evolución</h4><p>De las válvulas de vacío a los qubits, y la diferencia entre Von Neumann y Harvard.</p><button type="button" data-ir-pilar="1">Entrar al Pilar 1</button></div>
-      <div class="p0-card"><span class="p0-num">PILAR 2</span><h4>Numeración y medidas</h4><p>Binario, hexadecimal, unidades (KiB frente a kB) y puertas lógicas.</p><button type="button" data-ir-pilar="2">Entrar al Pilar 2</button></div>
-      <div class="p0-card"><span class="p0-num">PILAR 3</span><h4>Placa, buses y E/S</h4><p>Cómo se arma una placa base y cómo viajan los datos por buses y puertos.</p><button type="button" data-ir-pilar="3">Entrar al Pilar 3</button></div>
-      <div class="p0-card"><span class="p0-num">PILAR 4</span><h4>CPU y memoria</h4><p>Ciclo de instrucción, jerarquía de memoria y direcciones efectivas.</p><button type="button" data-ir-pilar="4">Entrar al Pilar 4</button></div>
-      <div class="p0-card"><span class="p0-num">PILAR 5</span><h4>Almacenamiento y respaldo</h4><p>HDD frente a SSD, desgaste de celdas NAND y la regla de respaldo 3-2-1-1-0.</p><button type="button" data-ir-pilar="5">Entrar al Pilar 5</button></div>
-      <div class="p0-card"><span class="p0-num">PILAR 6</span><h4>Sistema operativo</h4><p>Capas, llamadas al sistema, procesos, memoria virtual y arranque.</p><button type="button" data-ir-pilar="6">Entrar al Pilar 6</button></div>
-    </div>
 
     <div class="pie-vista">
       <button type="button" class="siguiente" data-ir="p0-v-reto">Ir al Reto final</button>
@@ -11754,7 +11758,7 @@ html.calm #pilar-6 *, html.calm #pilar-6 *::before, html.calm #pilar-6 *::after 
 
         /* Cambio de pilar */
         const NOMBRES = {
-          0: ['Inicio', 'Inicio · Mapa del computador: recorre sus partes y entra al pilar que quieras. Al final, el reto integrador.'],
+          0: ['Inicio', 'Inicio · Elige por dónde empezar: el mapa del computador, el reto final o cualquiera de los seis pilares.'],
           1: ['Evolución', 'Pilar 1 · Evolución del computador y modelos de arquitectura: de las válvulas de vacío a los qubits.'],
           2: ['Numeración y medidas', 'Pilar 2 · Sistemas numéricos, unidades de almacenamiento y transmisión, y lógica booleana.'],
           3: ['Placa, buses y E/S', 'Pilar 3 · Ensamblador de hardware por perfil y simulador de buses del sistema.'],
@@ -14753,6 +14757,19 @@ html.proyector body { font-size: 17px; }
 .avance-barra { height: 4px; border-radius: 4px; background: var(--seda-l); overflow: hidden; }
 .avance-barra i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--oro); transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .avance.completo .avance-barra i { background: #8ee0b0; }
+/* Inicio solo muestra la portada y los pilares; el mapa y el reto se abren aparte */
+#pilar-0.solo-portada > .modulos-bar, #pilar-0.solo-portada > .vista { display: none !important; }
+#pilar-0:not(.solo-portada) > .portada, #pilar-0:not(.solo-portada) > .p0-pilares { display: none; }
+#pilar-0 .p0-pilares .p0-tarjetas-h { margin-top: 0; }
+#pilar-0 .modulos-bar { display: flex; align-items: center; gap: 0.75rem; }
+#pilar-0 .modulos-bar .modulos { flex: 1; min-width: 0; }
+.p0-volver { flex: none; min-height: 40px; padding: 0.35rem 0.9rem; border-radius: 999px; border: 1px solid var(--seda-l2); background: transparent;
+  color: var(--seda-t); font: 500 0.85rem var(--sans); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .p0-volver:hover { color: var(--ink); border-color: var(--oro); } }
+.p0-volver:focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.portada-btn3 { min-height: 48px; padding: 0.7rem 0.5rem; border: 0; background: transparent; color: var(--oro); font: 600 0.98rem var(--sans); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .portada-btn3:hover { text-decoration: underline; text-underline-offset: 4px; } }
+.portada-btn3:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 6px; }
 .portada-datos .portada-avance dt { color: var(--ambar); }
 .portada-datos div[hidden] { display: none; }
 html.calm .avance-barra i { transition: none; }
@@ -14788,15 +14805,32 @@ html.calm #brillo { display: none; }
 /* Portada: botones y chip de CPU en 3D (se pausa fuera de pantalla y con movimiento reducido) */
 (function () {
   var ir = document.getElementById('portada-ir'), p1 = document.getElementById('portada-p1');
-  if (ir) ir.addEventListener('click', function () {
-    var box = document.querySelector('#pilar-0 .p0-tourbox'), tab = document.getElementById('p0-tab-mapa');
-    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
-    if (box) box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    var sig = document.getElementById('p0-t-sig');
-    if (sig && !document.querySelector('#pilar-0 svg.p0-tour')) sig.click(); /* arranca el recorrido si no está en curso */
-    if (sig) setTimeout(function () { sig.focus({ preventScroll: true }); }, 450);
-  });
-  if (p1) p1.addEventListener('click', function () { if (window.irPilar) window.irPilar(1, true); });
+  /* Inicio = portada + pilares. El mapa y el reto se abren como pantallas aparte. */
+  var P0 = document.getElementById('pilar-0'), abrirP0 = false;
+  var suave = function () { return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; };
+  var abrirVista = function (id) {
+    if (!P0) return;
+    abrirP0 = true;
+    if (P0.hidden && window.irPilar) window.irPilar(0, false);
+    abrirP0 = false; P0.classList.remove('solo-portada');
+    if (window.mostrarVista) window.mostrarVista(id, false);
+    scrollTo({ top: 0, behavior: 'auto' });
+  };
+  var aPortada = function () { if (P0) { P0.classList.add('solo-portada'); scrollTo({ top: 0, behavior: suave() }); } };
+  if (P0) {
+    P0.classList.add('solo-portada');
+    document.addEventListener('pilar-mostrado', function (e) { if (String(e.detail && e.detail.pilar) === '0' && !abrirP0) P0.classList.add('solo-portada'); });
+    /* enlaces «Ir al Reto final» y «Volver al mapa» desde cualquier parte */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-ir^="p0-v-"]');
+      if (b) { e.stopImmediatePropagation(); abrirVista(b.getAttribute('data-ir')); }
+    }, true);
+  }
+  if (ir) ir.addEventListener('click', function () { abrirVista('p0-v-mapa'); });
+  var reto = document.getElementById('portada-reto');
+  if (reto) reto.addEventListener('click', function () { abrirVista('p0-v-reto'); });
+  var volver = document.getElementById('p0-volver');
+  if (volver) volver.addEventListener('click', aPortada);  if (p1) p1.addEventListener('click', function () { if (window.irPilar) window.irPilar(1, true); });
 
   var cv = document.getElementById('portada-cv');
   if (!cv || !window.THREE) return;
