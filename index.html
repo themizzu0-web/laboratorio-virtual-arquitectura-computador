@@ -14969,11 +14969,11 @@ html.calm #brillo { display: none; }
         s.textContent = h + '/' + ids.length; s.classList.toggle('completo', !!lleno);
         s.setAttribute('aria-label', h + ' de ' + ids.length + ' módulos vistos');
       }
-      var card = document.querySelector('#pilar-0 [data-ir-pilar="' + n + '"]');
-      card = card && card.closest('.p0-card');
+      var boton = document.querySelector('#pilar-0 .p0-card [data-ir-pilar="' + n + '"]');
+      var card = boton && boton.closest('.p0-card');
       if (card) {
         var a = card.querySelector('.avance');
-        if (!a) { a = document.createElement('div'); a.className = 'avance'; a.innerHTML = '<span class="avance-txt"></span><span class="avance-barra" aria-hidden="true"><i></i></span>'; card.insertBefore(a, card.querySelector('button')); }
+        if (!a) { a = document.createElement('div'); a.className = 'avance'; a.innerHTML = '<span class="avance-txt"></span><span class="avance-barra" aria-hidden="true"><i></i></span>'; boton.parentNode.insertBefore(a, boton); }
         a.querySelector('.avance-txt').textContent = lleno ? 'Completo · ' + h + ' de ' + ids.length + ' módulos' : h + ' de ' + ids.length + ' módulos vistos';
         a.querySelector('i').style.width = (ids.length ? h / ids.length * 100 : 0) + '%';
         a.classList.toggle('completo', !!lleno);
