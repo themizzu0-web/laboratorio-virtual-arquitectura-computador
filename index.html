@@ -1756,6 +1756,23 @@ html.calm #pilar-0 *, html.calm #pilar-0 *::before { transition: none !important
 </style>
 
 <div class="pilar-vista" id="pilar-0" data-pilar="0" hidden>
+  <section class="portada" aria-labelledby="portada-t">
+    <div class="portada-txt">
+      <p class="portada-eyebrow">IS-102 · Arquitectura del Computador · ULEAM</p>
+      <h2 id="portada-t" class="portada-t">Mira por dentro la máquina que usas todos los días.</h2>
+      <p class="portada-lead">Seis pilares, veinticuatro simuladores y un mapa interactivo: de las válvulas de vacío al sistema operativo, con cada cálculo explicado paso a paso.</p>
+      <div class="portada-cta">
+        <button type="button" class="portada-btn" id="portada-ir">Comenzar recorrido</button>
+        <button type="button" class="portada-btn2" id="portada-p1">Ir al Pilar 1 →</button>
+      </div>
+      <dl class="portada-datos">
+        <div><dt>6</dt><dd>pilares</dd></div>
+        <div><dt>24</dt><dd>módulos</dd></div>
+        <div><dt>121</dt><dd>términos en el glosario</dd></div>
+      </dl>
+    </div>
+    <div class="portada-3d" aria-hidden="true"><canvas id="portada-cv"></canvas></div>
+  </section>
   <div class="modulos-bar">
     <nav class="modulos" role="tablist" aria-label="Módulos del Pilar 0">
       <button type="button" class="modulo" role="tab" id="p0-tab-mapa" data-vista="p0-v-mapa" aria-controls="p0-v-mapa" aria-selected="true">
@@ -14640,6 +14657,42 @@ body > header .pilar-menu { left: auto; right: 0; width: min(760px, calc(100vw -
   body > header .pilar-menu { width: auto; left: 0; }
 }
 
+/* Portada de Inicio */
+.portada { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 2rem;
+  min-height: min(68vh, 620px); margin: 0 0 3rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 28px; overflow: hidden; isolation: isolate;
+  background: var(--glass); border: 1px solid var(--seda-l); box-shadow: var(--glass-edge); }
+.portada::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 60% at 78% 45%, rgba(246, 185, 78, 0.16), transparent 70%),
+              radial-gradient(40% 55% at 70% 70%, rgba(233, 181, 162, 0.14), transparent 70%),
+              radial-gradient(50% 70% at 0% 0%, rgba(142, 122, 158, 0.14), transparent 70%); }
+.portada-eyebrow { font: 500 0.78rem var(--mono); letter-spacing: 0.04em; color: var(--oro); margin: 0 0 1rem; }
+.portada .portada-t { display: block; font: 500 clamp(2.2rem, 5.2vw, 4rem) / 1.04 var(--display); letter-spacing: -0.025em; color: var(--ink);
+  margin: 0 0 1.25rem; text-wrap: balance; }
+.portada .portada-t::before { display: none; }
+.portada-lead { font-size: 1.0625rem; line-height: 1.65; color: var(--seda-t); max-width: 48ch; margin: 0 0 2rem; }
+.portada-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2.25rem; }
+.portada-btn, .portada-btn2 { min-height: 48px; padding: 0.7rem 1.5rem; border-radius: 999px; cursor: pointer; font: 600 0.98rem var(--sans);
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s, border-color 0.2s; }
+.portada-btn { border: 0; background: var(--oro); color: var(--cir-0); box-shadow: 0 10px 30px -12px rgba(233, 181, 162, 0.7); }
+.portada-btn2 { border: 1px solid var(--seda-l2); background: transparent; color: var(--ink); }
+.portada-btn:active, .portada-btn2:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .portada-btn:hover { background: #f1c9b9; }
+  .portada-btn2:hover { border-color: var(--oro); }
+}
+.portada-btn:focus-visible, .portada-btn2:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; }
+.portada-datos { display: flex; flex-wrap: wrap; gap: 1.75rem; margin: 0; }
+.portada-datos div { display: grid; gap: 0.1rem; }
+.portada-datos dt { font: 600 1.6rem / 1 var(--mono); color: var(--ink); }
+.portada-datos dd { margin: 0; font-size: 0.8125rem; color: var(--seda-t); }
+.portada-3d { position: relative; aspect-ratio: 1; width: 100%; max-width: 480px; justify-self: center; }
+.portada-3d canvas { width: 100%; height: 100%; display: block; }
+@media (max-width: 760px) {
+  .portada { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 0.5rem; padding: 1.5rem 1.25rem; border-radius: 22px; margin-bottom: 2rem; }
+  .portada-3d { order: -1; max-width: 240px; margin: -0.5rem auto -0.5rem; }
+  .portada-datos { gap: 1.25rem; }
+}
+
 /* Nivel 1 · resultado protagonista (clase común; cada módulo marca el suyo con .protagonista) */
 #contenido-principal .protagonista {
   font-family: var(--mono) !important; font-weight: 600 !important; color: var(--ambar) !important;
@@ -14651,5 +14704,83 @@ body > header .pilar-menu { left: auto; right: 0; width: min(760px, calc(100vw -
 #contenido-principal .protagonista-caja::before { content: ''; position: absolute; inset: -18px; z-index: -1; pointer-events: none; filter: blur(26px);
   background: radial-gradient(50% 60% at 25% 40%, rgba(246, 185, 78, 0.18), transparent 70%); }
 </style>
+<script>
+/* Portada: botones y chip de CPU en 3D (se pausa fuera de pantalla y con movimiento reducido) */
+(function () {
+  var ir = document.getElementById('portada-ir'), p1 = document.getElementById('portada-p1');
+  if (ir) ir.addEventListener('click', function () {
+    var box = document.querySelector('#pilar-0 .p0-tourbox'), tab = document.getElementById('p0-tab-mapa');
+    if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    if (box) box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    var sig = document.getElementById('p0-t-sig');
+    if (sig && !document.querySelector('#pilar-0 svg.p0-tour')) sig.click(); /* arranca el recorrido si no está en curso */
+    if (sig) setTimeout(function () { sig.focus({ preventScroll: true }); }, 450);
+  });
+  if (p1) p1.addEventListener('click', function () { if (window.irPilar) window.irPilar(1, true); });
+
+  var cv = document.getElementById('portada-cv');
+  if (!cv || !window.THREE) return;
+  var T = window.THREE, R = document.documentElement;
+  var quieto = function () { return R.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  var renderer;
+  try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { cv.parentElement.hidden = true; return; }
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  
+  var scene = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 50);
+  cam.position.set(0, 4.2, 7.2); cam.lookAt(0, 0, 0);
+  scene.add(new T.HemisphereLight(0xe4e1ea, 0x140a19, 0.45));
+  var key = new T.DirectionalLight(0xffffff, 1.1); key.position.set(3, 6, 4); scene.add(key);
+  var oro = new T.PointLight(0xe9b5a2, 1.4, 20); oro.position.set(-4, 2, 2); scene.add(oro);
+  var amb = new T.PointLight(0xf6b94e, 1.2, 14); amb.position.set(3, -1, 3); scene.add(amb);
+
+  var chip = new T.Group(); scene.add(chip);
+  // sustrato
+  chip.add(new T.Mesh(new T.BoxGeometry(3.4, 0.16, 3.4), new T.MeshStandardMaterial({ color: 0x1c0d24, roughness: 0.75, metalness: 0.1 })));
+  // tapa metálica (IHS) con bisel
+  var ihs = new T.Mesh(new T.BoxGeometry(2.3, 0.2, 2.3), new T.MeshStandardMaterial({ color: 0xc9c4d2, roughness: 0.3, metalness: 0.6 }));
+  ihs.position.y = 0.18; chip.add(ihs);
+  var marco = new T.Mesh(new T.BoxGeometry(2.5, 0.06, 2.5), new T.MeshStandardMaterial({ color: 0xe9b5a2, roughness: 0.35, metalness: 0.85 }));
+  marco.position.y = 0.1; chip.add(marco);
+  // pistas que brillan en ámbar en el borde del sustrato
+  var pista = new T.MeshStandardMaterial({ color: 0x3a2405, emissive: 0xf6b94e, emissiveIntensity: 0.85, roughness: 0.5 });
+  for (var i = 0; i < 4; i++) for (var k = -3; k <= 3; k++) {
+    var t = new T.Mesh(new T.BoxGeometry(0.03, 0.012, 0.3), pista);
+    var a = i * Math.PI / 2; t.rotation.y = a;
+    var d = 1.45, o = k * 0.18;
+    t.position.set(Math.cos(a) * o + Math.sin(a) * d, 0.085, -Math.sin(a) * o + Math.cos(a) * d);
+    chip.add(t);
+  }
+  // contactos dorados debajo
+  var n = 13, pin = new T.InstancedMesh(new T.BoxGeometry(0.11, 0.05, 0.11), new T.MeshStandardMaterial({ color: 0xe9b5a2, metalness: 0.95, roughness: 0.3 }), n * n);
+  var m = new T.Matrix4(), c = 0;
+  for (var x = 0; x < n; x++) for (var z = 0; z < n; z++) { m.makeTranslation((x - (n - 1) / 2) * 0.23, -0.105, (z - (n - 1) / 2) * 0.23); pin.setMatrixAt(c++, m); }
+  chip.add(pin);
+  chip.rotation.set(0.18, 0.6, -0.08);
+
+  var host = cv.parentElement, vis = true, mx = 0, my = 0, t0 = performance.now(), raf = 0;
+  var medir = function () { var w = host.clientWidth || 300; renderer.setSize(w, w, false); cam.aspect = 1; cam.updateProjectionMatrix(); };
+  medir(); if (window.ResizeObserver) new ResizeObserver(medir).observe(host);
+  var dibujar = function () { renderer.render(scene, cam); };
+  var paso = function (now) {
+    raf = 0;
+    var dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    chip.rotation.y += dt * 0.35;
+    chip.rotation.x += ((0.18 + my * 0.25) - chip.rotation.x) * 0.06;
+    chip.rotation.z += ((-0.08 - mx * 0.2) - chip.rotation.z) * 0.06;
+    chip.position.y = Math.sin(now / 1400) * 0.06;
+    dibujar();
+    if (vis && !quieto()) raf = requestAnimationFrame(paso);
+  };
+  var arrancar = function () { if (!raf && vis && !quieto()) { t0 = performance.now(); raf = requestAnimationFrame(paso); } else dibujar(); };
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { vis = e[0].isIntersecting && !document.getElementById('pilar-0').hidden; if (vis) arrancar(); }).observe(host);
+  document.addEventListener('pilar-mostrado', function () { vis = !document.getElementById('pilar-0').hidden; if (vis) arrancar(); });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    host.closest('.portada').addEventListener('pointermove', function (e) {
+      var r = host.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - 0.5); my = ((e.clientY - r.top) / r.height - 0.5);
+    });
+  }
+  arrancar();
+})();
+</script>
   </body>
 </html>
