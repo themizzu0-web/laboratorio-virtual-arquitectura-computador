@@ -3678,7 +3678,7 @@ html.calm #pilar-2 .p2-w, html.calm #pilar-2 .p2-gb, html.calm #pilar-2 .p2-lamp
     setM('d-msg', '', '');
     const bytes = v * FAC[u], bu = BINU[u], inBin = bytes / FAC[bu], ratio = inBin / v;
     const gib = bytes / FAC.GiB, tib = bytes / FAC.TiB;
-    let h = `<div class="p2-big">${fmt(v)} ${u} anunciados = ${u === 'TB' ? fmt(gib) + ' GiB (' + fmt(tib, 4) + ' TiB)' : fmt(inBin) + ' ' + bu} en el sistema operativo<small>Pierdes aparentemente el ${fmt((1 - ratio) * 100, 2)} %, pero no falta ni un solo byte: solo cambia la unidad.</small></div>`;
+    let h = `<div class="p2-big">${fmt(v)} ${u} anunciados = <b class="protagonista">${u === 'TB' ? fmt(gib) + ' GiB' : fmt(inBin) + ' ' + bu}</b>${u === 'TB' ? ' (' + fmt(tib, 4) + ' TiB)' : ''} en el sistema operativo<small>Pierdes aparentemente el ${fmt((1 - ratio) * 100, 2)} %, pero no falta ni un solo byte: solo cambia la unidad.</small></div>`;
     h += '<h3>Procedimiento</h3>' + steps([
       `<b>Pasa a bytes (fabricante, base 1000).</b> ${frm(`${fmt(v)} ${u} = ${fmt(v)} × ${PW[u]} B = ${fmt(bytes, 0)} B`)}`,
       `<b>Valor de la unidad binaria (base 1024).</b> ${frm(`1 ${bu} = ${PW[bu]} B = ${fmt(FAC[bu], 0)} B`)}`,
@@ -3703,7 +3703,7 @@ html.calm #pilar-2 .p2-w, html.calm #pilar-2 .p2-gb, html.calm #pilar-2 .p2-lamp
     if (!(s > 0) || !(v > 0)) { setM('t-msg', 'El tamaño y la velocidad deben ser mayores que 0.', 'err'); out.innerHTML = ''; return; }
     setM('t-msg', '', '');
     const bytes = s * FAC[su], bits = bytes * 8, bps = v * SPD[vu], eff = bps * e, t = bits / eff, mbs = eff / 8 / 1e6;
-    let h = `<div class="p2-big">Tiempo de descarga: ${fmtT(t)}<small>Velocidad útil: ${fmt(eff / 1e6, 3)} Mbps = ${fmt(mbs, 3)} MB/s</small></div>`;
+    let h = `<div class="p2-big">Tiempo de descarga: <b class="protagonista">${fmtT(t)}</b><small>Velocidad útil: ${fmt(eff / 1e6, 3)} Mbps = ${fmt(mbs, 3)} MB/s</small></div>`;
     h += '<h3>Procedimiento</h3>' + steps([
       `<b>Archivo a bytes.</b> ${frm(`${fmt(s)} ${su} × ${PW[su]} = ${fmt(bytes, 0)} B`)}`,
       `<b>Bytes a bits (× 8).</b> ${frm(`${fmt(bytes, 0)} B × 8 = ${fmt(bits, 0)} bit`)}`,
@@ -14699,6 +14699,28 @@ body > header .pilar-menu { left: auto; right: 0; width: min(760px, calc(100vw -
   font-size: clamp(2.2rem, 5vw, 3.25rem) !important; line-height: 1.05 !important; letter-spacing: 0.01em;
   text-shadow: 0 0 28px rgba(246, 185, 78, 0.32);
 }
+#contenido-principal .p2-big .protagonista { display: block; margin: 0.35rem 0 0.4rem; }
+/* Protagonistas grandes: valores que están solos en su caja */
+#contenido-principal :is(#ex-st-ahorro, #p2-g-res, #p2-al-res, #p3-c-out .p3-res-num, #p3-p-out .p3-res-num,
+  #p4-ea-out .p4-res .p4-stat.big:first-child b, #p4-seg-out .p4-res .p4-stat.big b,
+  #p5-informe .p5-marcador, #p5-caso .p5-marcador, #p6-pg-tasa) {
+  font-family: var(--mono) !important; font-weight: 600 !important; color: var(--ambar) !important;
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem) !important; line-height: 1.1 !important; text-shadow: 0 0 24px rgba(246, 185, 78, 0.3);
+}
+#contenido-principal :is(#p3-c-out .p3-res-num, #p3-p-out .p3-res-num) .p3-ayuda { font-size: 1rem; color: var(--seda-t); text-shadow: none; font-weight: 500; }
+#contenido-principal :is(#p5-informe, #p5-caso) .p5-marcador .p5-nota { font-size: 1rem; color: var(--seda-t); text-shadow: none; font-family: var(--sans); }
+#contenido-principal :is(#p2-g-res, #p2-al-res) small { font-family: var(--sans); text-shadow: none; }
+/* Sus cajas: borde y fondo con un toque ámbar */
+#contenido-principal :is(#v-arch .ex-stat:has(#ex-st-ahorro), #p2-g-res, #p2-al-res, #p4-ea-out .p4-res .p4-stat.big:first-child,
+  #p4-seg-out .p4-res .p4-stat.big, #pilar-6 .p6-stat:has(#p6-pg-tasa), #pilar-2 .p2-big:has(.protagonista)) {
+  border-color: rgba(246, 185, 78, 0.32) !important; background: linear-gradient(160deg, rgba(246, 185, 78, 0.09), rgba(228, 225, 234, 0.02)) !important;
+}
+/* Protagonistas de acento: van dentro de una barra o una frase, así que solo cambian de color y peso */
+#contenido-principal :is(#p4-nuc-f b:nth-of-type(2), #p4-lat-out .p4-barra:has(.p4-rel.best) .p4-num, #p5-th, #p5-ts,
+  #p5-c-res > span > strong, #p6-modo-n, #p6-eval .p6-veredicto strong) { color: var(--ambar) !important; font-weight: 600 !important; }
+#contenido-principal :is(#p5-th, #p5-ts) { font-size: 1.1rem !important; }
+#contenido-principal #p6-eval .p6-veredicto strong { font: 500 1.25rem / 1.3 var(--display) !important; }
+#p4-v-ciclo #p4-t-acc { fill: var(--ambar) !important; }
 #contenido-principal .protagonista-caja { position: relative; isolation: isolate; border-color: rgba(246, 185, 78, 0.32) !important;
   background: linear-gradient(160deg, rgba(246, 185, 78, 0.10), rgba(228, 225, 234, 0.02)) !important; }
 #contenido-principal .protagonista-caja::before { content: ''; position: absolute; inset: -18px; z-index: -1; pointer-events: none; filter: blur(26px);
