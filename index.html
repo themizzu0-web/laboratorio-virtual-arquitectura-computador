@@ -14721,6 +14721,28 @@ body > header .pilar-menu { left: auto; right: 0; width: min(760px, calc(100vw -
 #contenido-principal :is(#p5-th, #p5-ts) { font-size: 1.1rem !important; }
 #contenido-principal #p6-eval .p6-veredicto strong { font: 500 1.25rem / 1.3 var(--display) !important; }
 #p4-v-ciclo #p4-t-acc { fill: var(--ambar) !important; }
+/* Animaciones con sentido */
+@keyframes rueda { from { transform: translateY(0.32em); opacity: 0; filter: blur(3px); } to { transform: none; opacity: 1; filter: none; } }
+@keyframes volteo { from { transform: perspective(200px) rotateX(90deg); } to { transform: perspective(200px) rotateX(0); } }
+@keyframes entra { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.rueda { animation: rueda 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.volteo { animation: volteo 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.vista.entra { animation: entra 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.modulos { position: relative; }
+.modulos-ind { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; border-radius: 2px; pointer-events: none; z-index: 2;
+  background: var(--oro); box-shadow: 0 0 10px rgba(233, 181, 162, 0.6); opacity: 0;
+  transition: transform 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.34s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s; }
+#brillo { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(520px circle at var(--gx, 50%) var(--gy, 30%), rgba(233, 181, 162, 0.07), transparent 65%); }
+#brillo.on { opacity: 1; }
+html.calm .rueda, html.calm .volteo, html.calm .vista.entra { animation: none; }
+html.calm .modulos-ind { transition: none; }
+html.calm #brillo { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rueda, .volteo, .vista.entra { animation: none; }
+  .modulos-ind { transition: none; }
+  #brillo { display: none; }
+}
 #contenido-principal .protagonista-caja { position: relative; isolation: isolate; border-color: rgba(246, 185, 78, 0.32) !important;
   background: linear-gradient(160deg, rgba(246, 185, 78, 0.10), rgba(228, 225, 234, 0.02)) !important; }
 #contenido-principal .protagonista-caja::before { content: ''; position: absolute; inset: -18px; z-index: -1; pointer-events: none; filter: blur(26px);
@@ -14802,6 +14824,97 @@ body > header .pilar-menu { left: auto; right: 0; width: min(760px, calc(100vw -
     });
   }
   arrancar();
+})();
+</script>
+<script>
+/* Animaciones con sentido: el resultado rueda al cambiar, los bits se voltean, la pestaña activa desliza su indicador,
+   el módulo entra con un fundido corto y un resplandor sigue al ratón. Todo se apaga con movimiento reducido o modo calma. */
+(function () {
+  var R = document.documentElement;
+  var quieto = function () { return R.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+  var anima = function (el, cls) {
+    if (quieto()) return;
+    if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+    el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+    clearTimeout(el._animT); el._animT = setTimeout(function () { el.classList.remove(cls); }, 700); /* por si la pestaña está oculta */
+  };
+  document.addEventListener('animationend', function (e) {
+    if (e.target.classList && (e.animationName === 'rueda' || e.animationName === 'volteo' || e.animationName === 'entra'))
+      e.target.classList.remove(e.animationName === 'entra' ? 'entra' : e.animationName);
+  });
+
+  /* 1 · El resultado protagonista rueda cuando cambia su valor */
+  var SEL = ['#p2-r-10', '#p2-r-2', '#p2-r-8', '#p2-r-16', '#p2-d-out .protagonista', '#p2-t-out .protagonista', '#ex-st-ahorro',
+    '#p2-g-res', '#p2-al-res', '#p3-c-out .p3-res-num', '#p3-p-out .p3-res-num', '#p4-ea-out .p4-res .p4-stat.big:first-child b',
+    '#p4-seg-out .p4-res .p4-stat.big b', '#p4-nuc-f b:nth-of-type(2)', '#p5-th', '#p5-ts', '#p5-informe .p5-marcador',
+    '#p6-pg-tasa', '#p6-pg-fal', '#p6-modo-n', '#p4-st-inst', '#p4-st-micro'];
+  var ultimo = {}, pendiente = 0;
+  SEL.forEach(function (s) { var e = document.querySelector(s); ultimo[s] = e ? e.textContent : null; });
+  var revisar = function () {
+    pendiente = 0;
+    SEL.forEach(function (s) {
+      var e = document.querySelector(s); if (!e) { ultimo[s] = null; return; }
+      var t = e.textContent;
+      if (t !== ultimo[s]) { if (ultimo[s] !== null && e.offsetParent) anima(e, 'rueda'); ultimo[s] = t; }
+    });
+  };
+  new MutationObserver(function (lista) {
+    /* ignora los cambios que hacen las propias animaciones (clases y estilos) */
+    if (lista.every(function (m) { return m.type === 'attributes'; })) return;
+    if (!pendiente) pendiente = requestAnimationFrame(revisar);
+  }).observe(document.getElementById('contenido-principal'), { childList: true, subtree: true, characterData: true });
+
+  /* 2 · Los bits se voltean al encenderse o apagarse */
+  /* el simulador vuelve a dibujar todas las casillas, así que se compara el estado de cada una con el anterior */
+  var bits = document.getElementById('p2-c-bits');
+  if (bits) {
+    var estado = function () { return Array.prototype.map.call(bits.querySelectorAll('.p2-bit'), function (b) { return b.getAttribute('aria-pressed'); }); };
+    var antes = estado(), esperaBits = 0;
+    new MutationObserver(function (lista) {
+      if (lista.every(function (m) { return m.type === 'attributes' && m.attributeName !== 'aria-pressed'; })) return;
+      if (esperaBits) return;
+      esperaBits = requestAnimationFrame(function () {
+        esperaBits = 0;
+        var ahora = estado(), cajas = bits.querySelectorAll('.p2-bit');
+        if (ahora.length === antes.length) ahora.forEach(function (v, i) { if (v !== antes[i]) anima(cajas[i], 'volteo'); });
+        antes = ahora;
+      });
+    }).observe(bits, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+  }
+
+  /* 3 · Indicador deslizante bajo la pestaña activa */
+  var colocar = function (nav, suave) {
+    var ind = nav.querySelector('.modulos-ind');
+    if (!ind) { ind = document.createElement('span'); ind.className = 'modulos-ind'; ind.setAttribute('aria-hidden', 'true'); nav.appendChild(ind); }
+    var act = nav.querySelector('.modulo[aria-selected="true"]');
+    if (!act || !nav.offsetParent) { ind.style.opacity = '0'; return; }
+    if (!suave) ind.style.transition = 'none';
+    ind.style.width = Math.max(0, act.offsetWidth - 22) + 'px';
+    ind.style.transform = 'translateX(' + (act.offsetLeft + 8) + 'px)';
+    ind.style.opacity = '1';
+    if (!suave) { void ind.offsetWidth; ind.style.transition = ''; }
+  };
+  var todas = function (suave) { document.querySelectorAll('.modulos').forEach(function (n) { colocar(n, suave); }); };
+  document.addEventListener('vista-mostrada', function (e) {
+    todas(true);
+    var v = e.detail && e.detail.id && document.getElementById(e.detail.id);
+    if (v) anima(v, 'entra');
+  });
+  document.addEventListener('pilar-mostrado', function () { requestAnimationFrame(function () { todas(false); }); });
+  window.addEventListener('resize', function () { todas(false); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { todas(false); });
+  todas(false);
+
+  /* 4 · Resplandor que sigue al ratón (solo con puntero fino) */
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var b = document.createElement('div'); b.id = 'brillo'; b.setAttribute('aria-hidden', 'true'); document.body.prepend(b);
+    var x = 0, y = 0, raf = 0;
+    window.addEventListener('pointermove', function (e) {
+      x = e.clientX; y = e.clientY;
+      if (!raf) raf = requestAnimationFrame(function () { raf = 0; b.style.setProperty('--gx', x + 'px'); b.style.setProperty('--gy', y + 'px'); b.classList.add('on'); });
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { b.classList.remove('on'); });
+  }
 })();
 </script>
   </body>
